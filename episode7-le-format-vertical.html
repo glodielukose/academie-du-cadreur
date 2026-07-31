@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 7 — Le format vertical · L'Académie du Cadreur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EF;
+  --paper2:#F2EBDD;
+  --ink:#1C1A17;
+  --ink-soft:#4A443C;
+  --rec:#D7263D;
+  --gold:#F2B441;
+  --green:#1F8A70;
+  --blue:#2A4D6E;
+  --violet:#6B4E9B;
+  --brown:#8A6A4F;
+  --w:min(880px,100%);
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:17.5px;line-height:1.62;
+  font-optical-sizing:auto;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{width:var(--w);margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- icônes ---------- */
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;vertical-align:-3.5px;flex:0 0 auto}
+
+/* ---------- barre du haut ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--paper);
+  border-bottom:3px solid var(--ink)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding:9px 18px}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--disp);
+  font-weight:700;letter-spacing:-.01em;font-size:15px}
+.mark svg{width:26px;height:26px;flex:0 0 auto}
+.mark span b{color:var(--gold);font-weight:700}
+.btn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--disp);font-weight:600;font-size:13.5px;text-decoration:none;
+  color:var(--ink);background:var(--gold);border:2px solid var(--paper);
+  padding:5px 12px;border-radius:2px;transition:transform .15s}
+.btn:hover{transform:translate(-1px,-1px)}
+
+/* ---------- panneau signature : équerres de viseur ---------- */
+.panel{
+  position:relative;background:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--ink);padding:26px 20px 24px;margin:0 0 34px;
+  background-image:
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));
+  background-repeat:no-repeat;
+  background-size:16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px;
+  background-position:
+    left 8px top 8px,left 8px top 8px,
+    right 8px top 8px,right 8px top 8px,
+    left 8px bottom 8px,left 8px bottom 8px,
+    right 8px bottom 8px,right 8px bottom 8px;
+}
+.panel > :first-child{margin-top:0}
+.panel > :last-child{margin-bottom:0}
+
+/* ---------- hero : on regarde dans le viseur ---------- */
+.hero{background:var(--ink);color:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--rec);padding:0;margin:26px 0 34px;position:relative;overflow:hidden}
+.hero-in{position:relative;padding:20px 20px 24px}
+.vf{display:flex;align-items:center;gap:10px;font-family:var(--mono);
+  font-size:11.5px;letter-spacing:.09em;color:var(--gold);text-transform:uppercase}
+.vf .dot{width:10px;height:10px;border-radius:50%;background:var(--rec);
+  animation:rec 1.9s steps(1,end) infinite}
+@keyframes rec{0%,55%{opacity:1}56%,100%{opacity:.15}}
+.vf .tc{margin-left:auto;color:#9C958A}
+.eyebrow{font-family:var(--disp);font-weight:700;font-size:12.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);margin:22px 0 6px}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.1rem,8.4vw,3.5rem);
+  line-height:.98;letter-spacing:-.025em;margin:0 0 10px}
+.sub{font-size:1.06rem;color:#D9D2C6;margin:0;max-width:36ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.chip{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border:1.5px solid #55504A;
+  color:#D9D2C6;border-radius:2px}
+
+/* ---------- titres ---------- */
+h2{font-family:var(--disp);font-weight:800;font-size:clamp(1.45rem,5.2vw,1.95rem);
+  line-height:1.06;letter-spacing:-.02em;margin:0 0 4px;display:flex;gap:12px;align-items:flex-start}
+h3{font-family:var(--disp);font-weight:700;font-size:1.14rem;letter-spacing:-.01em;
+  margin:26px 0 6px}
+h4{font-family:var(--disp);font-weight:700;font-size:.98rem;margin:18px 0 4px}
+.hat{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 18px}
+.badge{flex:0 0 auto;width:38px;height:42px;background:var(--ink);color:var(--gold);
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:15px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-top:2px}
+p{margin:0 0 14px}
+strong{font-weight:600}
+.lead{font-size:1.08rem}
+
+/* ---------- définitions ---------- */
+.def{border-left:5px solid var(--ink);background:var(--paper2);padding:11px 14px;margin:0 0 16px}
+.def b{font-family:var(--disp);font-weight:700}
+.def .tag{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:2px}
+
+/* ---------- encarts ---------- */
+.box{border:2.5px solid var(--ink);border-left-width:8px;padding:14px 15px;margin:20px 0;
+  background:var(--paper2)}
+.box p:last-child{margin-bottom:0}
+.box-label{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;
+  font-size:.9rem;letter-spacing:.03em;text-transform:uppercase;margin:0 0 7px}
+.pocket{border-left-color:var(--gold);background:#FDF4E0}
+.pocket .box-label{color:#8A5E06}
+.phone{border-left-color:var(--green);background:#E8F4F0}
+.phone .box-label{color:#125F4C}
+.edit{border-left-color:var(--blue);background:#E9EFF5}
+.edit .box-label{color:var(--blue)}
+.trap{border-left-color:var(--rec);background:#FBE9EB}
+.trap .box-label{color:#98111F}
+.know{border-left-color:var(--violet);background:#EFEAF6}
+.know .box-label{color:var(--violet)}
+.alt{border-left-color:var(--brown);background:#F3EBE2}
+.alt .box-label{color:#6B4F37}
+
+/* ---------- réglages en monospace ---------- */
+.rig{font-family:var(--mono);font-size:13.5px;background:var(--ink);color:var(--gold);
+  padding:10px 13px;margin:14px 0;overflow-x:auto;white-space:nowrap;border-radius:2px}
+.rig i{color:#9C958A;font-style:normal}
+code{font-family:var(--mono);font-size:.88em;background:var(--paper2);
+  border:1px solid #DCD3C2;padding:1px 5px;border-radius:2px}
+
+/* ---------- listes ---------- */
+ul,ol{margin:0 0 15px;padding-left:1.25em}
+li{margin-bottom:7px}
+ul.clean{list-style:none;padding-left:0}
+ul.clean li{display:flex;gap:9px;align-items:flex-start}
+ul.clean .ic{margin-top:4px}
+ol.steps{list-style:none;padding-left:0;counter-reset:st}
+ol.steps > li{counter-increment:st;position:relative;padding-left:44px;margin-bottom:14px}
+ol.steps > li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:33px;
+  background:var(--gold);border:2px solid var(--ink);display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:13px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+
+/* ---------- sommaire en cartes ---------- */
+.cards{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 0}
+@media(min-width:600px){.cards{grid-template-columns:1fr 1fr}}
+.card{display:block;text-decoration:none;border:2.5px solid var(--ink);background:var(--paper);
+  padding:12px 13px;box-shadow:4px 4px 0 var(--ink);transition:transform .14s,box-shadow .14s}
+.card:hover,.card:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rec)}
+.card .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--rec)}
+.card .t{font-family:var(--disp);font-weight:700;font-size:1.02rem;line-height:1.15;margin:2px 0 3px}
+.card .d{font-size:.9rem;color:var(--ink-soft);line-height:1.4}
+
+/* ---------- tableaux ---------- */
+.tw{overflow-x:auto;margin:18px 0;border:2.5px solid var(--ink);background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th{background:var(--ink);color:var(--paper);font-family:var(--disp);font-weight:700;
+  text-align:left;padding:9px 11px;font-size:.86rem;letter-spacing:.02em}
+td{padding:9px 11px;border-top:1.5px solid #DCD3C2;vertical-align:top}
+tbody tr:nth-child(even){background:var(--paper2)}
+td .m{font-family:var(--mono);font-size:.86em}
+
+/* ---------- figures et SVG ---------- */
+figure{margin:22px 0}
+figcaption{font-size:.86rem;color:var(--ink-soft);margin-top:9px;line-height:1.45}
+figcaption b{font-family:var(--disp)}
+.frames{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.frames{grid-template-columns:repeat(3,1fr)}}
+.fr{border:2.5px solid var(--ink);background:#E7E0D2;position:relative;overflow:hidden}
+.fr svg{display:block;width:100%;height:auto;background:#E7E0D2}
+.fr .lbl{position:absolute;left:0;bottom:0;right:0;background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:10.5px;padding:3px 6px;display:flex;justify-content:space-between;gap:6px}
+.fr .lbl em{color:var(--gold);font-style:normal}
+.diagram{border:2.5px solid var(--ink);background:var(--paper2)}
+.diagram svg{display:block;width:100%;height:auto}
+.compare{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0}
+@media(min-width:560px){.compare{grid-template-columns:1fr 1fr}}
+.vs{border:2.5px solid var(--ink);background:var(--paper2)}
+.vs svg{display:block;width:100%;height:auto}
+.vs p{margin:0;padding:9px 11px;font-size:.88rem;border-top:2.5px solid var(--ink)}
+.vs .tt{font-family:var(--disp);font-weight:700;font-size:.82rem;letter-spacing:.08em;
+  text-transform:uppercase;padding:6px 11px;color:var(--paper)}
+.vs.bad .tt{background:var(--rec)}
+.vs.good .tt{background:var(--green)}
+
+/* ---------- Iris, la mascotte ---------- */
+.iris{display:flex;gap:13px;align-items:flex-start;margin:22px 0}
+.iris .av{flex:0 0 auto;width:64px}
+.iris .av svg{display:block;width:100%;height:auto}
+.bub{position:relative;background:var(--paper);border:2.5px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);padding:12px 14px;font-size:.98rem}
+.bub p:last-child{margin-bottom:0}
+.bub::before{content:"";position:absolute;left:-11px;top:18px;width:0;height:0;
+  border:9px solid transparent;border-right-color:var(--ink)}
+.bub::after{content:"";position:absolute;left:-7px;top:18px;width:0;height:0;
+  border:9px solid transparent;border-right-color:var(--paper)}
+.bub .who{font-family:var(--disp);font-weight:700;font-size:.78rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--rec);display:block;margin-bottom:3px}
+
+/* ---------- fil conducteur : la ligne de point ---------- */
+.rail{display:grid;place-items:center;margin:0 0 34px;height:64px}
+.rail svg{width:34px;height:34px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;
+  opacity:.55;transform:rotate(-30deg) scale(.72)}
+.rail.in svg{opacity:1;transform:rotate(0) scale(1)}
+.rail{position:relative}
+.rail i{position:absolute;top:0;bottom:0;left:50%;width:0;border-left:2px dashed #C9BFAC}
+.rail svg{position:relative;background:var(--paper);border-radius:50%}
+
+/* ---------- fiche de mission ---------- */
+.mission{border:3px solid var(--ink);box-shadow:7px 7px 0 var(--gold);background:var(--paper);
+  margin:30px 0 34px}
+.mission .head{background:var(--ink);color:var(--paper);padding:13px 18px;
+  display:flex;align-items:center;gap:11px}
+.mission .head .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);
+  text-transform:uppercase}
+.mission .head h2{color:var(--paper);font-size:1.35rem;margin:0;display:block}
+.mission .body{padding:18px}
+.mspecs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);
+  margin:0 0 18px;background:var(--paper2)}
+@media(min-width:600px){.mspecs{grid-template-columns:repeat(4,1fr)}}
+.mspecs div{padding:9px 11px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.mspecs div:last-child{border-right:0}
+.mspecs span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft)}
+.mspecs b{font-family:var(--disp);font-size:.95rem}
+.success{border:2.5px solid var(--green);border-left-width:8px;background:#E8F4F0;padding:14px 15px}
+.success .box-label{color:#125F4C}
+.success ul{list-style:none;padding-left:0;margin-bottom:0}
+.success li{display:flex;gap:9px;align-items:flex-start}
+.success .ic{margin-top:4px;color:var(--green)}
+
+/* ---------- checklist ---------- */
+.check{list-style:none;padding-left:0}
+.check li{display:flex;gap:10px;align-items:flex-start;border-bottom:1.5px dashed #D3C9B6;
+  padding-bottom:7px}
+.check li::before{content:"";flex:0 0 auto;width:16px;height:16px;border:2.5px solid var(--ink);
+  margin-top:5px;background:var(--paper)}
+
+/* ---------- quiz ---------- */
+details{border:2.5px solid var(--ink);background:var(--paper);margin:0 0 10px;
+  box-shadow:3px 3px 0 var(--ink)}
+details[open]{background:var(--paper2)}
+summary{cursor:pointer;padding:12px 14px;font-family:var(--disp);font-weight:700;
+  font-size:1rem;display:flex;gap:11px;align-items:flex-start;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"?";flex:0 0 auto;width:26px;height:29px;background:var(--violet);
+  color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:13px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+details .ans{padding:0 14px 13px 51px;font-size:.96rem}
+details .ans p:last-child{margin-bottom:0}
+details .ans b{font-family:var(--disp);color:var(--green)}
+
+/* ---------- teaser + navigation ---------- */
+.teaser{background:var(--ink);color:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--gold);padding:22px 20px;margin:30px 0 34px}
+.teaser .eyebrow{margin-top:0}
+.teaser h2{color:var(--paper);font-size:1.5rem}
+.teaser p{color:#D9D2C6;margin-bottom:0}
+nav.pager{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 46px}
+nav.pager a,nav.pager span{flex:1 1 auto;text-align:center;text-decoration:none;
+  font-family:var(--disp);font-weight:700;font-size:.9rem;padding:11px 12px;
+  border:2.5px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink);
+  transition:transform .14s,box-shadow .14s}
+nav.pager a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rec)}
+nav.pager span{opacity:.4;box-shadow:none}
+nav.pager a.next{background:var(--gold)}
+footer{border-top:3px solid var(--ink);padding:18px 0 40px;font-size:.86rem;color:var(--ink-soft)}
+footer p{margin:0 0 4px}
+
+a:focus-visible,summary:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rail svg{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+  <symbol id="ic-cam" viewBox="0 0 24 24"><rect x="2" y="7" width="13.5" height="10.5" rx="1.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5z"/><circle cx="7" cy="12.2" r="2.1"/></symbol>
+  <symbol id="ic-cut" viewBox="0 0 24 24"><path d="M20 4 8.9 15.1M20 20 8.9 8.9"/><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/></symbol>
+  <symbol id="ic-bulb" viewBox="0 0 24 24"><path d="M9.5 21h5M10 18h4"/><path d="M12 3a6 6 0 0 1 3.4 10.9c-.6.5-.9 1.2-.9 2h-5c0-.8-.3-1.5-.9-2A6 6 0 0 1 12 3z"/></symbol>
+  <symbol id="ic-warn" viewBox="0 0 24 24"><path d="M12 3.2 21.6 20.3H2.4z"/><path d="M12 9.5v5M12 17.4h.01"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><rect x="6" y="2.2" width="12" height="19.6" rx="2.2"/><path d="M10 5.4h4"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M3.8 12.6 9.4 18.2 20.2 6.4"/></symbol>
+  <symbol id="ic-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 1.4v3.4M12 19.2v3.4M1.4 12h3.4M19.2 12h3.4"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 6.8v5.6l4 2.1"/></symbol>
+  <symbol id="ic-ear" viewBox="0 0 24 24"><path d="M8.6 21c0-2.1-1-3.1-2.4-4.6"/><path d="M8 8.4a4 4 0 0 1 8 0c0 2.6-2.1 3.1-2.1 5.6a2.6 2.6 0 0 1-5.2 0"/></symbol>
+  <symbol id="ic-frame" viewBox="0 0 24 24"><path d="M3.5 8.5V3.5h5M15.5 3.5h5v5M20.5 15.5v5h-5M8.5 20.5h-5v-5"/></symbol>
+  <symbol id="ic-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3.4-3.4M20 16H7l3.4 3.4"/></symbol>
+
+  <symbol id="ap" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#F2B441" stroke="#1C1A17" stroke-width="2.6"/>
+    <path d="M32 19 20.7 25.5 20.7 38.5 32 45 43.3 38.5 43.3 25.5Z" fill="#1C1A17"/>
+    <g stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round">
+      <path d="M32 19 6.9 17.5M20.7 25.5 6.9 46.5M20.7 38.5 32 61M32 45 57.1 46.5M43.3 38.5 57.1 17.5M43.3 25.5 32 3"/>
+    </g>
+  </symbol>
+
+  <symbol id="iris" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#F2B441" stroke="#1C1A17" stroke-width="2.6"/>
+    <path d="M32 19 20.7 25.5 20.7 38.5 32 45 43.3 38.5 43.3 25.5Z" fill="#1C1A17"/>
+    <g stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round">
+      <path d="M32 19 6.9 17.5M20.7 25.5 6.9 46.5M20.7 38.5 32 61M32 45 57.1 46.5M43.3 38.5 57.1 17.5M43.3 25.5 32 3"/>
+    </g>
+    <circle cx="28.2" cy="29.4" r="2.9" fill="#FAF6EF"/>
+    <circle cx="36" cy="30.4" r="1.6" fill="#FAF6EF"/>
+  </symbol>
+
+  <g id="scene" fill="none" stroke="#1C1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <rect x="18" y="28" width="36" height="46" fill="#F7F1E4"/>
+    <path d="M36 28v46M18 51h36"/>
+    <path d="M0 105h200"/>
+    <path d="M166 105v-11h16v11z" fill="#EFE6D6"/>
+    <path d="M174 94c-6-3-8-9-6-13 4 1 7 5 6 13zM174 94c5-4 6-10 4-13-4 2-6 6-4 13z"/>
+    <path d="M91 30.5c1-6 17-6 18 0 1 4 0 6 0 6" fill="#1C1A17" stroke="none"/>
+    <circle cx="100" cy="40" r="9.5" fill="#FAF6EF"/>
+    <path d="M91 33c1-5 17-5 18 0" />
+    <path d="M95.6 37.2h2M102.4 37.2h2"/>
+    <circle cx="96.7" cy="39.4" r="1" fill="#1C1A17" stroke="none"/>
+    <circle cx="103.3" cy="39.4" r="1" fill="#1C1A17" stroke="none"/>
+    <path d="M97.4 45.4c1.6 1.4 3.6 1.4 5.2 0"/>
+    <path d="M97.5 48.6v4.4M102.5 48.6v4.4"/>
+    <path d="M88 58q4-6.5 12-6.5T112 58l2 26H86z" fill="#E7E0D2"/>
+    <path d="M88 60 83.5 78.5"/>
+    <circle cx="82.6" cy="81.2" r="3.1" fill="#FAF6EF"/>
+    <path d="M112 60.5 116 71l-4.5 6"/>
+    <path d="M104.5 71.5h9.5l-1.2 8.5h-7.1z" fill="#F7F1E4"/>
+    <path d="M114 74h2.6a2 2 0 0 1 0 4H113.6"/>
+    <path d="M107 68.5c-1.5-2 1.5-3 0-5M111 68.5c-1.5-2 1.5-3 0-5"/>
+    <circle cx="109.5" cy="80.5" r="3.1" fill="#FAF6EF"/>
+    <path d="M92.5 84 91 105M107.5 84 109 105"/>
+    <path d="M88 105h4M106 105h5"/>
+  </g>
+</defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="mark"><svg aria-hidden="true"><use href="#ap"/></svg><span>L'Académie du <b>Cadreur</b></span></span>
+    <a class="btn" href="index.html"><svg class="ic"><use href="#ic-list"/></svg>Sommaire</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-in">
+      <p class="vf"><span class="dot"></span>REC<span>9:16 · 1080 x 1920 · 25 fps</span><span class="tc">00:07:00:00</span></p>
+      <p class="eyebrow">Épisode 7 sur 9</p>
+      <h1>Le format<br>vertical</h1>
+      <p class="sub">Le 9/16 n'est pas un 16/9 tourné sur le côté. Composer sur la hauteur, protéger la zone sûre, retenir dans les trois premières secondes.</p>
+      <div class="chips">
+        <span class="chip">Lecture 35 min</span>
+        <span class="chip">Exercice 40 min</span>
+        <span class="chip">Téléphone idéal</span>
+        <span class="chip">La moitié des commandes</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="badge">0</span>Où tu en es</h2>
+    <p class="hat">Rappel-éclair des épisodes 1 à 6</p>
+    <p>Tu couvres, tu verrouilles la caméra, tu exposes sans brûler, tu choisis focale et ouverture, tu composes un cadre qui se raccorde, tu poses une lumière douce, et tu enregistres un son propre à −12 dB avec un casque. Tu as vu au passage, à l'épisode 4, que le vertical existe. Cet épisode lui est entièrement consacré, parce qu'il représente aujourd'hui une part énorme des commandes.</p>
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>La plupart des cadreurs traitent le vertical comme une punition : ils recadrent un 16/9 à l'arrache et s'étonnent que ça ne fonctionne pas. Le vertical est un langage à part entière, avec sa propre grammaire. Bien fait, il n'a rien d'un pis-aller — et il paie mieux, parce que peu de gens savent le faire.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="badge">·</span>Au programme</h2>
+    <p class="hat">Six sections, un exercice, un quiz</p>
+    <div class="cards">
+      <a class="card" href="#s1"><span class="n">SECTION 1</span><p class="t">Pourquoi le vertical est différent</p><p class="d">La hauteur, la proximité, un seul sujet.</p></a>
+      <a class="card" href="#s2"><span class="n">SECTION 2</span><p class="t">La zone sûre</p><p class="d">Ce que les interfaces mangent, en haut et en bas.</p></a>
+      <a class="card" href="#s3"><span class="n">SECTION 3</span><p class="t">Composer sur la hauteur</p><p class="d">Les tiers verticaux, l'étagement, le texte.</p></a>
+      <a class="card" href="#s4"><span class="n">SECTION 4</span><p class="t">Natif ou recadré</p><p class="d">Le vrai calcul de résolution depuis la 4K.</p></a>
+      <a class="card" href="#s5"><span class="n">SECTION 5</span><p class="t">Les trois premières secondes</p><p class="d">Retenir, ou être balayé d'un pouce.</p></a>
+      <a class="card" href="#s6"><span class="n">SECTION 6</span><p class="t">Livrer les deux formats</p><p class="d">Un seul tournage, deux exports propres.</p></a>
+      <a class="card" href="#s7"><span class="n">CHECKLIST</span><p class="t">Le protocole vertical</p><p class="d">Avant, pendant, à l'export.</p></a>
+      <a class="card" href="#exercice"><span class="n">EXERCICE</span><p class="t">Un sujet, trois cadres verticaux</p><p class="d">40 minutes, zone sûre comprise.</p></a>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s1">
+    <h2><span class="badge">1</span>Pourquoi le vertical est différent</h2>
+    <p class="hat">Ce n'est pas une question d'orientation, mais de grammaire</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Format vertical</b> (ou <b>9/16</b>, ou <em>portrait</em>) — un cadre plus haut que large, dans la proportion 9 de large pour 16 de haut, soit 1080 x 1920 pixels en définition standard. C'est l'orientation naturelle d'un téléphone tenu à la main, donc celle de la quasi-totalité du visionnage sur les réseaux sociaux.</p></div>
+
+    <p class="lead">Le piège est de croire qu'on peut faire du vertical avec des réflexes d'horizontal. Trois différences profondes obligent à repenser le cadre — pas à l'adapter, à le repenser.</p>
+
+    <figure class="compare">
+      <div class="vs bad">
+        <p class="tt">16/9 recadré à l'aveugle</p>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Un cadre horizontal réduit à une bande verticale : le sujet placé à gauche disparaît, il ne reste qu'un mur vide.">
+          <rect x="0" y="0" width="200" height="200" fill="#3A352E"/>
+          <rect x="66" y="30" width="68" height="140" fill="#E7E0D2"/>
+          <g stroke="#D7263D" stroke-width="2.5" stroke-dasharray="6 4" fill="none"><rect x="66" y="30" width="68" height="140"/></g>
+          <g font-family="JetBrains Mono, monospace" font-size="9" fill="#D7263D"><text x="70" y="185">sujet hors-champ</text></g>
+        </svg>
+        <p>On prend un plan horizontal composé sur les tiers et on découpe une bande centrale : le sujet, placé à gauche, tombe hors du cadre. Il reste un mur.</p>
+      </div>
+      <div class="vs good">
+        <p class="tt">Pensé vertical dès la prise</p>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Un cadre vertical bien composé : le visage en haut, le buste et les mains au centre, un texte réservé en bas.">
+          <rect x="66" y="10" width="68" height="180" fill="#E7E0D2" stroke="#1C1A17" stroke-width="2"/>
+          <circle cx="100" cy="52" r="20" fill="#FAF6EF" stroke="#1C1A17" stroke-width="2"/>
+          <path d="M78 120c0-18 10-30 22-30s22 12 22 30" fill="#DCD3C2" stroke="#1C1A17" stroke-width="2"/>
+          <circle cx="93" cy="48" r="2.6" fill="#1C1A17"/><circle cx="107" cy="48" r="2.6" fill="#1C1A17"/>
+          <rect x="74" y="150" width="52" height="9" fill="#F2B441"/>
+          <rect x="74" y="164" width="38" height="9" fill="#F2B441"/>
+          <g font-family="JetBrains Mono, monospace" font-size="8" fill="#1C1A17">
+            <text x="138" y="55">visage</text><text x="138" y="118">buste</text><text x="138" y="160">texte</text>
+          </g>
+        </svg>
+        <p>Le cadre est construit sur la hauteur : visage dans le tiers haut, buste et mains au centre, bas réservé au texte incrusté. Rien n'est recadré, tout est prévu.</p>
+      </div>
+    </figure>
+
+    <ol class="steps">
+      <li><strong>La hauteur remplace la largeur comme axe de récit.</strong> En horizontal, on raconte de gauche à droite : deux personnes face à face, un sujet et son environnement côte à côte. En vertical, cet espace latéral n'existe plus. On raconte de haut en bas : le ciel puis la ville, le visage puis les mains, le titre puis l'action.</li>
+      <li><strong>La proximité est obligatoire.</strong> Un plan large fonctionne mal en vertical — le sujet devient minuscule au centre d'une longue bande. Le vertical veut du gros, du proche, du visage. C'est le format de l'intime et du frontal, pas du panorama.</li>
+      <li><strong>Un seul sujet à la fois.</strong> La bande étroite ne supporte pas deux personnes côte à côte ni une scène complexe. Un sujet, une idée, un plan : le vertical est monophonique, là où l'horizontal est polyphonique.</li>
+    </ol>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>Le format vertical n'a rien de nouveau ni d'inférieur : c'est celui de la quasi-totalité des portraits peints, des affiches, des couvertures de magazine et des icônes religieuses. L'être humain debout est un sujet vertical. Ce qui est récent, ce n'est pas le format, c'est son retour sur des écrans — après un siècle où le cinéma et la télévision avaient imposé l'horizontale. Filmer vertical, c'est renouer avec la façon la plus ancienne de cadrer un être humain.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s2">
+    <h2><span class="badge">2</span>La zone sûre</h2>
+    <p class="hat">Ce que les interfaces recouvrent, et qu'il faut garder libre</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Zone sûre</b> (<em>safe zone</em>) — la partie du cadre vertical qui ne sera recouverte par aucun élément d'interface : ni le nom du compte, ni la légende, ni les boutons, ni la barre de progression. Tout ce qui compte — visage, action, texte incrusté — doit y tenir. Ce qui déborde risque d'être caché sous une icône.</p></div>
+
+    <p class="lead">C'est la contrainte technique numéro un du vertical, et elle est invisible au tournage : les interfaces des applications ne s'affichent qu'à la diffusion. Il faut donc les imaginer pendant qu'on cadre.</p>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 320 300" role="img" aria-label="Un cadre vertical avec les zones recouvertes par l'interface : une bande en haut, une colonne de boutons à droite, et une bande de texte et de boutons en bas, laissant une zone sûre centrale.">
+          <rect x="0" y="0" width="320" height="300" fill="#F2EBDD"/>
+          <rect x="90" y="10" width="140" height="280" fill="#E7E0D2" stroke="#1C1A17" stroke-width="2.5"/>
+          <rect x="90" y="10" width="140" height="30" fill="#D7263D" opacity=".2"/>
+          <rect x="90" y="228" width="140" height="62" fill="#D7263D" opacity=".2"/>
+          <rect x="206" y="120" width="24" height="108" fill="#D7263D" opacity=".2"/>
+          <rect x="102" y="52" width="96" height="168" fill="#1F8A70" opacity=".16" stroke="#1F8A70" stroke-width="2" stroke-dasharray="5 4"/>
+          <g fill="#1C1A17">
+            <circle cx="216" cy="140" r="6"/><circle cx="216" cy="162" r="6"/><circle cx="216" cy="184" r="6"/>
+            <rect x="98" y="238" width="80" height="7" rx="2"/><rect x="98" y="250" width="60" height="7" rx="2"/>
+            <rect x="98" y="18" width="70" height="8" rx="2"/>
+          </g>
+          <g font-family="Bricolage Grotesque, sans-serif" font-size="12" font-weight="700" fill="#1F8A70" text-anchor="middle">
+            <text x="150" y="140">ZONE</text><text x="150" y="156">SÛRE</text>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="8.5" fill="#98111F">
+            <text x="234" y="26">compte, heure</text>
+            <text x="234" y="150">boutons</text>
+            <text x="234" y="244">légende</text>
+            <text x="234" y="256">et actions</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption><b>Trois zones sont mangées par l'interface, à des degrés variables selon les applications.</b> Le haut porte le nom du compte et l'heure du téléphone ; le bas, la légende et les boutons de partage — c'est la zone la plus recouverte ; la colonne droite, la pile de boutons d'action. La zone sûre centrale, un peu décalée vers la gauche, est le seul espace vraiment libre. Les proportions exactes varient, mais garde en repère : environ <strong>10 % en haut, 20 % en bas, une colonne à droite.</strong></figcaption>
+    </figure>
+
+    <h3>Les conséquences concrètes au tournage</h3>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Le visage se place dans le tiers haut de la zone sûre</strong>, jamais tout en haut du cadre où la bande d'interface risque de couper le front.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Le bas du cadre reste calme</strong> : c'est là que viendront la légende et les sous-titres. Ne place jamais une information importante dans les vingt derniers pour cent.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Décale légèrement le sujet vers la gauche</strong> si tu sais que la plateforme empile ses boutons à droite : tu évites qu'une main d'action recouvre une joue.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Tourne toujours un peu plus large que le cadrage final</strong>, pour garder une marge de recadrage : les zones sûres diffèrent d'une plateforme à l'autre, et un même plan devra parfois s'y adapter.</span></li>
+    </ul>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>La BMPCC 4K n'enregistre pas nativement en vertical : on garde le boîtier horizontal et on utilise les <strong>repères de cadre 9:16</strong> vus à l'épisode 2 (<code>Monitor</code> puis <code>Frame Guides</code>, ratio <code>9:16</code>). Les équerres verticales s'affichent au centre de l'écran ; compose ton sujet à l'intérieur, en imaginant les zones d'interface. Pour matérialiser la zone sûre, une astuce de terrain : deux morceaux de gaffer fin collés sur l'écran, un vers le haut, un vers le bas, à environ 10 et 20 pour cent. C'est rudimentaire et redoutablement efficace.</p>
+      <p class="rig">Vertical depuis la 4K <i>·</i> Frame Guides 9:16 <i>·</i> sujet centré <i>·</i> tourner plus large</p>
+    </div>
+
+    <div class="box phone">
+      <p class="box-label"><svg class="ic"><use href="#ic-phone"/></svg>Avec le téléphone</p>
+      <p>Le téléphone tenu vertical est l'outil idéal, mais son application de tournage n'affiche pas les zones d'interface des <em>autres</em> applications. Deux réflexes : garde le sujet et le texte dans les <strong>deux tiers centraux de la hauteur</strong>, et si tu prévois d'ajouter des sous-titres, réserve consciemment le bas. Certaines applications de montage vertical affichent des repères de zone sûre superposés — active-les si tu les as, ils suppriment toute devinette.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s3">
+    <h2><span class="badge">3</span>Composer sur la hauteur</h2>
+    <p class="hat">Étager au lieu de juxtaposer</p>
+
+    <p class="lead">Toutes les règles de l'épisode 4 restent vraies — les tiers, la ligne de regard, l'air devant le sujet, la hauteur de caméra — mais elles basculent d'un quart de tour. L'axe de composition n'est plus la largeur, c'est la hauteur.</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Étagement</b> — l'organisation des éléments par couches horizontales superposées, du haut vers le bas du cadre. C'est la composition typique du vertical : une bande de contexte en haut, le sujet au milieu, une base ou un texte en bas. Trois étages lisibles valent mieux qu'un sujet perdu au centre.</p></div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Type de plan vertical</th><th>Étage haut</th><th>Étage central</th><th>Étage bas</th></tr></thead>
+        <tbody>
+          <tr><td>Personne qui parle</td><td>Un peu d'air, ou un décor</td><td>Le visage, dans le tiers haut de la zone sûre</td><td>Buste, et réserve pour le texte</td></tr>
+          <tr><td>Démonstration d'un geste</td><td>Le visage ou le contexte</td><td>Les mains, l'action, au centre exact</td><td>Le plan de travail, réserve texte</td></tr>
+          <tr><td>Lieu, paysage vertical</td><td>Le ciel, le sommet, le haut du bâtiment</td><td>Le sujet principal, un point d'intérêt</td><td>Le premier plan, le sol</td></tr>
+          <tr><td>Produit, objet</td><td>Fond ou contexte</td><td>L'objet, gros, centré</td><td>Ombre portée, socle, texte</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Texte incrusté</b> (ou <em>titrage</em>, <em>surimpression</em>) — le texte ajouté par-dessus l'image : titre d'accroche, mots-clés, sous-titres. En vertical, il n'est pas un ajout décoratif mais un <strong>élément de composition à part entière</strong>, parce que la majorité des gens regardent sans le son. Le cadre doit lui réserver sa place dès le tournage.</p></div>
+
+    <p>La conséquence est nette : <strong>on cadre en laissant du vide pour le texte à venir.</strong> Un plan vertical parfaitement rempli de haut en bas ne laisse aucune place au titre, qui devra alors recouvrir le visage ou l'action. Le vide n'est pas une maladresse en vertical : c'est une réservation.</p>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>La très grande majorité des vidéos verticales sur les réseaux sont d'abord vues <strong>sans le son</strong> : dans les transports, en salle d'attente, au bureau. Le son ne s'active que si les trois premières secondes ont convaincu. Autrement dit, ta vidéo doit se comprendre <strong>muette</strong> — par le cadre, par l'action visible, et par le texte incrusté. C'est une contrainte de tournage, pas seulement de montage : filme des actions lisibles, des visages expressifs, et laisse la place au texte.</p>
+    </div>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>Le rythme du vertical est plus rapide que celui de l'horizontal : les plans y sont plus courts, les coupes plus fréquentes, parce que le pouce du spectateur est toujours prêt à balayer. Cela change ce que tu dois rapporter du tournage : <strong>davantage de plans, plus courts et plus variés</strong>, et surtout beaucoup d'inserts serrés — mains, détails, réactions — qui sont les mieux adaptés à la bande étroite. Un tournage vertical se couvre encore plus densément qu'un horizontal.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s4">
+    <h2><span class="badge">4</span>Natif ou recadré</h2>
+    <p class="hat">Le vrai calcul de résolution</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Tournage natif vertical</b> — filmer directement dans le format 9/16, téléphone tenu vertical ou caméra tournée sur le côté avec un support adapté. On obtient la pleine résolution dans le sens utile, et on compose exactement ce qu'on verra.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Recadrage depuis l'horizontal</b> — filmer en 16/9, puis extraire au montage une bande verticale. On perd une partie de l'image, mais on peut livrer les deux formats depuis un seul tournage. Viable uniquement si l'on a filmé en haute résolution et cadré en pensant à la bande.</p></div>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 460 240" role="img" aria-label="Comparaison des résolutions : un cadre 4K DCI horizontal de 4096 par 2160, la bande verticale 9/16 qu'on peut y découper mesurant 1215 par 2160, comparée au 1080 par 1920 attendu.">
+          <rect x="0" y="0" width="460" height="240" fill="#F2EBDD"/>
+          <rect x="30" y="40" width="240" height="126" fill="#E7E0D2" stroke="#1C1A17" stroke-width="2.5"/>
+          <rect x="115" y="40" width="71" height="126" fill="#1F8A70" opacity=".22"/>
+          <g stroke="#1F8A70" stroke-width="2.5" stroke-dasharray="6 4" fill="none"><rect x="115" y="40" width="71" height="126"/></g>
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#1C1A17">
+            <text x="34" y="34">4K DCI capté · 4096 x 2160</text>
+            <text x="118" y="182" fill="#1F8A70">bande 9:16</text>
+            <text x="118" y="194" fill="#1F8A70">1215 x 2160</text>
+          </g>
+          <path d="M300 40h30M300 166h30M315 40v126" stroke="#1C1A17" stroke-width="1.6"/>
+          <g stroke="#1C1A17" stroke-width="2.5">
+            <rect x="340" y="52" width="60" height="106" fill="#8A6A4F" opacity=".22"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#1C1A17">
+            <text x="340" y="46">cible réseaux</text>
+            <text x="340" y="176">1080 x 1920</text>
+          </g>
+          <g font-family="Bricolage Grotesque, sans-serif" font-size="12" font-weight="700" fill="#1F8A70">
+            <text x="300" y="214">1215 &gt; 1080 : le recadrage est net, sans agrandir</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption><b>Le calcul qui autorise à recadrer sans perte.</b> Une image 4K DCI de 4096 x 2160 fournit une bande verticale 9/16 de 1215 x 2160 pixels — plus que les 1080 x 1920 attendus par les réseaux. Le recadrage ne demande donc aucun agrandissement : la qualité reste parfaite. C'est le même calcul qu'à l'épisode 4, et il ne vaut que grâce à la haute résolution de départ.</figcaption>
+    </figure>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th></th><th>Natif vertical</th><th>Recadré depuis la 4K</th></tr></thead>
+        <tbody>
+          <tr><td>Résolution utile</td><td>Maximale</td><td>Excellente si captée en 4K, insuffisante depuis du 1080</td></tr>
+          <tr><td>Composition</td><td>Exacte, on voit ce qu'on aura</td><td>Approchée, il faut imaginer la bande</td></tr>
+          <tr><td>Livrer aussi en 16/9</td><td>Impossible sans perte majeure</td><td>Facile : c'est le format d'origine</td></tr>
+          <tr><td>Confort de tournage</td><td>Grand avec un téléphone, à improviser avec la Pocket</td><td>Le tournage reste horizontal, familier</td></tr>
+          <tr><td>À choisir quand</td><td>Le livrable est <strong>uniquement</strong> vertical</td><td>Les <strong>deux</strong> formats sont demandés</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>Recadrer un plan vertical depuis une capture en <strong>1080p horizontal</strong>. La bande extraite ne fait alors que 608 x 1080 pixels environ, très en dessous de la cible : le logiciel doit agrandir, et l'image devient molle. Le recadrage vertical n'est propre que depuis de la 4K. Si tu comptes recadrer, tourne en 4K DCI — c'est la condition, pas une option.</p>
+    </div>
+
+    <div class="box alt">
+      <p class="box-label"><svg class="ic"><use href="#ic-swap"/></svg>Les alternatives</p>
+      <p>Le meilleur des deux mondes, quand le budget le permet : tourner les <strong>plans clés deux fois</strong>, une prise horizontale et une prise verticale native, et se contenter du recadrage pour les plans secondaires. On obtient un vertical de qualité native là où ça compte — l'interview, l'ouverture — et un horizontal complet pour l'autre livrable. C'est un peu plus de tournage, jamais du travail perdu.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s5">
+    <h2><span class="badge">5</span>Les trois premières secondes</h2>
+    <p class="hat">Retenir, ou être balayé d'un coup de pouce</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Accroche</b> (<em>hook</em>) — ce qui se passe dans les toutes premières secondes d'une vidéo verticale et qui décide si le spectateur reste ou passe au contenu suivant d'un glissement du pouce. Sur les réseaux, la vidéo suivante est toujours à un geste — il n'y a ni patience ni bienveillance de départ.</p></div>
+
+    <p class="lead">C'est la différence la plus radicale avec l'horizontal. Une vidéo d'entreprise en 16/9 dispose de quelques secondes de générosité ; une vidéo verticale n'en a aucune. Le premier plan doit travailler, immédiatement, ou il n'y aura pas de second plan.</p>
+
+    <h3>Ce qui retient un cadreur peut préparer</h3>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-frame"/></svg><span><strong>Un plan qui pose une question visuelle.</strong> Un geste commencé mais pas fini, un objet inattendu, un cadre qui intrigue. On tourne donc l'accroche en pensant à l'énigme, pas à l'introduction.</span></li>
+      <li><svg class="ic"><use href="#ic-frame"/></svg><span><strong>Du mouvement dès la première image.</strong> Rappel de l'épisode 1 : l'œil va d'abord à ce qui bouge. Un plan d'ouverture parfaitement statique est plus facile à balayer qu'un plan où quelque chose est déjà en train de se passer.</span></li>
+      <li><svg class="ic"><use href="#ic-frame"/></svg><span><strong>Un visage, très tôt.</strong> Un regard, surtout un regard caméra, retient plus que n'importe quel paysage. Le vertical est le format du visage : sers-t'en dès la première seconde.</span></li>
+      <li><svg class="ic"><use href="#ic-frame"/></svg><span><strong>De la place pour un titre-accroche.</strong> Le texte des premières secondes fait la moitié du travail de rétention. Réserve-lui un tiers du cadre, en haut ou au centre, dès le tournage.</span></li>
+      <li><svg class="ic"><use href="#ic-frame"/></svg><span><strong>Pas de logo, pas de fondu lent, pas de compte à rebours.</strong> Ce sont des habitudes de l'horizontal télévisuel. En vertical, ils font fuir : on entre directement dans le vif.</span></li>
+    </ul>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>La rétention d'une vidéo verticale se mesure seconde par seconde, et la première chute survient presque toujours au tout début : c'est la marche la plus haute à franchir. Cela a une conséquence de tournage inattendue — le plan le plus soigné du tournage devrait être le <strong>premier</strong>, pas le plus spectaculaire ni le plus tardif. On répartit souvent son effort à l'envers : on garde le beau pour la fin, alors qu'en vertical, si le début ne retient pas, la fin n'est jamais vue.</p>
+    </div>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>Cette exigence d'accroche remonte jusqu'au tournage : il faut rapporter <strong>plusieurs ouvertures possibles</strong>. Tourne trois ou quatre plans qui pourraient chacun ouvrir la vidéo — un geste, un regard, un détail intrigant — pour que le montage puisse tester la meilleure accroche. Un tournage vertical qui ne rapporte qu'un seul plan d'ouverture enferme le montage dans un choix qu'il ne pourra pas corriger.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s6">
+    <h2><span class="badge">6</span>Livrer les deux formats</h2>
+    <p class="hat">Un seul tournage, deux exports propres</p>
+
+    <p class="lead">Le cas le plus fréquent en clientèle : « je veux une vidéo pour le site et des extraits pour les réseaux ». C'est un tournage horizontal en 4K, cadré pour le recadrage, et deux exports. Voici la méthode, décidée avant le premier plan.</p>
+
+    <ol class="steps">
+      <li><strong>Décide la hiérarchie.</strong> Quel format est le principal ? S'il s'agit surtout des réseaux, envisage le tournage natif vertical et un recadrage inverse pour le 16/9 — mais ce recadrage-là perd beaucoup. Dans le doute, le 16/9 reste la base la plus souple : il se recadre en vertical sans se perdre, l'inverse est presque impossible.</li>
+      <li><strong>Tourne en 4K DCI horizontal</strong>, condition sine qua non du recadrage vertical propre.</li>
+      <li><strong>Centre les sujets et affiche les repères 9:16.</strong> Aucun plan à deux personnes côte à côte, aucune information importante sur les bords latéraux, le sujet dans la bande centrale.</li>
+      <li><strong>Réserve le haut et le bas</strong> pour les zones d'interface et le texte. Cadre un peu large pour garder de la marge de recadrage.</li>
+      <li><strong>Tourne les plans clés deux fois</strong> si le temps le permet : une composition pensée 16/9, une pensée vertical. Ce sont les plans d'ouverture et l'interview qui méritent ce doublon.</li>
+      <li><strong>Au montage, exporte deux versions</strong> depuis le même projet : le 16/9 en 1920 x 1080, le 9/16 recadré en 1080 x 1920. Le vertical demande souvent un remontage — pas seulement un recadrage —, avec des plans plus courts et un texte adapté.</li>
+    </ol>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Livrable</th><th>Résolution d'export</th><th>Ce qu'il faut avoir tourné</th></tr></thead>
+        <tbody>
+          <tr><td>Site, YouTube 16/9</td><td class="m">1920 x 1080</td><td>Le tournage horizontal complet</td></tr>
+          <tr><td>Réseaux verticaux, recadré</td><td class="m">1080 x 1920</td><td>4K DCI, sujets centrés, marge de recadrage</td></tr>
+          <tr><td>Réseaux verticaux, natif</td><td class="m">1080 x 1920</td><td>Prises verticales dédiées des plans clés</td></tr>
+          <tr><td>Format carré, certains fils</td><td class="m">1080 x 1080</td><td>Se recadre depuis n'importe quel plan à sujet centré</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>La vraie compétence du vertical, c'est de ne jamais le subir. La question « où cette vidéo sera-t-elle vue ? » se pose <strong>avant</strong> le premier plan, jamais après — c'est la première question du métier, et l'épisode 9 en fera le pivot de toute la préparation. Poser cette question à ton client, c'est déjà te distinguer de quatre-vingt-dix pour cent des gens qui filment.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s7">
+    <h2><span class="badge">7</span>Le protocole vertical</h2>
+    <p class="hat">Avant, pendant, à l'export</p>
+    <ul class="check">
+      <li>Le livrable est-il vertical seul, ou les deux formats ? La réponse décide tout</li>
+      <li>Si les deux : je tourne en 4K DCI horizontal, sujets centrés</li>
+      <li>Si vertical seul : je tourne nativement, téléphone vertical ou Pocket sur le côté</li>
+      <li>Les repères de cadre 9:16 sont-ils affichés ?</li>
+      <li>Le visage est-il dans le tiers haut de la zone sûre, pas tout en haut ?</li>
+      <li>Le bas du cadre est-il réservé au texte et aux sous-titres ?</li>
+      <li>Le sujet est-il légèrement décalé de la colonne de boutons de droite ?</li>
+      <li>Ai-je pensé la composition en étages : haut, centre, bas ?</li>
+      <li>La vidéo se comprend-elle sans le son ?</li>
+      <li>Ai-je tourné plusieurs plans d'ouverture possibles ?</li>
+      <li>Ai-je davantage d'inserts serrés que pour un tournage horizontal ?</li>
+      <li>À l'export : bonne résolution pour chaque format, zone sûre respectée ?</li>
+    </ul>
+  </section>
+
+  <section class="mission" id="exercice">
+    <div class="head">
+      <svg class="ic" aria-hidden="true" style="width:24px;height:24px;color:#F2B441"><use href="#ic-target"/></svg>
+      <div><span class="k">Exercice pratique · Épisode 7</span><h2>Un sujet, trois cadres verticaux</h2></div>
+    </div>
+    <div class="body">
+      <div class="mspecs">
+        <div><span>Durée</span><b>40 minutes</b></div>
+        <div><span>Matériel</span><b>Un téléphone</b></div>
+        <div><span>Lieu</span><b>Chez toi</b></div>
+        <div><span>Seul ?</span><b>Oui</b></div>
+      </div>
+
+      <h4>Première partie — l'étagement</h4>
+      <p>Choisis une action simple à filmer en vertical : préparer une boisson, écrire une carte, arroser une plante. Filme trois plans verticaux de dix secondes, en construisant chaque fois trois étages nets.</p>
+      <ol class="steps">
+        <li><strong>Visage en haut, mains au centre, réserve en bas.</strong> Recule assez pour que les trois étages tiennent.</li>
+        <li><strong>Insert des mains plein cadre</strong>, centré exactement, avec une réserve haute et basse pour le texte.</li>
+        <li><strong>Plan d'ambiance vertical du lieu</strong>, un objet au premier plan bas, le fond en haut.</li>
+      </ol>
+
+      <h4>Seconde partie — la zone sûre</h4>
+      <p>Sur le plan 1, colle mentalement — ou avec deux morceaux de ruban sur l'écran — les zones d'interface : 10 % en haut, 20 % en bas, une colonne à droite. Refais le plan 1 en <strong>gardant tout ce qui compte dans la zone sûre</strong> centrale, sujet légèrement décalé à gauche.</p>
+
+      <h4>Troisième partie — l'accroche muette</h4>
+      <p>Filme <strong>trois ouvertures différentes</strong> de trois secondes chacune pour la même vidéo : un geste commencé, un regard caméra, un détail intrigant. Regarde-les sans le son et demande-toi laquelle t'empêcherait de balayer.</p>
+
+      <div class="success">
+        <p class="box-label"><svg class="ic"><use href="#ic-check"/></svg>Tu as réussi si…</p>
+        <ul>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tes trois premiers plans montrent trois étages lisibles, et non un sujet perdu au centre d'une longue bande ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>sur le plan retravaillé, rien d'important ne tombe dans les 10 % du haut, les 20 % du bas, ni la colonne de droite ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu as laissé un vide franc pour un futur texte, sans le combler par réflexe ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu peux dire, parmi tes trois ouvertures, laquelle retient le mieux <strong>sans le son</strong>, et pourquoi ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>aucun de tes plans ne ressemble à un 16/9 dont on aurait coupé les côtés.</span></li>
+        </ul>
+      </div>
+
+      <h4>Pour aller plus loin</h4>
+      <p>Reprends un plan horizontal que tu avais tourné pour l'exercice de l'épisode 4, et tente de le recadrer en vertical. Selon que tu avais centré le sujet ou non, l'opération réussira ou échouera — et tu vérifieras, cas concret à l'appui, pourquoi la question du format se pose avant le tournage et jamais après.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2><span class="badge">?</span>Quiz</h2>
+    <p class="hat">Cinq questions — la réponse est dans le dépli</p>
+
+    <details>
+      <summary>Pourquoi ne peut-on pas simplement recadrer n'importe quel 16/9 en vertical ?</summary>
+      <div class="ans"><p><b>Parce que le sujet, composé pour la largeur, tombe souvent hors de la bande verticale centrale.</b> Un plan horizontal où la personne est placée sur le tiers gauche perd complètement son sujet une fois réduit à une bande centrale. Le recadrage n'est possible que si l'on a filmé en pensant à cette bande, c'est-à-dire en centrant les sujets — et seulement depuis de la 4K, pour garder la résolution.</p></div>
+    </details>
+
+    <details>
+      <summary>Où place-t-on le visage dans un cadre vertical, et pourquoi pas tout en haut ?</summary>
+      <div class="ans"><p><b>Dans le tiers haut de la zone sûre, pas au bord supérieur du cadre.</b> Le haut du cadre, environ 10 %, est recouvert par le nom du compte et l'heure du téléphone selon les plateformes ; un visage collé en haut risque d'y perdre son front. On garde aussi le bas libre — environ 20 % — pour la légende et les sous-titres, et on décale légèrement le sujet à gauche pour éviter la colonne de boutons de droite.</p></div>
+    </details>
+
+    <details>
+      <summary>Tu comptes recadrer tes plans verticaux au montage. En quelle résolution dois-tu tourner, et pourquoi ?</summary>
+      <div class="ans"><p><b>En 4K DCI, jamais en 1080p.</b> Une image 4K de 4096 x 2160 fournit une bande verticale de 1215 x 2160 pixels, supérieure à la cible de 1080 x 1920 : le recadrage est net, sans agrandissement. Depuis du 1080p horizontal, la même bande ne ferait qu'environ 608 x 1080 pixels, très en dessous de la cible, et le logiciel devrait agrandir en dégradant l'image.</p></div>
+    </details>
+
+    <details>
+      <summary>Pourquoi la vidéo verticale doit-elle se comprendre sans le son ?</summary>
+      <div class="ans"><p><b>Parce que la majorité des gens la regardent d'abord muette</b> — dans les transports, en salle d'attente, au bureau — et n'activent le son que si les premières secondes les ont convaincus. La conséquence est une contrainte de tournage : filmer des actions lisibles, des visages expressifs, et réserver dès la prise la place du texte incrusté, qui porte la moitié du message.</p></div>
+    </details>
+
+    <details>
+      <summary>Quel plan d'un tournage vertical mérite le plus de soin, et pourquoi ?</summary>
+      <div class="ans"><p><b>Le tout premier, celui de l'accroche.</b> Sur les réseaux, la vidéo suivante est à un coup de pouce, et la plus grande chute d'audience survient dans les premières secondes. Si le début ne retient pas, la suite — même excellente — ne sera jamais vue. D'où le conseil de tourner plusieurs ouvertures possibles, pour que le montage teste la plus efficace : on répartit souvent son effort à l'envers en gardant le meilleur pour la fin.</p></div>
+    </details>
+  </section>
+
+  <section class="teaser">
+    <p class="eyebrow">La suite</p>
+    <h2>Épisode 8 — Le tournage au service du montage</h2>
+    <p>L'épisode qui relie enfin les deux académies. Pourquoi le meilleur cadreur pense en monteur : le raccord, le faux raccord, le raccord dans le mouvement et le raccord regard. Nommer et organiser ses fichiers pour qu'ils se classent seuls, le journal de tournage et la phrase du plan devenue méthode, la sauvegarde en double sur le terrain. Le workflow complet du retour de tournage : décharger, vérifier, sauvegarder, avant même de dormir. Et la liste des plans qu'un monteur réclame toujours et qu'on oublie toujours de tourner.</p>
+  </section>
+
+  <nav class="pager" aria-label="Navigation entre les épisodes">
+    <a href="episode6-le-son.html">Précédent</a>
+    <a href="index.html">Sommaire</a>
+    <a class="next" href="episode8-au-service-du-montage.html">Suivant — Épisode 8</a>
+  </nav>
+
+  <footer>
+    <p><strong>L'Académie du Cadreur</strong> — Épisode 7 sur 9, plus un hors-série matériel.</p>
+    <p>Les prix et les générations de matériel évoluent : ce sont les critères de choix qui comptent, pas les références citées.</p>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.6});
+  document.querySelectorAll('.rail').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>

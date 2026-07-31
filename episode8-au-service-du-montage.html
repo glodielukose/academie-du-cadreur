@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 8 — Le tournage au service du montage · L'Académie du Cadreur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EF;
+  --paper2:#F2EBDD;
+  --ink:#1C1A17;
+  --ink-soft:#4A443C;
+  --rec:#D7263D;
+  --gold:#F2B441;
+  --green:#1F8A70;
+  --blue:#2A4D6E;
+  --violet:#6B4E9B;
+  --brown:#8A6A4F;
+  --w:min(880px,100%);
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:17.5px;line-height:1.62;
+  font-optical-sizing:auto;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{width:var(--w);margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- icônes ---------- */
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;vertical-align:-3.5px;flex:0 0 auto}
+
+/* ---------- barre du haut ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--paper);
+  border-bottom:3px solid var(--ink)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding:9px 18px}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--disp);
+  font-weight:700;letter-spacing:-.01em;font-size:15px}
+.mark svg{width:26px;height:26px;flex:0 0 auto}
+.mark span b{color:var(--gold);font-weight:700}
+.btn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--disp);font-weight:600;font-size:13.5px;text-decoration:none;
+  color:var(--ink);background:var(--gold);border:2px solid var(--paper);
+  padding:5px 12px;border-radius:2px;transition:transform .15s}
+.btn:hover{transform:translate(-1px,-1px)}
+
+/* ---------- panneau signature : équerres de viseur ---------- */
+.panel{
+  position:relative;background:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--ink);padding:26px 20px 24px;margin:0 0 34px;
+  background-image:
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));
+  background-repeat:no-repeat;
+  background-size:16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px;
+  background-position:
+    left 8px top 8px,left 8px top 8px,
+    right 8px top 8px,right 8px top 8px,
+    left 8px bottom 8px,left 8px bottom 8px,
+    right 8px bottom 8px,right 8px bottom 8px;
+}
+.panel > :first-child{margin-top:0}
+.panel > :last-child{margin-bottom:0}
+
+/* ---------- hero : on regarde dans le viseur ---------- */
+.hero{background:var(--ink);color:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--rec);padding:0;margin:26px 0 34px;position:relative;overflow:hidden}
+.hero-in{position:relative;padding:20px 20px 24px}
+.vf{display:flex;align-items:center;gap:10px;font-family:var(--mono);
+  font-size:11.5px;letter-spacing:.09em;color:var(--gold);text-transform:uppercase}
+.vf .dot{width:10px;height:10px;border-radius:50%;background:var(--rec);
+  animation:rec 1.9s steps(1,end) infinite}
+@keyframes rec{0%,55%{opacity:1}56%,100%{opacity:.15}}
+.vf .tc{margin-left:auto;color:#9C958A}
+.eyebrow{font-family:var(--disp);font-weight:700;font-size:12.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);margin:22px 0 6px}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.1rem,8.4vw,3.5rem);
+  line-height:.98;letter-spacing:-.025em;margin:0 0 10px}
+.sub{font-size:1.06rem;color:#D9D2C6;margin:0;max-width:36ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.chip{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border:1.5px solid #55504A;
+  color:#D9D2C6;border-radius:2px}
+
+/* ---------- titres ---------- */
+h2{font-family:var(--disp);font-weight:800;font-size:clamp(1.45rem,5.2vw,1.95rem);
+  line-height:1.06;letter-spacing:-.02em;margin:0 0 4px;display:flex;gap:12px;align-items:flex-start}
+h3{font-family:var(--disp);font-weight:700;font-size:1.14rem;letter-spacing:-.01em;
+  margin:26px 0 6px}
+h4{font-family:var(--disp);font-weight:700;font-size:.98rem;margin:18px 0 4px}
+.hat{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 18px}
+.badge{flex:0 0 auto;width:38px;height:42px;background:var(--ink);color:var(--gold);
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:15px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-top:2px}
+p{margin:0 0 14px}
+strong{font-weight:600}
+.lead{font-size:1.08rem}
+
+/* ---------- définitions ---------- */
+.def{border-left:5px solid var(--ink);background:var(--paper2);padding:11px 14px;margin:0 0 16px}
+.def b{font-family:var(--disp);font-weight:700}
+.def .tag{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:2px}
+
+/* ---------- encarts ---------- */
+.box{border:2.5px solid var(--ink);border-left-width:8px;padding:14px 15px;margin:20px 0;
+  background:var(--paper2)}
+.box p:last-child{margin-bottom:0}
+.box-label{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;
+  font-size:.9rem;letter-spacing:.03em;text-transform:uppercase;margin:0 0 7px}
+.pocket{border-left-color:var(--gold);background:#FDF4E0}
+.pocket .box-label{color:#8A5E06}
+.phone{border-left-color:var(--green);background:#E8F4F0}
+.phone .box-label{color:#125F4C}
+.edit{border-left-color:var(--blue);background:#E9EFF5}
+.edit .box-label{color:var(--blue)}
+.trap{border-left-color:var(--rec);background:#FBE9EB}
+.trap .box-label{color:#98111F}
+.know{border-left-color:var(--violet);background:#EFEAF6}
+.know .box-label{color:var(--violet)}
+.alt{border-left-color:var(--brown);background:#F3EBE2}
+.alt .box-label{color:#6B4F37}
+
+/* ---------- réglages en monospace ---------- */
+.rig{font-family:var(--mono);font-size:13.5px;background:var(--ink);color:var(--gold);
+  padding:10px 13px;margin:14px 0;overflow-x:auto;white-space:nowrap;border-radius:2px}
+.rig i{color:#9C958A;font-style:normal}
+code{font-family:var(--mono);font-size:.88em;background:var(--paper2);
+  border:1px solid #DCD3C2;padding:1px 5px;border-radius:2px}
+
+/* ---------- listes ---------- */
+ul,ol{margin:0 0 15px;padding-left:1.25em}
+li{margin-bottom:7px}
+ul.clean{list-style:none;padding-left:0}
+ul.clean li{display:flex;gap:9px;align-items:flex-start}
+ul.clean .ic{margin-top:4px}
+ol.steps{list-style:none;padding-left:0;counter-reset:st}
+ol.steps > li{counter-increment:st;position:relative;padding-left:44px;margin-bottom:14px}
+ol.steps > li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:33px;
+  background:var(--gold);border:2px solid var(--ink);display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:13px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+
+/* ---------- sommaire en cartes ---------- */
+.cards{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 0}
+@media(min-width:600px){.cards{grid-template-columns:1fr 1fr}}
+.card{display:block;text-decoration:none;border:2.5px solid var(--ink);background:var(--paper);
+  padding:12px 13px;box-shadow:4px 4px 0 var(--ink);transition:transform .14s,box-shadow .14s}
+.card:hover,.card:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rec)}
+.card .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--rec)}
+.card .t{font-family:var(--disp);font-weight:700;font-size:1.02rem;line-height:1.15;margin:2px 0 3px}
+.card .d{font-size:.9rem;color:var(--ink-soft);line-height:1.4}
+
+/* ---------- tableaux ---------- */
+.tw{overflow-x:auto;margin:18px 0;border:2.5px solid var(--ink);background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th{background:var(--ink);color:var(--paper);font-family:var(--disp);font-weight:700;
+  text-align:left;padding:9px 11px;font-size:.86rem;letter-spacing:.02em}
+td{padding:9px 11px;border-top:1.5px solid #DCD3C2;vertical-align:top}
+tbody tr:nth-child(even){background:var(--paper2)}
+td .m{font-family:var(--mono);font-size:.86em}
+
+/* ---------- figures et SVG ---------- */
+figure{margin:22px 0}
+figcaption{font-size:.86rem;color:var(--ink-soft);margin-top:9px;line-height:1.45}
+figcaption b{font-family:var(--disp)}
+.frames{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.frames{grid-template-columns:repeat(3,1fr)}}
+.fr{border:2.5px solid var(--ink);background:#E7E0D2;position:relative;overflow:hidden}
+.fr svg{display:block;width:100%;height:auto;background:#E7E0D2}
+.fr .lbl{position:absolute;left:0;bottom:0;right:0;background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:10.5px;padding:3px 6px;display:flex;justify-content:space-between;gap:6px}
+.fr .lbl em{color:var(--gold);font-style:normal}
+.diagram{border:2.5px solid var(--ink);background:var(--paper2)}
+.diagram svg{display:block;width:100%;height:auto}
+.compare{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0}
+@media(min-width:560px){.compare{grid-template-columns:1fr 1fr}}
+.vs{border:2.5px solid var(--ink);background:var(--paper2)}
+.vs svg{display:block;width:100%;height:auto}
+.vs p{margin:0;padding:9px 11px;font-size:.88rem;border-top:2.5px solid var(--ink)}
+.vs .tt{font-family:var(--disp);font-weight:700;font-size:.82rem;letter-spacing:.08em;
+  text-transform:uppercase;padding:6px 11px;color:var(--paper)}
+.vs.bad .tt{background:var(--rec)}
+.vs.good .tt{background:var(--green)}
+
+/* ---------- Iris, la mascotte ---------- */
+.iris{display:flex;gap:13px;align-items:flex-start;margin:22px 0}
+.iris .av{flex:0 0 auto;width:64px}
+.iris .av svg{display:block;width:100%;height:auto}
+.bub{position:relative;background:var(--paper);border:2.5px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);padding:12px 14px;font-size:.98rem}
+.bub p:last-child{margin-bottom:0}
+.bub::before{content:"";position:absolute;left:-11px;top:18px;width:0;height:0;
+  border:9px solid transparent;border-right-color:var(--ink)}
+.bub::after{content:"";position:absolute;left:-7px;top:18px;width:0;height:0;
+  border:9px solid transparent;border-right-color:var(--paper)}
+.bub .who{font-family:var(--disp);font-weight:700;font-size:.78rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--rec);display:block;margin-bottom:3px}
+
+/* ---------- fil conducteur : la ligne de point ---------- */
+.rail{display:grid;place-items:center;margin:0 0 34px;height:64px}
+.rail svg{width:34px;height:34px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;
+  opacity:.55;transform:rotate(-30deg) scale(.72)}
+.rail.in svg{opacity:1;transform:rotate(0) scale(1)}
+.rail{position:relative}
+.rail i{position:absolute;top:0;bottom:0;left:50%;width:0;border-left:2px dashed #C9BFAC}
+.rail svg{position:relative;background:var(--paper);border-radius:50%}
+
+/* ---------- fiche de mission ---------- */
+.mission{border:3px solid var(--ink);box-shadow:7px 7px 0 var(--gold);background:var(--paper);
+  margin:30px 0 34px}
+.mission .head{background:var(--ink);color:var(--paper);padding:13px 18px;
+  display:flex;align-items:center;gap:11px}
+.mission .head .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);
+  text-transform:uppercase}
+.mission .head h2{color:var(--paper);font-size:1.35rem;margin:0;display:block}
+.mission .body{padding:18px}
+.mspecs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);
+  margin:0 0 18px;background:var(--paper2)}
+@media(min-width:600px){.mspecs{grid-template-columns:repeat(4,1fr)}}
+.mspecs div{padding:9px 11px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.mspecs div:last-child{border-right:0}
+.mspecs span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft)}
+.mspecs b{font-family:var(--disp);font-size:.95rem}
+.success{border:2.5px solid var(--green);border-left-width:8px;background:#E8F4F0;padding:14px 15px}
+.success .box-label{color:#125F4C}
+.success ul{list-style:none;padding-left:0;margin-bottom:0}
+.success li{display:flex;gap:9px;align-items:flex-start}
+.success .ic{margin-top:4px;color:var(--green)}
+
+/* ---------- checklist ---------- */
+.check{list-style:none;padding-left:0}
+.check li{display:flex;gap:10px;align-items:flex-start;border-bottom:1.5px dashed #D3C9B6;
+  padding-bottom:7px}
+.check li::before{content:"";flex:0 0 auto;width:16px;height:16px;border:2.5px solid var(--ink);
+  margin-top:5px;background:var(--paper)}
+
+/* ---------- quiz ---------- */
+details{border:2.5px solid var(--ink);background:var(--paper);margin:0 0 10px;
+  box-shadow:3px 3px 0 var(--ink)}
+details[open]{background:var(--paper2)}
+summary{cursor:pointer;padding:12px 14px;font-family:var(--disp);font-weight:700;
+  font-size:1rem;display:flex;gap:11px;align-items:flex-start;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"?";flex:0 0 auto;width:26px;height:29px;background:var(--violet);
+  color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:13px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+details .ans{padding:0 14px 13px 51px;font-size:.96rem}
+details .ans p:last-child{margin-bottom:0}
+details .ans b{font-family:var(--disp);color:var(--green)}
+
+/* ---------- teaser + navigation ---------- */
+.teaser{background:var(--ink);color:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--gold);padding:22px 20px;margin:30px 0 34px}
+.teaser .eyebrow{margin-top:0}
+.teaser h2{color:var(--paper);font-size:1.5rem}
+.teaser p{color:#D9D2C6;margin-bottom:0}
+nav.pager{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 46px}
+nav.pager a,nav.pager span{flex:1 1 auto;text-align:center;text-decoration:none;
+  font-family:var(--disp);font-weight:700;font-size:.9rem;padding:11px 12px;
+  border:2.5px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink);
+  transition:transform .14s,box-shadow .14s}
+nav.pager a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rec)}
+nav.pager span{opacity:.4;box-shadow:none}
+nav.pager a.next{background:var(--gold)}
+footer{border-top:3px solid var(--ink);padding:18px 0 40px;font-size:.86rem;color:var(--ink-soft)}
+footer p{margin:0 0 4px}
+
+a:focus-visible,summary:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rail svg{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+  <symbol id="ic-cam" viewBox="0 0 24 24"><rect x="2" y="7" width="13.5" height="10.5" rx="1.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5z"/><circle cx="7" cy="12.2" r="2.1"/></symbol>
+  <symbol id="ic-cut" viewBox="0 0 24 24"><path d="M20 4 8.9 15.1M20 20 8.9 8.9"/><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/></symbol>
+  <symbol id="ic-bulb" viewBox="0 0 24 24"><path d="M9.5 21h5M10 18h4"/><path d="M12 3a6 6 0 0 1 3.4 10.9c-.6.5-.9 1.2-.9 2h-5c0-.8-.3-1.5-.9-2A6 6 0 0 1 12 3z"/></symbol>
+  <symbol id="ic-warn" viewBox="0 0 24 24"><path d="M12 3.2 21.6 20.3H2.4z"/><path d="M12 9.5v5M12 17.4h.01"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><rect x="6" y="2.2" width="12" height="19.6" rx="2.2"/><path d="M10 5.4h4"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M3.8 12.6 9.4 18.2 20.2 6.4"/></symbol>
+  <symbol id="ic-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 1.4v3.4M12 19.2v3.4M1.4 12h3.4M19.2 12h3.4"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 6.8v5.6l4 2.1"/></symbol>
+  <symbol id="ic-ear" viewBox="0 0 24 24"><path d="M8.6 21c0-2.1-1-3.1-2.4-4.6"/><path d="M8 8.4a4 4 0 0 1 8 0c0 2.6-2.1 3.1-2.1 5.6a2.6 2.6 0 0 1-5.2 0"/></symbol>
+  <symbol id="ic-frame" viewBox="0 0 24 24"><path d="M3.5 8.5V3.5h5M15.5 3.5h5v5M20.5 15.5v5h-5M8.5 20.5h-5v-5"/></symbol>
+  <symbol id="ic-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3.4-3.4M20 16H7l3.4 3.4"/></symbol>
+
+  <symbol id="ap" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#F2B441" stroke="#1C1A17" stroke-width="2.6"/>
+    <path d="M32 19 20.7 25.5 20.7 38.5 32 45 43.3 38.5 43.3 25.5Z" fill="#1C1A17"/>
+    <g stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round">
+      <path d="M32 19 6.9 17.5M20.7 25.5 6.9 46.5M20.7 38.5 32 61M32 45 57.1 46.5M43.3 38.5 57.1 17.5M43.3 25.5 32 3"/>
+    </g>
+  </symbol>
+
+  <symbol id="iris" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#F2B441" stroke="#1C1A17" stroke-width="2.6"/>
+    <path d="M32 19 20.7 25.5 20.7 38.5 32 45 43.3 38.5 43.3 25.5Z" fill="#1C1A17"/>
+    <g stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round">
+      <path d="M32 19 6.9 17.5M20.7 25.5 6.9 46.5M20.7 38.5 32 61M32 45 57.1 46.5M43.3 38.5 57.1 17.5M43.3 25.5 32 3"/>
+    </g>
+    <circle cx="28.2" cy="29.4" r="2.9" fill="#FAF6EF"/>
+    <circle cx="36" cy="30.4" r="1.6" fill="#FAF6EF"/>
+  </symbol>
+
+  <g id="scene" fill="none" stroke="#1C1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <rect x="18" y="28" width="36" height="46" fill="#F7F1E4"/>
+    <path d="M36 28v46M18 51h36"/>
+    <path d="M0 105h200"/>
+    <path d="M166 105v-11h16v11z" fill="#EFE6D6"/>
+    <path d="M174 94c-6-3-8-9-6-13 4 1 7 5 6 13zM174 94c5-4 6-10 4-13-4 2-6 6-4 13z"/>
+    <path d="M91 30.5c1-6 17-6 18 0 1 4 0 6 0 6" fill="#1C1A17" stroke="none"/>
+    <circle cx="100" cy="40" r="9.5" fill="#FAF6EF"/>
+    <path d="M91 33c1-5 17-5 18 0" />
+    <path d="M95.6 37.2h2M102.4 37.2h2"/>
+    <circle cx="96.7" cy="39.4" r="1" fill="#1C1A17" stroke="none"/>
+    <circle cx="103.3" cy="39.4" r="1" fill="#1C1A17" stroke="none"/>
+    <path d="M97.4 45.4c1.6 1.4 3.6 1.4 5.2 0"/>
+    <path d="M97.5 48.6v4.4M102.5 48.6v4.4"/>
+    <path d="M88 58q4-6.5 12-6.5T112 58l2 26H86z" fill="#E7E0D2"/>
+    <path d="M88 60 83.5 78.5"/>
+    <circle cx="82.6" cy="81.2" r="3.1" fill="#FAF6EF"/>
+    <path d="M112 60.5 116 71l-4.5 6"/>
+    <path d="M104.5 71.5h9.5l-1.2 8.5h-7.1z" fill="#F7F1E4"/>
+    <path d="M114 74h2.6a2 2 0 0 1 0 4H113.6"/>
+    <path d="M107 68.5c-1.5-2 1.5-3 0-5M111 68.5c-1.5-2 1.5-3 0-5"/>
+    <circle cx="109.5" cy="80.5" r="3.1" fill="#FAF6EF"/>
+    <path d="M92.5 84 91 105M107.5 84 109 105"/>
+    <path d="M88 105h4M106 105h5"/>
+  </g>
+</defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="mark"><svg aria-hidden="true"><use href="#ap"/></svg><span>L'Académie du <b>Cadreur</b></span></span>
+    <a class="btn" href="index.html"><svg class="ic"><use href="#ic-list"/></svg>Sommaire</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-in">
+      <p class="vf"><span class="dot"></span>REC<span>A001 · scène 3 · prise 2</span><span class="tc">00:08:00:00</span></p>
+      <p class="eyebrow">Épisode 8 sur 9</p>
+      <h1>Au service<br>du montage</h1>
+      <p class="sub">Le pont entre les deux académies : penser en monteur, nommer ses fichiers, sécuriser ses rushes, et ne jamais rentrer avec un trou.</p>
+      <div class="chips">
+        <span class="chip">Lecture 35 min</span>
+        <span class="chip">Exercice 45 min</span>
+        <span class="chip">Méthode terrain</span>
+        <span class="chip">Le raccord</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="badge">0</span>Où tu en es</h2>
+    <p class="hat">Rappel-éclair des épisodes 1 à 7</p>
+    <p>Tu couvres une action, tu domptes la caméra, tu choisis tes objectifs, tu composes et tu bouges, tu poses la lumière, tu enregistres un son propre, et tu maîtrises le vertical. Tu sais tout faire sur le terrain. Cet épisode répond à la seule question qui reste : <strong>ces rushes se monteront-ils vraiment ?</strong></p>
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>Ma question fétiche depuis l'épisode 1 — « se raccordera-t-il ? » — trouve ici sa réponse complète. Un cadreur ne fabrique pas des plans, il fabrique la matière première d'un montage qu'il ne fera peut-être pas lui-même. Le meilleur compliment qu'un monteur puisse te faire, c'est : « c'était facile à monter. » Cet épisode t'apprend à le mériter.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="badge">·</span>Au programme</h2>
+    <p class="hat">Sept sections, un exercice, un quiz</p>
+    <div class="cards">
+      <a class="card" href="#s1"><span class="n">SECTION 1</span><p class="t">Penser en monteur</p><p class="d">Le raccord, le faux raccord, et les quatre raccords qui marchent.</p></a>
+      <a class="card" href="#s2"><span class="n">SECTION 2</span><p class="t">Nommer les fichiers</p><p class="d">Pour qu'ils se classent seuls, sans toi.</p></a>
+      <a class="card" href="#s3"><span class="n">SECTION 3</span><p class="t">Le journal de tournage</p><p class="d">La phrase du plan devenue méthode.</p></a>
+      <a class="card" href="#s4"><span class="n">SECTION 4</span><p class="t">Sauvegarder sur le terrain</p><p class="d">La règle du 3-2-1, la carte pleine, le double.</p></a>
+      <a class="card" href="#s5"><span class="n">SECTION 5</span><p class="t">Le retour de tournage</p><p class="d">Décharger, vérifier, sauvegarder, avant de dormir.</p></a>
+      <a class="card" href="#s6"><span class="n">SECTION 6</span><p class="t">Ce que le monteur réclame toujours</p><p class="d">La liste des plans qu'on oublie.</p></a>
+      <a class="card" href="#s7"><span class="n">SECTION 7</span><p class="t">Livrer les rushes</p><p class="d">Proxys, structure, ce qu'on transmet.</p></a>
+      <a class="card" href="#exercice"><span class="n">EXERCICE</span><p class="t">Une séquence montable en aveugle</p><p class="d">45 minutes, remise à un monteur imaginaire.</p></a>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s1">
+    <h2><span class="badge">1</span>Penser en monteur</h2>
+    <p class="hat">Le raccord est la vraie unité du récit</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Raccord</b> — le passage d'un plan au suivant, et la façon dont il se lit. Un bon raccord est invisible : l'œil passe d'un plan à l'autre sans accroc. Le raccord ne se fabrique pas au montage, il se <strong>prépare au tournage</strong> — le monteur ne peut assembler que ce que le cadreur a récolté.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Faux raccord</b> (<em>jump cut</em>) — une coupe qui saute à l'œil, parce que deux plans trop semblables se suivent ou parce qu'un détail a changé entre eux : une main qui téléporte, un verre à moitié plein puis plein, une lumière qui bascule. C'est le défaut de montage le plus visible, et sa cause est presque toujours un manque de couverture au tournage.</p></div>
+
+    <h3>Les quatre raccords qui fonctionnent, et ce qu'ils exigent de toi</h3>
+    <ol class="steps">
+      <li><strong>Le raccord dans l'axe et la valeur.</strong> On passe d'un large à un gros plan du même sujet. Il faut donc avoir tourné les deux valeurs, du même côté de la ligne, avec au moins trente degrés d'écart ou un vrai changement d'échelle — tout ce que disait l'épisode 4.</li>
+      <li><strong>Le raccord dans le mouvement.</strong> Un geste commencé dans un plan se termine dans le suivant : une main qui saisit une tasse en plan large, la tasse qui arrive aux lèvres en gros plan. Il faut avoir filmé le geste <strong>en entier dans les deux valeurs</strong>, pour que le monteur choisisse où couper.</li>
+      <li><strong>Le raccord regard.</strong> Un personnage regarde hors champ, le plan suivant montre ce qu'il regarde. Il faut avoir tourné les deux : le regard, puis son objet, en respectant la direction du regard.</li>
+      <li><strong>Le raccord par plan de coupe.</strong> On masque une coupe dans une même prise — pour raccourcir une phrase — en posant par-dessus un insert des mains, un plan du lieu, un auditeur. Il faut avoir tourné ces plans de coupe, sinon la coupe reste visible.</li>
+    </ol>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 460 200" role="img" aria-label="Un raccord dans le mouvement : plan large d'une main saisissant une tasse, puis gros plan de la tasse arrivant aux lèvres, le geste se poursuivant d'un plan à l'autre.">
+          <rect x="0" y="0" width="460" height="200" fill="#F2EBDD"/>
+          <rect x="24" y="30" width="180" height="120" fill="#E7E0D2" stroke="#1C1A17" stroke-width="2.5"/>
+          <rect x="256" y="30" width="180" height="120" fill="#E7E0D2" stroke="#1C1A17" stroke-width="2.5"/>
+          <g stroke="#1C1A17" stroke-width="2.5" fill="#FAF6EF">
+            <circle cx="90" cy="70" r="18"/>
+            <path d="M74 150c0-16 8-26 16-26s16 10 16 26" fill="#DCD3C2"/>
+            <rect x="120" y="112" width="20" height="24" fill="#F2E5C4"/>
+          </g>
+          <path d="M108 120q10-4 14 0" stroke="#1C1A17" stroke-width="2.5" fill="none"/>
+          <g stroke="#1C1A17" stroke-width="2.5" fill="#FAF6EF">
+            <circle cx="330" cy="80" r="34"/>
+            <rect x="322" y="104" width="30" height="34" fill="#F2E5C4"/>
+          </g>
+          <path d="M300 100q16-8 28 2" stroke="#1C1A17" stroke-width="2.5" fill="none"/>
+          <path d="M212 90 248 90" stroke="#D7263D" stroke-width="2.5"/>
+          <path d="M242 84 252 90 242 96Z" fill="#D7263D"/>
+          <g font-family="Bricolage Grotesque, sans-serif" font-size="12" font-weight="700" fill="#1C1A17" text-anchor="middle">
+            <text x="114" y="24">Plan large — le geste commence</text>
+            <text x="346" y="24">Gros plan — le geste finit</text>
+          </g>
+          <text x="230" y="178" font-family="JetBrains Mono, monospace" font-size="10" fill="#D7263D" text-anchor="middle">la tasse doit être filmée dans les DEUX plans</text>
+        </svg>
+      </div>
+      <figcaption><b>Le raccord dans le mouvement, cas d'école.</b> Pour que le monteur puisse couper au moment où la tasse quitte la table, il faut que ce moment existe dans les deux plans. Filmer le geste entier, deux fois, dans deux valeurs : c'est la couverture de l'épisode 1 vue depuis la table de montage.</figcaption>
+    </figure>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>Voici la vérité qui résume tout l'épisode : <strong>le monteur ne peut monter que ce que tu as rapporté.</strong> Il ne crée pas un plan de coupe manquant, il n'invente pas un axe que tu n'as pas tourné, il ne fabrique pas la seconde nette d'une phrase floue. Chaque « on verra au montage » lancé sur le terrain est une dette que le monteur devra payer, souvent en te rappelant pour un nouveau tournage. Le tournage n'est pas l'étape avant le montage : c'est la première étape <em>du</em> montage.</p>
+    </div>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>Le faux raccord, longtemps banni, est devenu une figure de style à part entière sur les réseaux : la parole compressée, où l'on coupe tous les silences d'un monologue face caméra, produit une succession de petits sauts assumés qui donnent du rythme. La différence entre défaut et style tient en un mot : l'<strong>intention</strong>. Un faux raccord subi trahit un manque de couverture ; un faux raccord voulu est un choix rythmique. Mais pour avoir le choix, il faut d'abord avoir tourné de quoi l'éviter.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s2">
+    <h2><span class="badge">2</span>Nommer les fichiers</h2>
+    <p class="hat">Pour qu'ils se classent seuls</p>
+
+    <p class="lead">Un tournage produit des dizaines de fichiers aux noms opaques — <code>A001_07241432.braw</code>. Deux réglages faits en début de tournage transforment ce chaos en dossier qui se range tout seul, par ordre chronologique et par lieu.</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Métadonnées</b> — les informations enregistrées dans le fichier en plus de l'image : date, heure, cadence, réglages, et tout ce que tu ajoutes toi-même comme le nom du projet, le numéro de scène, de plan et de prise. Un logiciel de montage sait trier et chercher sur ces données — à condition qu'elles existent.</p></div>
+
+    <h3>Les deux gestes de début de tournage</h3>
+    <ol class="steps">
+      <li><strong>Régler l'horloge de la caméra à l'heure exacte.</strong> C'est le geste le plus sous-estimé du métier. Quand l'horloge est juste, les fichiers de toutes tes cartes — et ceux d'une seconde caméra, et le son du double système — se rangent dans le bon ordre par leur seule date de création. C'est aussi ce qui permet la synchronisation automatique du son.</li>
+      <li><strong>Renseigner le nom du projet et la numérotation.</strong> Sur la Pocket, l'ardoise numérique intégrée (le <em>slate</em>) permet de saisir le nom du projet, le numéro de scène, de plan et de prise avant chaque enregistrement. Les fichiers portent alors un nom parlant et incrémenté.</li>
+    </ol>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Ardoise numérique</b> (<em>slate</em>) — l'équivalent électronique du clap de cinéma, intégré à la caméra. On y entre scène, plan et prise, et la caméra tient le compte à jour automatiquement, incrémentant la prise à chaque nouvel enregistrement du même plan.</p></div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Élément de nommage</th><th>Exemple</th><th>À quoi ça sert</th></tr></thead>
+        <tbody>
+          <tr><td>Nom de projet court</td><td class="m">ATELIER_MARTIN</td><td>Regrouper tous les rushes d'un même travail</td></tr>
+          <tr><td>Date au format inversé</td><td class="m">2025-11-08</td><td>Se classe tout seul dans l'ordre chronologique — jamais 08-11 qui mélange</td></tr>
+          <tr><td>Lieu ou scène</td><td class="m">SC03_etabli</td><td>Retrouver une séquence sans tout revoir</td></tr>
+          <tr><td>Plan et prise</td><td class="m">P02_T03</td><td>Distinguer les tentatives d'un même plan</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>La BMPCC 4K possède une <strong>ardoise intégrée</strong> complète : appuie sur l'icône <code>slate</code> à l'écran pour renseigner le nom du projet, la scène, le plan et la prise, plus des notes sur le type de plan et la focale. La caméra incrémente la prise automatiquement. Deux gestes de discipline : règle l'<strong>horloge</strong> dans <code>Setup</code> dès le matin, et prends l'habitude de mettre à jour le numéro de scène quand tu changes de séquence. Ces informations voyagent dans le fichier jusqu'à DaVinci Resolve, qui sait trier dessus.</p>
+      <p class="rig">Slate <i>·</i> ATELIER_MARTIN <i>·</i> SC03 <i>·</i> P02 <i>·</i> T03 <i>·</i> 25 mm</p>
+    </div>
+
+    <div class="box phone">
+      <p class="box-label"><svg class="ic"><use href="#ic-phone"/></svg>Avec le téléphone</p>
+      <p>Le téléphone nomme ses fichiers par date et heure, ce qui suffit si son horloge est juste — elle l'est presque toujours, réglée par le réseau. Le problème du téléphone est ailleurs : les fichiers s'accumulent dans la pellicule, mêlés aux photos personnelles. Le réflexe à prendre au retour est de <strong>créer immédiatement un album ou un dossier par tournage</strong> et d'y déplacer les rushes, avant qu'ils ne se noient. Certaines applications de tournage rangent déjà par projet — un vrai gain.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s3">
+    <h2><span class="badge">3</span>Le journal de tournage</h2>
+    <p class="hat">La phrase du plan, devenue méthode</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Journal de tournage</b> (ou <em>rapport image</em>, <em>report</em>) — la liste, tenue pendant le tournage, de ce qui a été filmé : numéro de plan, valeur, contenu en une phrase, et une note de qualité. C'est le mode d'emploi que tu remets avec les rushes, et il fait gagner des heures au montage.</p></div>
+
+    <p>Souviens-toi de la <strong>phrase du plan</strong> de l'épisode 4 : « les mains hésitent avant de signer ». Cette phrase avait deux usages, on ne t'en avait révélé qu'un. Le second, c'est le journal : chaque phrase devient une ligne, et le monteur lit ton tournage sans ouvrir un seul fichier.</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Plan</th><th>Valeur</th><th>Phrase du plan</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td class="m">SC03 P01</td><td>Très large</td><td>L'atelier s'éveille dans la poussière</td><td class="m">★ bon</td></tr>
+          <tr><td class="m">SC03 P02 T01</td><td>Poitrine</td><td>Il explique son métier</td><td class="m">flou début</td></tr>
+          <tr><td class="m">SC03 P02 T02</td><td>Poitrine</td><td>Il explique son métier</td><td class="m">★★ à garder</td></tr>
+          <tr><td class="m">SC03 P03</td><td>Insert</td><td>La lame mord le bois</td><td class="m">★ bon</td></tr>
+          <tr><td class="m">SC03 P04</td><td>Insert</td><td>Les copeaux tombent</td><td class="m">coupe possible</td></tr>
+          <tr><td class="m">SC03 AMB</td><td>Son seul</td><td>Ambiance atelier, 90 s</td><td class="m">★ ne pas oublier</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Une note de qualité fait toute la différence : le monteur sait d'emblée quelle prise ouvrir, laquelle éviter, et repère les plans marqués « à garder » sans revisionner les ratés. Une étoile pour « bon », deux pour « le meilleur », un mot pour le défaut d'un raté qu'on garde quand même. Trente secondes par plan, des heures économisées.</p>
+
+    <div class="box alt">
+      <p class="box-label"><svg class="ic"><use href="#ic-swap"/></svg>Les alternatives</p>
+      <p>Pas le temps d'écrire pendant un événement rapide ? Trois solutions de repli, dans l'ordre. <strong>Le repère à la voix</strong> : dis à mi-voix, juste avant d'arrêter, « ça c'est bon » — la note reste dans le fichier et se retrouve à l'oreille. <strong>Le repère caméra</strong> : la Pocket permet de marquer un plan d'un bouton pendant l'enregistrement, la marque apparaît au montage. <strong>La photo du carnet</strong> : un carnet papier, une ligne par plan, et une photo au téléphone à la fin — la plus vieille méthode, toujours la plus fiable.</p>
+    </div>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>Un monteur qui reçoit quarante fichiers sans journal commence par une heure de dérushage — visionner chaque plan pour savoir ce qu'il contient. Le même monteur avec un journal commence par assembler : il connaît le contenu, la valeur et la qualité de chaque plan avant d'en ouvrir un seul. Sur une vidéo d'entreprise, le journal fait souvent gagner une demi-journée. C'est le document qui te fait recommander.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s4">
+    <h2><span class="badge">4</span>Sauvegarder sur le terrain</h2>
+    <p class="hat">La donnée qui n'existe qu'à un seul endroit n'existe pas</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Règle du 3-2-1</b> — la règle de sauvegarde universelle : <strong>3 copies</strong> de chaque fichier important, sur <strong>2 supports</strong> de types différents, dont <strong>1 hors du lieu</strong> principal. Appliquée aux rushes, elle est la seule assurance contre la perte définitive d'un tournage qu'on ne pourra pas refaire.</p></div>
+
+    <p class="lead">Un mariage, une cérémonie, un événement unique : si le fichier disparaît, il n'y a pas de nouvelle prise. La sauvegarde n'est pas une précaution de fin de tournage, c'est un geste qui commence sur place.</p>
+
+    <h3>Sur le terrain, pendant le tournage</h3>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Ne formate jamais une carte sur le terrain.</strong> Une carte pleine se met de côté, on en prend une neuve. Le formatage se fait au retour, une fois les copies vérifiées — jamais avant. La règle absolue : <strong>une carte pleine est une sauvegarde</strong>, on ne l'efface pas tant qu'elle n'est pas copiée deux fois.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Emporte assez de cartes</strong> pour ne jamais être forcé d'en réutiliser une. Le calcul de l'épisode 2 sur les durées d'enregistrement sert exactement à cela.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Décharge sur un support pendant les pauses</strong>, sur les longs tournages : un petit disque SSD et un ordinateur portable, ou un boîtier de sauvegarde autonome qui copie une carte sans ordinateur. Tu obtiens une deuxième copie avant même de rentrer.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Sur un tournage critique, enregistre en double</strong> : certaines caméras écrivent sur deux cartes à la fois, et l'émetteur d'un micro sans fil garde une copie de secours du son. Deux copies dès la prise.</span></li>
+    </ul>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>Effacer une carte sur le terrain « pour faire de la place », en pensant que les fichiers sont déjà copiés — alors qu'ils ne le sont pas, ou que la copie s'est interrompue sans qu'on le voie. C'est la façon la plus banale de perdre un tournage entier. La discipline est simple et sans exception : <strong>on ne formate une carte qu'après avoir vérifié deux copies complètes</strong>, en les ouvrant réellement, pas en regardant seulement la taille du dossier.</p>
+    </div>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>Une copie qui « a l'air » terminée peut être corrompue : un fichier interrompu affiche parfois la bonne taille sans être lisible. C'est pourquoi les logiciels de déchargement sérieux font une <strong>vérification par empreinte</strong> — ils recalculent une signature de chaque fichier après copie et la comparent à l'original. Si les deux signatures concordent, la copie est garantie identique, bit pour bit. Sur un tournage important, ce contrôle vaut le temps qu'il prend.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s5">
+    <h2><span class="badge">5</span>Le retour de tournage</h2>
+    <p class="hat">Le rituel à faire avant de dormir</p>
+
+    <p class="lead">Le tournage n'est pas fini quand tu ranges la caméra : il est fini quand les fichiers sont en sécurité en trois exemplaires. Voici le rituel, dans l'ordre, à exécuter le soir même — la fatigue n'est pas une excuse, c'est le moment où l'on perd des rushes.</p>
+
+    <ol class="steps">
+      <li><strong>Décharger.</strong> Copie chaque carte dans un dossier nommé — projet, date, numéro de carte — sur ton disque de travail. Un logiciel de déchargement avec vérification par empreinte est idéal ; à défaut, une copie manuelle soigneuse.</li>
+      <li><strong>Vérifier.</strong> Ouvre réellement quelques fichiers de chaque carte, au hasard, et regarde-les : image, son, durée. Une copie n'est validée que si les fichiers s'ouvrent, pas parce que le dossier affiche la bonne taille.</li>
+      <li><strong>Doubler.</strong> Copie ce dossier sur un second disque, physiquement différent. Tu as maintenant deux copies sur deux supports.</li>
+      <li><strong>Éloigner.</strong> Envoie une troisième copie ailleurs : un disque que tu ranges dans une autre pièce, ou une sauvegarde en ligne pour les fichiers les plus précieux. Le vol, l'incendie et le dégât des eaux ne préviennent pas.</li>
+      <li><strong>Seulement maintenant, libérer les cartes</strong> — et encore, seulement si tu as besoin de la place pour le lendemain. Sinon, garde-les pleines : une sauvegarde de plus ne coûte rien.</li>
+      <li><strong>Classer le journal.</strong> Range le journal de tournage avec les rushes, dans le même dossier. Séparés, ils perdent la moitié de leur valeur.</li>
+    </ol>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Proxy</b> — une copie allégée et basse définition des rushes, que le logiciel de montage utilise pour travailler avec fluidité sur un ordinateur modeste, en rebasculant sur les fichiers d'origine pour l'export final. Générer les proxys fait partie du retour de tournage quand on monte soi-même, ou quand on livre à un monteur équipé légèrement.</p></div>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>La licence <strong>DaVinci Resolve Studio</strong> fournie avec la caméra gère tout le retour de tournage : import avec vérification, génération de proxys, et surtout la lecture native du Blackmagic RAW. Rappel de l'épisode 2 : en BRAW, l'ISO et la balance des blancs restent modifiables ici, à l'import — une balance ratée sur le terrain se corrige donc à cette étape, ce qui n'excuse pas de la négliger, mais offre un vrai filet. Crée ton projet, importe les cartes une à une, et vérifie que le compte de fichiers correspond avant de formater quoi que ce soit.</p>
+    </div>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>Le montage commence par ce que le cadreur a préparé : des fichiers nommés, un journal à jour, des rushes vérifiés et sauvegardés. Un monteur qui reçoit ce dossier peut se concentrer sur le récit ; un monteur qui reçoit un disque de fichiers anonymes, sans journal, avec une carte corrompue, passe sa première journée à réparer ce qui aurait dû être fait le soir du tournage. Toute cette section est du temps de montage déplacé au bon endroit.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s6">
+    <h2><span class="badge">6</span>Ce que le monteur réclame toujours</h2>
+    <p class="hat">La liste des plans qu'on oublie de tourner</p>
+
+    <p class="lead">Il existe une poignée de plans qu'aucun débutant ne tourne spontanément et qu'aucun monteur ne peut fabriquer. Ce sont toujours les mêmes. Grave cette liste : elle est le résumé pratique de toute la série.</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Ce qui manque presque toujours</th><th>À quoi ça sert au montage</th><th>Vu à l'épisode</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Les poignées</strong> — 3 s avant et après l'action</td><td>Poser une coupe, faire une transition</td><td class="m">1</td></tr>
+          <tr><td><strong>Les plans de coupe et inserts</strong> — mains, détails, auditeur</td><td>Masquer une coupe, raccourcir une phrase</td><td class="m">1 et 3</td></tr>
+          <tr><td><strong>Le plan très large d'établissement</strong></td><td>Ouvrir une séquence, situer le lieu</td><td class="m">1 et 4</td></tr>
+          <tr><td><strong>Le plan de fin</strong> — sujet qui sort du cadre</td><td>Conclure proprement une séquence</td><td class="m">1</td></tr>
+          <tr><td><strong>Une seconde valeur du même moment</strong></td><td>Éviter le faux raccord, offrir un choix</td><td class="m">3 et 4</td></tr>
+          <tr><td><strong>La minute de son d'ambiance</strong></td><td>Combler les trous, lisser les raccords</td><td class="m">1 et 6</td></tr>
+          <tr><td><strong>Plusieurs plans d'ouverture</strong> (surtout en vertical)</td><td>Tester la meilleure accroche</td><td class="m">7</td></tr>
+          <tr><td><strong>La deuxième prise des plans clés</strong></td><td>Assurer contre le flou et le bruit parasite</td><td class="m">3 et 6</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>Regarde bien la dernière colonne : chaque oubli renvoie à un épisode que tu as déjà lu. Cette liste n'apporte rien de neuf — elle rassemble ce que tu sais déjà, vu depuis la table de montage. C'est ça, penser en monteur : refaire mentalement le trajet de tes rushes jusqu'à la timeline, et vérifier qu'aucun plan ne manquera à l'arrivée.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s7">
+    <h2><span class="badge">7</span>Livrer les rushes</h2>
+    <p class="hat">Ce qu'on transmet, et comment</p>
+
+    <p>Quand tu ne montes pas toi-même, la façon dont tu livres décide de la première impression du monteur — et de la suivante commande. Une remise soignée tient en une structure claire et quelques fichiers d'accompagnement.</p>
+
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-frame"/></svg><span><strong>Un dossier par projet</strong>, avec des sous-dossiers par jour ou par lieu, et les fichiers gardés tels quels — jamais renommés à la main après coup, ce qui casserait les métadonnées.</span></li>
+      <li><svg class="ic"><use href="#ic-frame"/></svg><span><strong>Le journal de tournage</strong> à la racine, dans un format universel — un tableur, un PDF, un simple texte.</span></li>
+      <li><svg class="ic"><use href="#ic-frame"/></svg><span><strong>Le son du double système</strong> dans un dossier séparé et clairement nommé, avec un mot sur la méthode de synchronisation — clap ou forme d'onde.</span></li>
+      <li><svg class="ic"><use href="#ic-frame"/></svg><span><strong>Les proxys</strong>, si le monteur travaille léger, dans leur propre dossier à côté des originaux.</span></li>
+      <li><svg class="ic"><use href="#ic-frame"/></svg><span><strong>Une note de réglages</strong> : cadence, codec, profil, LUT de contrôle utilisée. Le monteur saura quoi appliquer à l'étalonnage.</span></li>
+    </ul>
+
+    <div class="box alt">
+      <p class="box-label"><svg class="ic"><use href="#ic-swap"/></svg>Les alternatives</p>
+      <p>Selon le poids et l'urgence, trois modes de remise. <strong>Le disque physique</strong> reste le plus sûr pour de gros volumes en Blackmagic RAW — on remet un disque, on en garde une copie. <strong>Le transfert en ligne</strong> convient aux projets légers ou aux extraits, avec un service de partage de gros fichiers. <strong>Les proxys d'abord</strong> : on envoie les copies légères en ligne pour que le monteur commence à dérusher, et on livre les originaux sur disque en parallèle. Le montage démarre pendant que le disque voyage.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="s8">
+    <h2><span class="badge">8</span>La checklist du retour</h2>
+    <p class="hat">Sur le terrain, puis le soir même</p>
+    <ul class="check">
+      <li>Horloge de la caméra réglée à l'heure dès le matin ?</li>
+      <li>Ardoise renseignée : projet, scène, plan, prise ?</li>
+      <li>Journal de tournage tenu, avec une note de qualité par plan ?</li>
+      <li>Aucune carte formatée sur le terrain ?</li>
+      <li>Assez de cartes pour ne jamais réutiliser une carte pleine ?</li>
+      <li>Le soir : rushes déchargés dans un dossier nommé ?</li>
+      <li>Quelques fichiers ouverts et vérifiés — image, son, durée ?</li>
+      <li>Deuxième copie faite sur un support différent ?</li>
+      <li>Troisième copie éloignée du lieu principal ?</li>
+      <li>Journal rangé dans le même dossier que les rushes ?</li>
+      <li>La liste des plans que le monteur réclame : rien ne manque ?</li>
+      <li>Cartes formatées seulement après deux copies vérifiées ?</li>
+    </ul>
+  </section>
+
+  <section class="mission" id="exercice">
+    <div class="head">
+      <svg class="ic" aria-hidden="true" style="width:24px;height:24px;color:#F2B441"><use href="#ic-target"/></svg>
+      <div><span class="k">Exercice pratique · Épisode 8</span><h2>Une séquence montable en aveugle</h2></div>
+    </div>
+    <div class="body">
+      <div class="mspecs">
+        <div><span>Durée</span><b>45 minutes</b></div>
+        <div><span>Matériel</span><b>Un téléphone</b></div>
+        <div><span>Lieu</span><b>Chez toi</b></div>
+        <div><span>Seul ?</span><b>Oui</b></div>
+      </div>
+
+      <h4>La mission</h4>
+      <p>Filme une petite séquence complète d'une action — préparer un repas, réparer un objet, ranger un espace — comme si tu devais la <strong>remettre à un monteur que tu ne connais pas</strong> et qui n'a que tes fichiers et ton journal. L'objectif n'est pas la beauté : c'est que la séquence se monte sans que personne t'appelle.</p>
+
+      <h4>Ce que tu dois rapporter</h4>
+      <ul class="clean">
+        <li><svg class="ic"><use href="#ic-check"/></svg><span>Un plan très large d'établissement, un plan de fin, et au moins deux valeurs de l'action principale.</span></li>
+        <li><svg class="ic"><use href="#ic-check"/></svg><span>Trois inserts au minimum, dont un utilisable pour masquer une coupe.</span></li>
+        <li><svg class="ic"><use href="#ic-check"/></svg><span>Un geste filmé <strong>en entier dans deux valeurs</strong>, pour un raccord dans le mouvement.</span></li>
+        <li><svg class="ic"><use href="#ic-check"/></svg><span>Des poignées de trois secondes partout, et une minute de son d'ambiance à la fin.</span></li>
+        <li><svg class="ic"><use href="#ic-check"/></svg><span>Un <strong>journal de tournage écrit</strong> : une ligne par plan, valeur, phrase du plan, note de qualité.</span></li>
+      </ul>
+
+      <h4>Le test final</h4>
+      <p>Laisse reposer une heure. Puis, en ne regardant <strong>que ton journal</strong> — sans rouvrir les vidéos —, écris l'ordre dans lequel tu monterais la séquence, plan par plan. Si tu y arrives, ton journal est bon. Enfin, ouvre les fichiers et vérifie que chaque plan promis existe vraiment et qu'il est net.</p>
+
+      <div class="success">
+        <p class="box-label"><svg class="ic"><use href="#ic-check"/></svg>Tu as réussi si…</p>
+        <ul>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu peux écrire l'ordre de montage en ne lisant que ton journal, sans rouvrir une seule vidéo ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>chaque plan de ton journal existe réellement dans tes fichiers, net et exploitable ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu as au moins un endroit où deux plans se raccordent dans le mouvement, la tasse ou l'outil filmé dans les deux valeurs ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu disposes d'au moins un insert pour masquer une coupe dans l'action ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>ta minute de son d'ambiance est là, et aucune des huit lignes de la liste du monteur ne manque à l'appel.</span></li>
+        </ul>
+      </div>
+
+      <h4>Pour aller plus loin</h4>
+      <p>Confie tes fichiers et ton journal à quelqu'un qui ne t'a pas vu tourner, et demande-lui de reconstituer la séquence dans l'ordre à partir du seul journal. Là où il hésite, ton journal était incomplet ; là où il se trompe de plan, ta phrase du plan était ambiguë. C'est le meilleur test qui existe de ta capacité à penser en monteur.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2><span class="badge">?</span>Quiz</h2>
+    <p class="hat">Cinq questions — la réponse est dans le dépli</p>
+
+    <details>
+      <summary>Qu'est-ce qu'un faux raccord, et pourquoi sa cause est-elle presque toujours au tournage ?</summary>
+      <div class="ans"><p><b>C'est une coupe qui saute à l'œil, parce que deux plans trop semblables se suivent ou qu'un détail a changé entre eux.</b> Sa cause est au tournage parce que le monteur ne peut l'éviter que s'il a de quoi : une autre valeur du même moment, un axe différent, ou un plan de coupe à poser par-dessus. Si le cadreur n'a rapporté qu'un seul plan, le monteur n'a aucune solution propre. Le faux raccord est un manque de couverture, pas une erreur de montage.</p></div>
+    </details>
+
+    <details>
+      <summary>Pour un raccord dans le mouvement, que faut-il impérativement avoir filmé ?</summary>
+      <div class="ans"><p><b>Le geste entier dans les deux valeurs de plan.</b> Pour que le monteur puisse couper au milieu du mouvement — une main qui saisit une tasse en plan large, la tasse aux lèvres en gros plan — le moment de la coupe doit exister dans les deux plans. Filmer le geste complet, deux fois, dans deux valeurs différentes : c'est la condition du raccord fluide, décidée au tournage.</p></div>
+    </details>
+
+    <details>
+      <summary>Pourquoi régler l'horloge de la caméra est-il l'un des gestes les plus utiles du tournage ?</summary>
+      <div class="ans"><p><b>Parce qu'une horloge juste fait se ranger tous les fichiers dans le bon ordre, et permet la synchronisation automatique du son.</b> Les rushes de plusieurs cartes, d'une deuxième caméra et du son en double système se classent par leur date de création : si l'horloge est fausse, tout se mélange. C'est aussi la donnée sur laquelle les logiciels calent automatiquement le son enregistré à part sur l'image.</p></div>
+    </details>
+
+    <details>
+      <summary>Que dit la règle du 3-2-1, et quand peut-on formater une carte ?</summary>
+      <div class="ans"><p><b>Trois copies de chaque fichier, sur deux supports de types différents, dont une copie éloignée du lieu principal.</b> On ne formate une carte qu'après avoir vérifié deux copies complètes — en ouvrant réellement des fichiers, pas en regardant seulement la taille du dossier. Une carte pleine est une sauvegarde tant qu'elle n'est pas copiée deux fois ; l'effacer trop tôt est la façon la plus banale de perdre un tournage entier.</p></div>
+    </details>
+
+    <details>
+      <summary>À quoi sert le journal de tournage, et quel lien avec la phrase du plan de l'épisode 4 ?</summary>
+      <div class="ans"><p><b>Le journal liste chaque plan avec sa valeur, son contenu en une phrase et une note de qualité, pour que le monteur connaisse les rushes sans les ouvrir un par un.</b> La phrase du plan — « les mains hésitent avant de signer » — avait justement un second usage annoncé à l'épisode 4 : elle devient chaque ligne du journal. Avec ce document, le monteur assemble au lieu de dérusher, et gagne souvent une demi-journée sur une vidéo d'entreprise.</p></div>
+    </details>
+  </section>
+
+  <section class="teaser">
+    <p class="eyebrow">La suite</p>
+    <h2>Épisode 9 — Le tournage réel, de bout en bout</h2>
+    <p>Le dernier épisode, celui qui met tout en mouvement. La préparation qui commence par la seule question qui compte : où et comment cette vidéo sera-t-elle vue ? Le repérage, la liste de matériel, la gestion du client et des personnes filmées, le droit à l'image en clair. Puis trois tournages complets déroulés minute par minute, de l'arrivée à la sauvegarde du soir — une interview d'entreprise, un reportage d'événement, une capsule verticale — où reviennent, à leur juste place, les neuf épisodes de la série. Et pour finir, comment continuer à progresser seul.</p>
+  </section>
+
+  <nav class="pager" aria-label="Navigation entre les épisodes">
+    <a href="episode7-le-format-vertical.html">Précédent</a>
+    <a href="index.html">Sommaire</a>
+    <a class="next" href="episode9-le-tournage-reel.html">Suivant — Épisode 9</a>
+  </nav>
+
+  <footer>
+    <p><strong>L'Académie du Cadreur</strong> — Épisode 8 sur 9, plus un hors-série matériel.</p>
+    <p>Les prix et les générations de matériel évoluent : ce sont les critères de choix qui comptent, pas les références citées.</p>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.6});
+  document.querySelectorAll('.rail').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>

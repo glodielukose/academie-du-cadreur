@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 3 — Les objectifs · L'Académie du Cadreur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EF;
+  --paper2:#F2EBDD;
+  --ink:#1C1A17;
+  --ink-soft:#4A443C;
+  --rec:#D7263D;
+  --gold:#F2B441;
+  --green:#1F8A70;
+  --blue:#2A4D6E;
+  --violet:#6B4E9B;
+  --brown:#8A6A4F;
+  --w:min(880px,100%);
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:17.5px;line-height:1.62;
+  font-optical-sizing:auto;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{width:var(--w);margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- icônes ---------- */
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;vertical-align:-3.5px;flex:0 0 auto}
+
+/* ---------- barre du haut ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--paper);
+  border-bottom:3px solid var(--ink)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding:9px 18px}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--disp);
+  font-weight:700;letter-spacing:-.01em;font-size:15px}
+.mark svg{width:26px;height:26px;flex:0 0 auto}
+.mark span b{color:var(--gold);font-weight:700}
+.btn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--disp);font-weight:600;font-size:13.5px;text-decoration:none;
+  color:var(--ink);background:var(--gold);border:2px solid var(--paper);
+  padding:5px 12px;border-radius:2px;transition:transform .15s}
+.btn:hover{transform:translate(-1px,-1px)}
+
+/* ---------- panneau signature : équerres de viseur ---------- */
+.panel{
+  position:relative;background:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--ink);padding:26px 20px 24px;margin:0 0 34px;
+  background-image:
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));
+  background-repeat:no-repeat;
+  background-size:16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px;
+  background-position:
+    left 8px top 8px,left 8px top 8px,
+    right 8px top 8px,right 8px top 8px,
+    left 8px bottom 8px,left 8px bottom 8px,
+    right 8px bottom 8px,right 8px bottom 8px;
+}
+.panel > :first-child{margin-top:0}
+.panel > :last-child{margin-bottom:0}
+
+/* ---------- hero : on regarde dans le viseur ---------- */
+.hero{background:var(--ink);color:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--rec);padding:0;margin:26px 0 34px;position:relative;overflow:hidden}
+.hero-in{position:relative;padding:20px 20px 24px}
+.vf{display:flex;align-items:center;gap:10px;font-family:var(--mono);
+  font-size:11.5px;letter-spacing:.09em;color:var(--gold);text-transform:uppercase}
+.vf .dot{width:10px;height:10px;border-radius:50%;background:var(--rec);
+  animation:rec 1.9s steps(1,end) infinite}
+@keyframes rec{0%,55%{opacity:1}56%,100%{opacity:.15}}
+.vf .tc{margin-left:auto;color:#9C958A}
+.eyebrow{font-family:var(--disp);font-weight:700;font-size:12.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);margin:22px 0 6px}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.1rem,8.4vw,3.5rem);
+  line-height:.98;letter-spacing:-.025em;margin:0 0 10px}
+.sub{font-size:1.06rem;color:#D9D2C6;margin:0;max-width:36ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.chip{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border:1.5px solid #55504A;
+  color:#D9D2C6;border-radius:2px}
+
+/* ---------- titres ---------- */
+h2{font-family:var(--disp);font-weight:800;font-size:clamp(1.45rem,5.2vw,1.95rem);
+  line-height:1.06;letter-spacing:-.02em;margin:0 0 4px;display:flex;gap:12px;align-items:flex-start}
+h3{font-family:var(--disp);font-weight:700;font-size:1.14rem;letter-spacing:-.01em;
+  margin:26px 0 6px}
+h4{font-family:var(--disp);font-weight:700;font-size:.98rem;margin:18px 0 4px}
+.hat{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 18px}
+.badge{flex:0 0 auto;width:38px;height:42px;background:var(--ink);color:var(--gold);
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:15px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-top:2px}
+p{margin:0 0 14px}
+strong{font-weight:600}
+.lead{font-size:1.08rem}
+
+/* ---------- définitions ---------- */
+.def{border-left:5px solid var(--ink);background:var(--paper2);padding:11px 14px;margin:0 0 16px}
+.def b{font-family:var(--disp);font-weight:700}
+.def .tag{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:2px}
+
+/* ---------- encarts ---------- */
+.box{border:2.5px solid var(--ink);border-left-width:8px;padding:14px 15px;margin:20px 0;
+  background:var(--paper2)}
+.box p:last-child{margin-bottom:0}
+.box-label{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;
+  font-size:.9rem;letter-spacing:.03em;text-transform:uppercase;margin:0 0 7px}
+.pocket{border-left-color:var(--gold);background:#FDF4E0}
+.pocket .box-label{color:#8A5E06}
+.phone{border-left-color:var(--green);background:#E8F4F0}
+.phone .box-label{color:#125F4C}
+.edit{border-left-color:var(--blue);background:#E9EFF5}
+.edit .box-label{color:var(--blue)}
+.trap{border-left-color:var(--rec);background:#FBE9EB}
+.trap .box-label{color:#98111F}
+.know{border-left-color:var(--violet);background:#EFEAF6}
+.know .box-label{color:var(--violet)}
+.alt{border-left-color:var(--brown);background:#F3EBE2}
+.alt .box-label{color:#6B4F37}
+
+/* ---------- réglages en monospace ---------- */
+.rig{font-family:var(--mono);font-size:13.5px;background:var(--ink);color:var(--gold);
+  padding:10px 13px;margin:14px 0;overflow-x:auto;white-space:nowrap;border-radius:2px}
+.rig i{color:#9C958A;font-style:normal}
+code{font-family:var(--mono);font-size:.88em;background:var(--paper2);
+  border:1px solid #DCD3C2;padding:1px 5px;border-radius:2px}
+
+/* ---------- listes ---------- */
+ul,ol{margin:0 0 15px;padding-left:1.25em}
+li{margin-bottom:7px}
+ul.clean{list-style:none;padding-left:0}
+ul.clean li{display:flex;gap:9px;align-items:flex-start}
+ul.clean .ic{margin-top:4px}
+ol.steps{list-style:none;padding-left:0;counter-reset:st}
+ol.steps > li{counter-increment:st;position:relative;padding-left:44px;margin-bottom:14px}
+ol.steps > li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:33px;
+  background:var(--gold);border:2px solid var(--ink);display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:13px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+
+/* ---------- sommaire en cartes ---------- */
+.cards{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 0}
+@media(min-width:600px){.cards{grid-template-columns:1fr 1fr}}
+.card{display:block;text-decoration:none;border:2.5px solid var(--ink);background:var(--paper);
+  padding:12px 13px;box-shadow:4px 4px 0 var(--ink);transition:transform .14s,box-shadow .14s}
+.card:hover,.card:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rec)}
+.card .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--rec)}
+.card .t{font-family:var(--disp);font-weight:700;font-size:1.02rem;line-height:1.15;margin:2px 0 3px}
+.card .d{font-size:.9rem;color:var(--ink-soft);line-height:1.4}
+
+/* ---------- tableaux ---------- */
+.tw{overflow-x:auto;margin:18px 0;border:2.5px solid var(--ink);background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th{background:var(--ink);color:var(--paper);font-family:var(--disp);font-weight:700;
+  text-align:left;padding:9px 11px;font-size:.86rem;letter-spacing:.02em}
+td{padding:9px 11px;border-top:1.5px solid #DCD3C2;vertical-align:top}
+tbody tr:nth-child(even){background:var(--paper2)}
+td .m{font-family:var(--mono);font-size:.86em}
+
+/* ---------- figures et SVG ---------- */
+figure{margin:22px 0}
+figcaption{font-size:.86rem;color:var(--ink-soft);margin-top:9px;line-height:1.45}
+figcaption b{font-family:var(--disp)}
+.frames{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.frames{grid-template-columns:repeat(3,1fr)}}
+.fr{border:2.5px solid var(--ink);background:#E7E0D2;position:relative;overflow:hidden}
+.fr svg{display:block;width:100%;height:auto;background:#E7E0D2}
+.fr .lbl{position:absolute;left:0;bottom:0;right:0;background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:10.5px;padding:3px 6px;display:flex;justify-content:space-between;gap:6px}
+.fr .lbl em{color:var(--gold);font-style:normal}
+.diagram{border:2.5px solid var(--ink);background:var(--paper2)}
+.diagram svg{display:block;width:100%;height:auto}
+.compare{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0}
+@media(min-width:560px){.compare{grid-template-columns:1fr 1fr}}
+.vs{border:2.5px solid var(--ink);background:var(--paper2)}
+.vs svg{display:block;width:100%;height:auto}
+.vs p{margin:0;padding:9px 11px;font-size:.88rem;border-top:2.5px solid var(--ink)}
+.vs .tt{font-family:var(--disp);font-weight:700;font-size:.82rem;letter-spacing:.08em;
+  text-transform:uppercase;padding:6px 11px;color:var(--paper)}
+.vs.bad .tt{background:var(--rec)}
+.vs.good .tt{background:var(--green)}
+
+/* ---------- Iris, la mascotte ---------- */
+.iris{display:flex;gap:13px;align-items:flex-start;margin:22px 0}
+.iris .av{flex:0 0 auto;width:64px}
+.iris .av svg{display:block;width:100%;height:auto}
+.bub{position:relative;background:var(--paper);border:2.5px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);padding:12px 14px;font-size:.98rem}
+.bub p:last-child{margin-bottom:0}
+.bub::before{content:"";position:absolute;left:-11px;top:18px;width:0;height:0;
+  border:9px solid transparent;border-right-color:var(--ink)}
+.bub::after{content:"";position:absolute;left:-7px;top:18px;width:0;height:0;
+  border:9px solid transparent;border-right-color:var(--paper)}
+.bub .who{font-family:var(--disp);font-weight:700;font-size:.78rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--rec);display:block;margin-bottom:3px}
+
+/* ---------- fil conducteur : la ligne de point ---------- */
+.rail{display:grid;place-items:center;margin:0 0 34px;height:64px}
+.rail svg{width:34px;height:34px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;
+  opacity:.55;transform:rotate(-30deg) scale(.72)}
+.rail.in svg{opacity:1;transform:rotate(0) scale(1)}
+.rail{position:relative}
+.rail i{position:absolute;top:0;bottom:0;left:50%;width:0;border-left:2px dashed #C9BFAC}
+.rail svg{position:relative;background:var(--paper);border-radius:50%}
+
+/* ---------- fiche de mission ---------- */
+.mission{border:3px solid var(--ink);box-shadow:7px 7px 0 var(--gold);background:var(--paper);
+  margin:30px 0 34px}
+.mission .head{background:var(--ink);color:var(--paper);padding:13px 18px;
+  display:flex;align-items:center;gap:11px}
+.mission .head .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);
+  text-transform:uppercase}
+.mission .head h2{color:var(--paper);font-size:1.35rem;margin:0;display:block}
+.mission .body{padding:18px}
+.mspecs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);
+  margin:0 0 18px;background:var(--paper2)}
+@media(min-width:600px){.mspecs{grid-template-columns:repeat(4,1fr)}}
+.mspecs div{padding:9px 11px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.mspecs div:last-child{border-right:0}
+.mspecs span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft)}
+.mspecs b{font-family:var(--disp);font-size:.95rem}
+.success{border:2.5px solid var(--green);border-left-width:8px;background:#E8F4F0;padding:14px 15px}
+.success .box-label{color:#125F4C}
+.success ul{list-style:none;padding-left:0;margin-bottom:0}
+.success li{display:flex;gap:9px;align-items:flex-start}
+.success .ic{margin-top:4px;color:var(--green)}
+
+/* ---------- checklist ---------- */
+.check{list-style:none;padding-left:0}
+.check li{display:flex;gap:10px;align-items:flex-start;border-bottom:1.5px dashed #D3C9B6;
+  padding-bottom:7px}
+.check li::before{content:"";flex:0 0 auto;width:16px;height:16px;border:2.5px solid var(--ink);
+  margin-top:5px;background:var(--paper)}
+
+/* ---------- quiz ---------- */
+details{border:2.5px solid var(--ink);background:var(--paper);margin:0 0 10px;
+  box-shadow:3px 3px 0 var(--ink)}
+details[open]{background:var(--paper2)}
+summary{cursor:pointer;padding:12px 14px;font-family:var(--disp);font-weight:700;
+  font-size:1rem;display:flex;gap:11px;align-items:flex-start;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"?";flex:0 0 auto;width:26px;height:29px;background:var(--violet);
+  color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:13px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+details .ans{padding:0 14px 13px 51px;font-size:.96rem}
+details .ans p:last-child{margin-bottom:0}
+details .ans b{font-family:var(--disp);color:var(--green)}
+
+/* ---------- teaser + navigation ---------- */
+.teaser{background:var(--ink);color:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--gold);padding:22px 20px;margin:30px 0 34px}
+.teaser .eyebrow{margin-top:0}
+.teaser h2{color:var(--paper);font-size:1.5rem}
+.teaser p{color:#D9D2C6;margin-bottom:0}
+nav.pager{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 46px}
+nav.pager a,nav.pager span{flex:1 1 auto;text-align:center;text-decoration:none;
+  font-family:var(--disp);font-weight:700;font-size:.9rem;padding:11px 12px;
+  border:2.5px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink);
+  transition:transform .14s,box-shadow .14s}
+nav.pager a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rec)}
+nav.pager span{opacity:.4;box-shadow:none}
+nav.pager a.next{background:var(--gold)}
+footer{border-top:3px solid var(--ink);padding:18px 0 40px;font-size:.86rem;color:var(--ink-soft)}
+footer p{margin:0 0 4px}
+
+a:focus-visible,summary:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rail svg{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+  <symbol id="ic-cam" viewBox="0 0 24 24"><rect x="2" y="7" width="13.5" height="10.5" rx="1.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5z"/><circle cx="7" cy="12.2" r="2.1"/></symbol>
+  <symbol id="ic-cut" viewBox="0 0 24 24"><path d="M20 4 8.9 15.1M20 20 8.9 8.9"/><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/></symbol>
+  <symbol id="ic-bulb" viewBox="0 0 24 24"><path d="M9.5 21h5M10 18h4"/><path d="M12 3a6 6 0 0 1 3.4 10.9c-.6.5-.9 1.2-.9 2h-5c0-.8-.3-1.5-.9-2A6 6 0 0 1 12 3z"/></symbol>
+  <symbol id="ic-warn" viewBox="0 0 24 24"><path d="M12 3.2 21.6 20.3H2.4z"/><path d="M12 9.5v5M12 17.4h.01"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><rect x="6" y="2.2" width="12" height="19.6" rx="2.2"/><path d="M10 5.4h4"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M3.8 12.6 9.4 18.2 20.2 6.4"/></symbol>
+  <symbol id="ic-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 1.4v3.4M12 19.2v3.4M1.4 12h3.4M19.2 12h3.4"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 6.8v5.6l4 2.1"/></symbol>
+  <symbol id="ic-ear" viewBox="0 0 24 24"><path d="M8.6 21c0-2.1-1-3.1-2.4-4.6"/><path d="M8 8.4a4 4 0 0 1 8 0c0 2.6-2.1 3.1-2.1 5.6a2.6 2.6 0 0 1-5.2 0"/></symbol>
+  <symbol id="ic-frame" viewBox="0 0 24 24"><path d="M3.5 8.5V3.5h5M15.5 3.5h5v5M20.5 15.5v5h-5M8.5 20.5h-5v-5"/></symbol>
+  <symbol id="ic-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3.4-3.4M20 16H7l3.4 3.4"/></symbol>
+
+  <symbol id="ap" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#F2B441" stroke="#1C1A17" stroke-width="2.6"/>
+    <path d="M32 19 20.7 25.5 20.7 38.5 32 45 43.3 38.5 43.3 25.5Z" fill="#1C1A17"/>
+    <g stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round">
+      <path d="M32 19 6.9 17.5M20.7 25.5 6.9 46.5M20.7 38.5 32 61M32 45 57.1 46.5M43.3 38.5 57.1 17.5M43.3 25.5 32 3"/>
+    </g>
+  </symbol>
+
+  <symbol id="iris" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#F2B441" stroke="#1C1A17" stroke-width="2.6"/>
+    <path d="M32 19 20.7 25.5 20.7 38.5 32 45 43.3 38.5 43.3 25.5Z" fill="#1C1A17"/>
+    <g stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round">
+      <path d="M32 19 6.9 17.5M20.7 25.5 6.9 46.5M20.7 38.5 32 61M32 45 57.1 46.5M43.3 38.5 57.1 17.5M43.3 25.5 32 3"/>
+    </g>
+    <circle cx="28.2" cy="29.4" r="2.9" fill="#FAF6EF"/>
+    <circle cx="36" cy="30.4" r="1.6" fill="#FAF6EF"/>
+  </symbol>
+
+  <g id="scene" fill="none" stroke="#1C1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <rect x="18" y="28" width="36" height="46" fill="#F7F1E4"/>
+    <path d="M36 28v46M18 51h36"/>
+    <path d="M0 105h200"/>
+    <path d="M166 105v-11h16v11z" fill="#EFE6D6"/>
+    <path d="M174 94c-6-3-8-9-6-13 4 1 7 5 6 13zM174 94c5-4 6-10 4-13-4 2-6 6-4 13z"/>
+    <path d="M91 30.5c1-6 17-6 18 0 1 4 0 6 0 6" fill="#1C1A17" stroke="none"/>
+    <circle cx="100" cy="40" r="9.5" fill="#FAF6EF"/>
+    <path d="M91 33c1-5 17-5 18 0" />
+    <path d="M95.6 37.2h2M102.4 37.2h2"/>
+    <circle cx="96.7" cy="39.4" r="1" fill="#1C1A17" stroke="none"/>
+    <circle cx="103.3" cy="39.4" r="1" fill="#1C1A17" stroke="none"/>
+    <path d="M97.4 45.4c1.6 1.4 3.6 1.4 5.2 0"/>
+    <path d="M97.5 48.6v4.4M102.5 48.6v4.4"/>
+    <path d="M88 58q4-6.5 12-6.5T112 58l2 26H86z" fill="#E7E0D2"/>
+    <path d="M88 60 83.5 78.5"/>
+    <circle cx="82.6" cy="81.2" r="3.1" fill="#FAF6EF"/>
+    <path d="M112 60.5 116 71l-4.5 6"/>
+    <path d="M104.5 71.5h9.5l-1.2 8.5h-7.1z" fill="#F7F1E4"/>
+    <path d="M114 74h2.6a2 2 0 0 1 0 4H113.6"/>
+    <path d="M107 68.5c-1.5-2 1.5-3 0-5M111 68.5c-1.5-2 1.5-3 0-5"/>
+    <circle cx="109.5" cy="80.5" r="3.1" fill="#FAF6EF"/>
+    <path d="M92.5 84 91 105M107.5 84 109 105"/>
+    <path d="M88 105h4M106 105h5"/>
+  </g>
+</defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="mark"><svg aria-hidden="true"><use href="#ap"/></svg><span>L'Académie du <b>Cadreur</b></span></span>
+    <a class="btn" href="index.html"><svg class="ic"><use href="#ic-list"/></svg>Sommaire</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-in">
+      <p class="vf"><span class="dot"></span>REC<span>25 fps · 1/50 · ISO 400 · f/2.8</span><span class="tc">00:03:00:00</span></p>
+      <p class="eyebrow">Épisode 3 sur 9</p>
+      <h1>Les<br>objectifs</h1>
+      <p class="sub">Focale, angle de champ, profondeur de champ, filtres ND et mise au point manuelle : le vrai levier esthétique, et le plus gros risque du tournage.</p>
+      <div class="chips">
+        <span class="chip">Lecture 35 min</span>
+        <span class="chip">Exercice 40 min</span>
+        <span class="chip">Modèles et prix</span>
+        <span class="chip">Micro 4/3</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="badge">0</span>Où tu en es</h2>
+    <p class="hat">Rappel-éclair des épisodes 1 et 2</p>
+    <p>Tu sais couvrir une action en cinq plans et laisser des poignées. Tu sais verrouiller cadence, obturation à 180°, ISO natif et balance des blancs, et exposer un visage au false color sans jamais brûler les hautes lumières. Il te reste une seule variable d'exposition libre : l'ouverture — et c'est précisément elle qui décide aussi de l'esthétique.</p>
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>Je suis l'ouverture — c'est mon métier. Alors autant te le dire tout de suite : le flou d'arrière-plan que tu admires dans les films est ce qui fera rater le plus grand nombre de tes plans pendant tes deux premières années. On va apprendre à s'en servir, et surtout à savoir quand y renoncer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="badge">·</span>Au programme</h2>
+    <p class="hat">Six sections, un exercice, un quiz</p>
+    <div class="cards">
+      <a class="card" href="#s1"><span class="n">SECTION 1</span><p class="t">Focale et angle de champ</p><p class="d">Le facteur de recadrage du Micro 4/3, enfin clair.</p></a>
+      <a class="card" href="#s2"><span class="n">SECTION 2</span><p class="t">Ouverture et profondeur de champ</p><p class="d">Ce qui crée le flou, et ce qu'il coûte en tournage réel.</p></a>
+      <a class="card" href="#s3"><span class="n">SECTION 3</span><p class="t">Zoom ou focale fixe</p><p class="d">Deux philosophies, deux façons de se déplacer.</p></a>
+      <a class="card" href="#s4"><span class="n">SECTION 4</span><p class="t">Le trio pour débuter</p><p class="d">Modèles, prix, occasion et adaptateurs.</p></a>
+      <a class="card" href="#s5"><span class="n">SECTION 5</span><p class="t">Les filtres</p><p class="d">ND indispensables, polarisant, protection.</p></a>
+      <a class="card" href="#s6"><span class="n">SECTION 6</span><p class="t">La mise au point manuelle</p><p class="d">Peaking, agrandissement, repères, point préréglé.</p></a>
+      <a class="card" href="#s7"><span class="n">CHECKLIST</span><p class="t">Le sac objectifs</p><p class="d">Ce qui part avec toi, et dans quel ordre.</p></a>
+      <a class="card" href="#exercice"><span class="n">EXERCICE</span><p class="t">Le point qui ne bouge pas</p><p class="d">40 minutes pour sentir la profondeur de champ.</p></a>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s1">
+    <h2><span class="badge">1</span>Focale et angle de champ</h2>
+    <p class="hat">Un seul chiffre, deux conséquences</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Focale</b> — la distance, en millimètres, entre le point de convergence de l'objectif et le capteur. Petit chiffre : l'objectif voit large. Grand chiffre : il voit étroit et lointain. C'est le chiffre gravé sur la bague, <code>25 mm</code>, et c'est le seul qui décide de ce qui entre dans le cadre.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Angle de champ</b> — l'ouverture du cône que l'objectif embrasse, en degrés. C'est la traduction concrète de la focale : un 12 mm sur la Pocket voit environ 77 degrés, un 50 mm environ 21 degrés. C'est ce chiffre-là qui devrait être gravé sur les objectifs, car il ne dépend pas de la taille du capteur.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Facteur de recadrage</b> (<em>crop factor</em>) — le coefficient qui permet de comparer un objectif entre deux tailles de capteur. Toutes les habitudes du métier ont été prises sur le format « plein format » 24 x 36 mm ; sur un capteur plus petit, une même focale cadre plus serré. Sur la BMPCC 4K en 4K DCI, la surface utilisée mesure environ <strong>18,96 mm de large</strong>, ce qui donne un facteur de <strong>1,9 — arrondi à 2 dans la conversation courante</strong>. Traduction pratique : <strong>multiplie la focale par deux</strong> pour savoir à quoi elle correspond dans le vocabulaire plein format.</p></div>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 480 280" role="img" aria-label="Éventail des angles de champ depuis la caméra : 8 mm couvre 100 degrés, 12 mm 77 degrés, 25 mm 42 degrés, 50 mm 21 degrés.">
+          <rect x="0" y="0" width="480" height="280" fill="#F2EBDD"/>
+          <g stroke="#1C1A17" stroke-width="2">
+            <path d="M40 140 149 10 149 270Z" fill="#F2B441" opacity=".22"/>
+            <path d="M40 140 174 35 174 245Z" fill="#F2B441" opacity=".3"/>
+            <path d="M40 140 199 79 199 201Z" fill="#F2B441" opacity=".45"/>
+            <path d="M40 140 207 108 207 172Z" fill="#D7263D" opacity=".5"/>
+          </g>
+          <g fill="#1C1A17"><rect x="16" y="130" width="26" height="20"/><rect x="42" y="134" width="9" height="12"/></g>
+          <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#1C1A17">
+            <text x="152" y="8">100°</text><text x="178" y="33">77°</text><text x="203" y="77">42°</text><text x="211" y="106">21°</text>
+          </g>
+          <g stroke="#1C1A17" stroke-width="2">
+            <rect x="248" y="26" width="18" height="12" fill="#F2B441" opacity=".22"/>
+            <rect x="248" y="86" width="18" height="12" fill="#F2B441" opacity=".3"/>
+            <rect x="248" y="146" width="18" height="12" fill="#F2B441" opacity=".45"/>
+            <rect x="248" y="206" width="18" height="12" fill="#D7263D" opacity=".5"/>
+          </g>
+          <g font-family="Bricolage Grotesque, sans-serif" fill="#1C1A17">
+            <text x="278" y="30" font-size="15" font-weight="700">8 mm</text>
+            <text x="278" y="48" font-size="11.5" fill="#4A443C">équivaut à un 15 mm — plan très large, décors</text>
+            <text x="278" y="90" font-size="15" font-weight="700">12 mm</text>
+            <text x="278" y="108" font-size="11.5" fill="#4A443C">équivaut à un 23 mm — plan large, intérieurs</text>
+            <text x="278" y="150" font-size="15" font-weight="700">25 mm</text>
+            <text x="278" y="168" font-size="11.5" fill="#4A443C">équivaut à un 48 mm — interview, plan poitrine</text>
+            <text x="278" y="210" font-size="15" font-weight="700">50 mm</text>
+            <text x="278" y="228" font-size="11.5" fill="#4A443C">équivaut à un 95 mm — gros plan, insert</text>
+          </g>
+          <text x="40" y="268" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A443C">BMPCC 4K · 4K DCI · facteur 1,9</text>
+        </svg>
+      </div>
+      <figcaption><b>Le même point de vue, quatre objectifs.</b> Remarque que les cônes sont emboîtés : changer de focale sans bouger, c'est recadrer. Changer de place, c'est raconter autre chose — et c'est pour cela que la focale est un choix de mise en scène avant d'être un choix technique.</figcaption>
+    </figure>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Focale sur la Pocket</th><th>Angle</th><th>Équivalent plein format</th><th>Ce qu'elle fait au récit</th></tr></thead>
+        <tbody>
+          <tr><td class="m">7,5 à 9 mm</td><td class="m">≈ 110°</td><td class="m">14 à 17 mm</td><td>Écrase les distances vers l'avant, déforme les visages ; pour les lieux exigus et les plans spectaculaires</td></tr>
+          <tr><td class="m">12 mm</td><td class="m">≈ 77°</td><td class="m">23 mm</td><td>Le plan large naturel en intérieur, la caméra embarquée, le plan d'ensemble</td></tr>
+          <tr><td class="m">17 à 18 mm</td><td class="m">≈ 55°</td><td class="m">34 mm</td><td>Le reportage : assez large pour situer, assez neutre pour ne pas déformer</td></tr>
+          <tr><td class="m">25 mm</td><td class="m">≈ 42°</td><td class="m">48 mm</td><td>La vision la plus proche de l'œil humain ; l'interview par défaut</td></tr>
+          <tr><td class="m">35 mm</td><td class="m">≈ 30°</td><td class="m">67 mm</td><td>Le portrait flatteur : les traits se tassent agréablement</td></tr>
+          <tr><td class="m">45 à 50 mm</td><td class="m">≈ 21°</td><td class="m">85 à 95 mm</td><td>Le gros plan, l'insert, l'arrière-plan qui fond ; il faut de la place pour reculer</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>Un grand-angle ne « déforme » pas le visage : il oblige seulement à s'approcher pour remplir le cadre, et c'est <strong>la proximité</strong> qui grossit le nez et rétrécit les oreilles. La preuve est facile à faire : cadre un visage en plan poitrine au 12 mm, puis au 45 mm en reculant. Même valeur de plan, deux visages différents. Voilà pourquoi les portraits se font en focale longue, et pourquoi un plan large de visage au grand-angle est un choix de caricature — parfois voulu.</p>
+    </div>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>La monture <strong>Micro 4/3</strong> est active : elle alimente l'objectif et transmet les commandes. Concrètement, avec un objectif Micro 4/3 électronique, tu règles l'<strong>ouverture depuis la caméra</strong> (bouton <code>IRIS</code> ou molette à l'écran) et tu peux activer ou couper la <strong>stabilisation de l'objectif</strong> dans le menu <code>Setup</code>. C'est important : la BMPCC 4K n'a <em>aucune</em> stabilisation dans son boîtier, donc la stabilisation optique de l'objectif est ta seule aide à main levée. Autre avantage de cette monture : son tirage très court accepte, avec un simple adaptateur, presque tous les objectifs du monde.</p>
+      <p class="rig">Base interview <i>·</i> 25 mm <i>·</i> f/2.8 <i>·</i> sujet à 1,80 m <i>·</i> OIS activé</p>
+    </div>
+
+    <div class="box phone">
+      <p class="box-label"><svg class="ic"><use href="#ic-phone"/></svg>Avec le téléphone</p>
+      <p>Un téléphone récent porte deux ou trois objectifs fixes, souvent annoncés en équivalent plein format : l'ultra grand-angle vers 13 à 15 mm, le principal vers 24 à 26 mm, le téléobjectif vers 48 à 120 mm. Ce sont donc de vraies focales différentes, pas un zoom : <strong>utilise les trois comme trois objectifs</strong> et bascule d'un à l'autre franchement, sans passer par le zoom intermédiaire qui n'est qu'un recadrage numérique. Pour un visage, le principal ou le télé ; l'ultra grand-angle est réservé aux lieux et aux plans d'effet.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s2">
+    <h2><span class="badge">2</span>Ouverture et profondeur de champ</h2>
+    <p class="hat">Le plus beau et le plus dangereux des réglages</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Ouverture</b> — la taille du trou du diaphragme, notée <code>f/</code> suivi d'un chiffre. Elle s'écrit comme une fraction, ce qui explique le paradoxe : <strong>petit chiffre, grande ouverture</strong>. <code>f/1.8</code> est très ouvert, <code>f/11</code> très fermé. Chaque cran double ou divise par deux la lumière selon la suite 1.4, 2, 2.8, 4, 5.6, 8, 11, 16.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Profondeur de champ</b> — l'épaisseur de la tranche d'espace qui apparaît nette, devant et derrière le point de mise au point. Ce n'est pas un réglage : c'est une conséquence de trois choses — l'ouverture, la focale et la distance du sujet.</p></div>
+
+    <figure class="compare">
+      <div class="vs good">
+        <p class="tt">f/8 — tout est net</p>
+        <svg viewBox="0 0 240 160" role="img" aria-label="La scène à f/8 : la fenêtre et la personne sont nettes.">
+          <rect x="0" y="0" width="240" height="160" fill="#E7E0D2"/>
+          <svg x="0" y="0" width="240" height="160" viewBox="10 22 120 80"><use href="#scene"/></svg>
+        </svg>
+        <p>L'arrière-plan est lisible : on voit où l'on est. Rien n'est spectaculaire, mais rien n'est raté — et la mise au point pardonne un sujet qui bouge.</p>
+      </div>
+      <div class="vs good">
+        <p class="tt">f/1.8 — l'arrière-plan fond</p>
+        <svg viewBox="0 0 240 160" role="img" aria-label="La même scène à f/1.8 : la personne est nette, la fenêtre et le décor sont flous.">
+          <defs>
+            <filter id="dofblur" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="1.6"/></filter>
+            <clipPath id="clipsujet"><circle cx="100" cy="40" r="13"/><rect x="86" y="48" width="30" height="56"/></clipPath>
+          </defs>
+          <rect x="0" y="0" width="240" height="160" fill="#E7E0D2"/>
+          <svg x="0" y="0" width="240" height="160" viewBox="10 22 120 80"><g filter="url(#dofblur)"><use href="#scene"/></g></svg>
+          <svg x="0" y="0" width="240" height="160" viewBox="10 22 120 80"><g clip-path="url(#clipsujet)"><use href="#scene"/></g></svg>
+        </svg>
+        <p>Le sujet se détache, le regard n'a plus le choix. Mais la tranche nette ne mesure plus que quelques centimètres : si la personne se penche en avant, elle en sort.</p>
+      </div>
+    </figure>
+
+    <h3>Les trois leviers, par ordre d'efficacité</h3>
+    <ol class="steps">
+      <li><strong>La distance au sujet.</strong> C'est le levier le plus puissant, et le plus ignoré. Plus tu es près, plus la tranche nette est mince. Doubler la distance quadruple à peu près la profondeur de champ.</li>
+      <li><strong>La focale.</strong> À cadre identique, une focale longue donne un arrière-plan beaucoup plus fondu qu'une courte, parce qu'elle oblige à reculer et qu'elle grossit l'arrière-plan.</li>
+      <li><strong>L'ouverture.</strong> Le levier auquel tout le monde pense en premier, et le moins puissant des trois. Passer de f/4 à f/1.8 fait gagner un peu moins de deux diaphragmes de flou ; passer de 3 mètres à 1 mètre en fait beaucoup plus.</li>
+    </ol>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 480 268" role="img" aria-label="Trois schémas comparant l'épaisseur de la zone nette à f/1.8, f/4 et f/8 pour un objectif de 25 mm et un sujet à deux mètres.">
+          <rect x="0" y="0" width="480" height="268" fill="#F2EBDD"/>
+          <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A443C">
+            <text x="20" y="18">25 mm · sujet à 2 m · arrière-plan à 3 m</text>
+          </g>
+          <g stroke="#1C1A17" stroke-width="2">
+            <g><path d="M30 66h420" stroke-dasharray="0"/>
+              <rect x="184" y="42" width="32" height="48" fill="#1F8A70" opacity=".3"/>
+              <rect x="16" y="56" width="22" height="18" fill="#1C1A17"/>
+              <circle cx="200" cy="58" r="7" fill="#FAF6EF"/><path d="M200 65v18"/>
+              <path d="M300 82V50h16v32" fill="#DCD3C2"/>
+            </g>
+            <g><path d="M30 146h420"/>
+              <rect x="167" y="122" width="66" height="48" fill="#1F8A70" opacity=".3"/>
+              <rect x="16" y="136" width="22" height="18" fill="#1C1A17"/>
+              <circle cx="200" cy="138" r="7" fill="#FAF6EF"/><path d="M200 145v18"/>
+              <path d="M300 162V130h16v32" fill="#DCD3C2"/>
+            </g>
+            <g><path d="M30 226h420"/>
+              <rect x="133" y="202" width="134" height="48" fill="#1F8A70" opacity=".3"/>
+              <rect x="16" y="216" width="22" height="18" fill="#1C1A17"/>
+              <circle cx="200" cy="218" r="7" fill="#FAF6EF"/><path d="M200 225v18"/>
+              <path d="M300 242V210h16v32" fill="#DCD3C2"/>
+            </g>
+          </g>
+          <g font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="14" fill="#1C1A17">
+            <text x="352" y="52">f/1.8</text><text x="352" y="132">f/4</text><text x="352" y="212">f/8</text>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="11" fill="#1C1A17">
+            <text x="352" y="70">35 cm nets</text><text x="352" y="150">75 cm nets</text><text x="352" y="230">1,50 m nets</text>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A443C">
+            <text x="292" y="256">arrière-plan</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption><b>Trois ouvertures, trois marges d'erreur.</b> À f/1.8, la tranche nette mesure trente-cinq centimètres : un sujet assis qui se penche pour appuyer son propos en sort. À f/8, elle mesure un mètre cinquante, et l'arrière-plan devient presque lisible. Le flou n'est pas gratuit : il se paie en risque.</figcaption>
+    </figure>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Situation</th><th>Ouverture conseillée</th><th>Pourquoi</th></tr></thead>
+        <tbody>
+          <tr><td>Interview, sujet assis, immobile</td><td class="m">f/2.8 à f/4</td><td>Assez de flou pour détacher, assez de marge pour les mouvements du buste</td></tr>
+          <tr><td>Sujet qui parle en gesticulant, debout</td><td class="m">f/4 à f/5.6</td><td>La marge devient la priorité</td></tr>
+          <tr><td>Personne qui marche vers la caméra</td><td class="m">f/5.6 à f/8</td><td>Sans assistant au point, c'est la seule assurance</td></tr>
+          <tr><td>Événement, mariage, reportage</td><td class="m">f/4</td><td>La valeur passe-partout : on ne rate pas un moment unique pour un joli flou</td></tr>
+          <tr><td>Plan de coupe posé, objet immobile</td><td class="m">f/1.8 à f/2.8</td><td>C'est ici que le grand flou est gratuit et payant</td></tr>
+          <tr><td>Basse lumière sans autre solution</td><td class="m">le plus ouvert possible</td><td>Contrainte, pas choix : accepte de rater quelques prises</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>Acheter un objectif à f/1.4 et tourner tout un mariage à pleine ouverture parce que c'est joli. Résultat : sur trois cents plans, une centaine sont légèrement flous — jamais assez pour être évidents à l'écran de la caméra, toujours assez pour être inutilisables sur un grand écran. Un objectif très lumineux sert d'abord à <strong>filmer dans le noir à f/2.8</strong>, pas à filmer à f/1.4 en pleine journée.</p>
+    </div>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>Un plan flou n'est pas récupérable : aucune accentuation numérique ne recrée du détail absent. Pire, le flou se juge mal sur un petit écran et se découvre à l'étalonnage, sur un grand moniteur, quand le tournage est terminé. Deuxième conséquence : deux plans consécutifs du même sujet, l'un à f/1.8 et l'autre à f/5.6, ne se raccordent pas visuellement — l'arrière-plan change de nature. <strong>Choisis une ouverture par séquence et tiens-la</strong>, comme tu tiens ta balance des blancs.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s3">
+    <h2><span class="badge">3</span>Zoom ou focale fixe</h2>
+    <p class="hat">Deux philosophies de tournage</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Focale fixe</b> — un objectif à une seule focale. Pour changer de valeur de plan, tu te déplaces. En échange : plus lumineux, plus léger, souvent plus net, et bien moins cher à qualité égale.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Zoom</b> — un objectif à focale variable. Sa souplesse a un prix : moins d'ouverture, plus de poids, et parfois une <b>ouverture glissante</b> — la mention <code>f/3.5-5.6</code> signifie que l'objectif perd de la lumière à mesure qu'on zoome, ce qui change l'exposition en cours de plan.</p></div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th></th><th>Focale fixe</th><th>Zoom</th></tr></thead>
+        <tbody>
+          <tr><td>Ouverture maximale</td><td>f/1.4 à f/2 couramment</td><td>f/2.8 au mieux, souvent f/4</td></tr>
+          <tr><td>Basse lumière</td><td>Excellent</td><td>Correct à médiocre</td></tr>
+          <tr><td>Rapidité sur le terrain</td><td>Il faut se déplacer ou changer d'objectif</td><td>Imbattable : un événement se couvre sans bouger</td></tr>
+          <tr><td>Poids et encombrement</td><td>150 à 250 g</td><td>300 à 700 g</td></tr>
+          <tr><td>Prix à qualité égale</td><td>150 à 400 €</td><td>500 à 1000 €</td></tr>
+          <tr><td>Effet sur la façon de filmer</td><td>Oblige à choisir un point de vue : on progresse plus vite</td><td>Encourage à rester planté au même endroit : c'est son danger</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>Zoomer <strong>pendant</strong> l'enregistrement. Un zoom en cours de plan est le geste qui trahit le plus vite un débutant : il ne correspond à aucun mouvement de l'œil humain, il déplace la mise au point, et il change l'exposition sur un zoom à ouverture glissante. Le zoom sert à <strong>cadrer entre deux plans</strong>, caméra à l'arrêt. Si tu veux te rapprocher pendant un plan, avance la caméra — ce n'est pas la même chose et c'est justement l'intérêt.</p>
+    </div>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>Beaucoup de zooms photo font ce qu'on appelle du <strong>focus breathing</strong> : quand la mise au point change, le cadre respire légèrement, comme un micro-zoom involontaire. Sur un plan où l'on transfère le point d'un sujet à un autre, cela se voit immédiatement. Les objectifs conçus pour le cinéma corrigent ce défaut — et c'est l'une des raisons de leur prix. Pour l'essentiel de ton travail, ce n'est pas un critère de choix : ce sont les mouvements de point volontaires qui trahissent le défaut, et tu en feras peu au début.</p>
+    </div>
+
+    <div class="box alt">
+      <p class="box-label"><svg class="ic"><use href="#ic-swap"/></svg>Les alternatives</p>
+      <p>La solution la plus répandue chez les cadreurs qui travaillent seuls : <strong>un zoom standard sur la caméra en permanence, une focale fixe lumineuse dans la poche</strong>. Le zoom couvre l'imprévu et l'événement, la fixe sort pour les interviews, les inserts et la basse lumière. Deux objectifs, aucun regret, et un sac qui reste léger.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s4">
+    <h2><span class="badge">4</span>Le trio pour débuter en Micro 4/3</h2>
+    <p class="hat">Modèles précis, prix indicatifs, occasion comprise</p>
+
+    <p class="lead">Trois objectifs suffisent à couvrir tout ce que fait un cadreur seul. Les prix ci-dessous sont donnés à titre indicatif : ils bougent, les générations se succèdent, et ce sont les critères qui comptent — ouverture, stabilisation, poids, et surtout la focale dont tu manques réellement.</p>
+
+    <h3>Objectif 1 — le zoom standard, celui qui reste monté</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Modèle</th><th>Ouverture</th><th>Prix neuf</th><th>Prix d'occasion</th><th>Remarque</th></tr></thead>
+        <tbody>
+          <tr><td>Panasonic Lumix G 12-35 mm II</td><td class="m">f/2.8 constant</td><td class="m">700 à 900 €</td><td class="m">400 à 550 €</td><td>La référence : stabilisé, tropicalisé, compact. Le meilleur achat d'occasion du système</td></tr>
+          <tr><td>Olympus / OM System 12-40 mm Pro</td><td class="m">f/2.8 constant</td><td class="m">700 à 900 €</td><td class="m">400 à 550 €</td><td>Équivalent, un peu plus lourd, excellente qualité optique</td></tr>
+          <tr><td>Panasonic Lumix G 12-60 mm</td><td class="m">f/3.5-5.6</td><td class="m">250 à 350 €</td><td class="m">120 à 180 €</td><td>Le choix du budget serré : très polyvalent, stabilisé, mais sombre</td></tr>
+          <tr><td>Panasonic Leica 12-60 mm</td><td class="m">f/2.8-4</td><td class="m">900 à 1000 €</td><td class="m">550 à 700 €</td><td>La plus grande amplitude à ouverture correcte</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Objectif 2 — la focale fixe lumineuse, celle qui sauve les soirées</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Modèle</th><th>Ouverture</th><th>Prix neuf</th><th>Équivalent</th><th>Remarque</th></tr></thead>
+        <tbody>
+          <tr><td>Panasonic Lumix G 25 mm</td><td class="m">f/1.7</td><td class="m">150 à 200 €</td><td class="m">48 mm</td><td>Le meilleur rapport qualité-prix du système, sans discussion</td></tr>
+          <tr><td>Sigma 30 mm DC DN</td><td class="m">f/1.4</td><td class="m">300 à 350 €</td><td class="m">57 mm</td><td>Très lumineux et très net ; un peu plus gros</td></tr>
+          <tr><td>Panasonic Lumix G 20 mm</td><td class="m">f/1.7</td><td class="m">250 à 300 €</td><td class="m">38 mm</td><td>Minuscule, discret ; mise au point lente mais sans importance ici</td></tr>
+          <tr><td>Olympus 45 mm</td><td class="m">f/1.8</td><td class="m">250 à 300 €</td><td class="m">85 mm</td><td>Le portrait et l'insert : superbe, et le quatrième objectif à acheter</td></tr>
+          <tr><td>Meike ou TTArtisan 25 mm</td><td class="m">f/1.8</td><td class="m">80 à 130 €</td><td class="m">48 mm</td><td>Entièrement manuel, sans contact électrique : bague d'ouverture à la main</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Objectif 3 — le grand-angle, pour les lieux qu'on ne peut pas reculer</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Modèle</th><th>Ouverture</th><th>Prix neuf</th><th>Équivalent</th><th>Remarque</th></tr></thead>
+        <tbody>
+          <tr><td>Laowa 7,5 mm</td><td class="m">f/2</td><td class="m">450 à 550 €</td><td class="m">14 mm</td><td>Manuel, minuscule, très prisé : le grand-angle de référence du système</td></tr>
+          <tr><td>Panasonic Lumix G 9 mm</td><td class="m">f/1.7</td><td class="m">450 à 550 €</td><td class="m">17 mm</td><td>Autofocus, très compact, distorsion bien maîtrisée</td></tr>
+          <tr><td>Olympus 9-18 mm</td><td class="m">f/4-5.6</td><td class="m">450 à 550 €</td><td class="m">17-34 mm</td><td>Sombre mais polyvalent ; excellent d'occasion vers 250 €</td></tr>
+          <tr><td>Meike 8 mm</td><td class="m">f/2.8</td><td class="m">150 à 200 €</td><td class="m">15 mm</td><td>Manuel, l'entrée de gamme correcte</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Les adaptateurs, et l'immense réserve des objectifs anciens</h3>
+    <p>La monture Micro 4/3 a un <strong>tirage très court</strong> — la distance entre la monture et le capteur — ce qui lui permet d'accueillir, via un simple tube adaptateur, presque tous les objectifs jamais fabriqués. Ces objectifs sont entièrement manuels : bague de point et bague d'ouverture, aucun contact électrique. Pour un cadreur qui fait déjà tout à la main, c'est indolore.</p>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Adaptateur simple</strong> pour monture Nikon F, Canon FD, M42, Pentax K : de <strong>20 à 50 €</strong>. Les objectifs anciens correspondants se trouvent de 40 à 150 € en brocante ou en occasion, avec un rendu souvent doux et très agréable.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Réducteur de focale</strong> (aussi appelé <em>speed booster</em>) : un adaptateur contenant des lentilles, qui élargit le champ d'environ 0,71 fois et <strong>gagne un diaphragme de lumière</strong>. Un 50 mm f/1.8 devient un 35 mm f/1.2 environ. Comptez <strong>150 à 250 €</strong> pour un Viltrox, <strong>500 à 700 €</strong> pour un Metabones. C'est le meilleur moyen de retrouver un rendu plus proche du plein format.</span></li>
+      <li><svg class="ic"><use href="#ic-warn"/></svg><span>Attention à un détail qui coûte cher : un adaptateur sans contact électrique signifie <strong>aucune stabilisation</strong> et aucune commande d'ouverture depuis la caméra. À main levée, sur une caméra sans stabilisation interne, c'est un choix engageant.</span></li>
+    </ul>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>Deux points spécifiques. D'abord, la caméra alimente l'objectif : avec un modèle Micro 4/3 électronique, la stabilisation optique s'active dans le menu et l'ouverture se règle au bouton <code>IRIS</code>. Ensuite, un réflexe à prendre à chaque changement d'objectif : la BMPCC 4K a un capteur exposé et <strong>aucun obturateur pour le protéger</strong>. Change d'objectif à l'abri du vent, monture vers le bas, et emporte une poire soufflante — une poussière sur le capteur se voit sur tous les plans fermés à f/8 et se retire image par image au montage, ce qui est un cauchemar.</p>
+    </div>
+
+    <div class="box alt">
+      <p class="box-label"><svg class="ic"><use href="#ic-swap"/></svg>Les alternatives</p>
+      <p>Si tu ne dois acheter qu'un seul objectif pour commencer, prends le <strong>Panasonic 25 mm f/1.7 à 170 €</strong> : il t'obligera à te déplacer, ce qui est exactement le bon apprentissage après l'épisode 1. Si tu dois en acheter deux, ajoute le <strong>12-35 mm f/2.8 d'occasion</strong>. Et si tu tournes surtout des événements dans des salles sombres, inverse l'ordre : la fixe lumineuse d'abord, toujours.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s5">
+    <h2><span class="badge">5</span>Les filtres</h2>
+    <p class="hat">Le ND n'est pas un accessoire, c'est une pièce obligatoire</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Filtre ND</b> (<em>neutral density</em>, densité neutre) — un verre gris neutre qui réduit la quantité de lumière sans modifier les couleurs. C'est, littéralement, une paire de lunettes de soleil pour l'objectif. Il ne sert qu'à une chose, mais elle est capitale : <strong>continuer à travailler à l'ouverture et à l'obturation que tu as choisies</strong>, même en plein soleil.</p></div>
+
+    <h3>Le calcul qui rend le ND obligatoire sur la Pocket</h3>
+    <p>Reprenons les réglages verrouillés de l'épisode 2 : ISO 400, obturation 1/50. En plein soleil, une exposition correcte demanderait alors de fermer aux alentours de <strong>f/45</strong> — une valeur qui n'existe sur aucun objectif Micro 4/3, qui plafonnent à f/16 ou f/22. Autrement dit : <strong>sans filtre ND, tu ne peux pas exposer correctement en extérieur ensoleillé.</strong> Et pour tourner à f/4, l'ouverture confortable, il faut retirer six à sept diaphragmes de lumière. Voilà pourquoi la question du ND n'est pas « est-ce utile ? » mais « lequel ? ».</p>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 480 130" role="img" aria-label="Échelle des filtres ND : de ND2 à un diaphragme jusqu'à ND64 à six diaphragmes, avec l'assombrissement progressif.">
+          <rect x="0" y="0" width="480" height="130" fill="#F2EBDD"/>
+          <g stroke="#1C1A17" stroke-width="2.2">
+            <rect x="20" y="30" width="60" height="46" fill="#1C1A17" opacity=".12"/>
+            <rect x="86" y="30" width="60" height="46" fill="#1C1A17" opacity=".24"/>
+            <rect x="152" y="30" width="60" height="46" fill="#1C1A17" opacity=".38"/>
+            <rect x="218" y="30" width="60" height="46" fill="#1C1A17" opacity=".52"/>
+            <rect x="284" y="30" width="60" height="46" fill="#1C1A17" opacity=".66"/>
+            <rect x="350" y="30" width="60" height="46" fill="#1C1A17" opacity=".8"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="11" fill="#1C1A17" text-anchor="middle">
+            <text x="50" y="22">ND2</text><text x="116" y="22">ND4</text><text x="182" y="22">ND8</text>
+            <text x="248" y="22">ND16</text><text x="314" y="22">ND32</text><text x="380" y="22">ND64</text>
+            <text x="50" y="94">−1</text><text x="116" y="94">−2</text><text x="182" y="94">−3</text>
+            <text x="248" y="94">−4</text><text x="314" y="94">−5</text><text x="380" y="94">−6</text>
+          </g>
+          <g font-family="Bricolage Grotesque, sans-serif" font-size="11.5" fill="#4A443C">
+            <text x="20" y="116">diaphragmes retirés</text>
+            <text x="420" y="46" font-size="12" font-weight="700" fill="#1C1A17">plein</text>
+            <text x="420" y="62" font-size="12" font-weight="700" fill="#1C1A17">soleil</text>
+          </g>
+          <path d="M410 53h-14" stroke="#D7263D" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <figcaption><b>La numérotation double à chaque diaphragme.</b> ND2 retire un diaphragme, ND4 deux, ND8 trois, et ainsi de suite. On trouve aussi la notation en densité optique : 0.3 pour un diaphragme, 0.6 pour deux, 0.9 pour trois, 1.2 pour quatre, 1.8 pour six. Les deux notations désignent les mêmes verres.</figcaption>
+    </figure>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th></th><th>ND fixes</th><th>ND variable</th></tr></thead>
+        <tbody>
+          <tr><td>Principe</td><td>Un verre, une densité</td><td>Deux polarisants qui tournent l'un sur l'autre</td></tr>
+          <tr><td>Qualité optique</td><td>Meilleure, et plus neutre en couleur</td><td>Bonne dans le haut de gamme, médiocre en bas de gamme</td></tr>
+          <tr><td>Vitesse d'utilisation</td><td>Il faut dévisser et changer de verre</td><td>Un geste, on suit le soleil qui bouge</td></tr>
+          <tr><td>Prix</td><td>30 à 90 € l'unité selon la marque</td><td>60 à 100 € en correct (K&amp;F), 150 à 350 € en excellent (Kase, NiSi, PolarPro, Freewell)</td></tr>
+          <tr><td>Défaut à connaître</td><td>Aucun, sinon la manipulation</td><td>Une <strong>croix sombre</strong> en X apparaît dans l'image dans le dernier tiers de la course, et une dérive de couleur vers le magenta</td></tr>
+          <tr><td>Pour qui</td><td>Le tournage préparé : interview, entreprise, plan par plan</td><td>Le reportage, l'événement, le mariage — quand la lumière change sans prévenir</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Les deux autres filtres, et un conseil d'achat</h3>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-eye"/></svg><span><strong>Le polarisant.</strong> Il supprime les reflets sur le verre, l'eau et la peinture, et il assombrit le ciel en saturant le bleu. C'est le seul effet qu'aucun logiciel ne sait refaire. Il coûte un diaphragme et demi à deux diaphragmes de lumière, et il doit être <strong>réorienté à chaque changement d'axe</strong> — donc réservé aux plans posés, pas au reportage. À éviter au grand-angle : le ciel devient inégal, plus sombre d'un côté du cadre.</span></li>
+      <li><svg class="ic"><use href="#ic-frame"/></svg><span><strong>Le filtre de protection.</strong> Question débattue. Un verre bon marché ajoute des reflets et affaiblit le contraste dans les contre-jours, ce qui est exactement là où l'image compte. Le meilleur protecteur est le <strong>pare-soleil</strong> : il protège des chocs et améliore le contraste. Garde le filtre de protection pour les environnements agressifs — bord de mer, chantier, poussière, enfants.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Le conseil qui fait économiser le plus.</strong> Achète tes filtres au <strong>plus grand diamètre</strong> de ta collection — souvent 77 mm — puis ajoute des <strong>bagues d'adaptation</strong> à 5 à 15 € pour les visser sur les objectifs plus petits. Un seul jeu de filtres pour tous les objectifs, aujourd'hui et demain.</span></li>
+    </ul>
+
+    <div class="box phone">
+      <p class="box-label"><svg class="ic"><use href="#ic-phone"/></svg>Avec le téléphone</p>
+      <p>Le diaphragme d'un téléphone est fixe : il ne peut donc rien fermer, et en plein soleil l'application manuelle n'a plus qu'une solution, monter l'obturation — donc casser la règle des 180°. La réponse existe et coûte peu : un <strong>ND variable à pince ou aimanté pour téléphone</strong>, autour de 30 à 60 € selon les marques. C'est, pour filmer dehors, le seul accessoire de téléphone qui change réellement l'image.</p>
+    </div>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>Acheter un ND variable à quinze euros et tourner tout un tournage en bout de course, au maximum de densité. Deux dégâts simultanés : la croix sombre en X inscrite dans l'image, impossible à retirer, et une teinte magenta sur les visages. Si ton budget est limité, prends <strong>un seul ND fixe de qualité correcte</strong> — un ND16 ou ND32 — plutôt qu'un variable bas de gamme.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s6">
+    <h2><span class="badge">6</span>La mise au point manuelle</h2>
+    <p class="hat">Le geste qui distingue un cadreur d'un porteur de caméra</p>
+
+    <p class="lead">La BMPCC 4K n'a pas d'autofocus utilisable pour le tournage : la mise au point est un geste, et il s'apprend. Bonne nouvelle, c'est le geste le plus rentable de la série — un plan bien exposé mais flou est perdu, un plan net et un peu sombre est sauvé.</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Focus peaking</b> (aide à la mise au point) — un affichage qui souligne d'un liseré coloré tous les contours nets de l'image. Ce n'est qu'une aide visuelle sur l'écran, jamais enregistrée. Elle indique <em>où</em> se trouve le plan net, pas s'il est au bon endroit.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Agrandissement</b> (<em>focus zoom</em>) — l'affichage d'une portion de l'image à sa taille réelle, pixel pour pixel, le temps de faire le point. C'est le seul moyen fiable de vérifier la netteté d'un œil sur un écran de cinq pouces.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Hyperfocale</b> — la distance de mise au point à partir de laquelle tout, jusqu'à l'infini, apparaît net. Exemple concret et très utile : un <strong>12 mm fermé à f/8</strong> et mis au point sur <strong>1,20 m</strong> rend net tout ce qui se trouve entre 60 cm et l'infini. Sur un plan large, tu peux donc oublier la mise au point et t'occuper du cadre.</p></div>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 240 160" role="img" aria-label="Un visage avec le focus peaking : des liserés colorés soulignent les contours nets des yeux et du nez.">
+          <rect x="0" y="0" width="240" height="160" fill="#E7E0D2"/>
+          <svg x="0" y="0" width="240" height="160" viewBox="88 28 42 28"><use href="#scene"/></svg>
+          <g stroke="#D7263D" stroke-width="2.6" fill="none" stroke-dasharray="3 3">
+            <circle cx="50" cy="65" r="8"/><circle cx="87" cy="65" r="8"/>
+            <path d="M54 99q15 9 29 0"/>
+            <path d="M18 36q50-26 100 0"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#1C1A17">
+            <rect x="150" y="14" width="82" height="18" fill="#FAF6EF" stroke="#1C1A17" stroke-width="1.5"/>
+            <text x="155" y="27">PEAKING ON</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption><b>Le liseré souligne les contours nets.</b> Ici, les yeux, la bouche et la ligne des cheveux sont soulignés : le point est sur le visage. Si le liseré apparaissait sur le col de la chemise ou sur le mur derrière, le point serait trop court ou trop long — et cette information vaut mieux qu'une impression.</figcaption>
+    </figure>
+
+    <h3>La méthode, en cinq gestes</h3>
+    <ol class="steps">
+      <li><strong>Ferme un peu.</strong> Avant même de toucher la bague, choisis une ouverture qui te donne de la marge : f/4 pour une interview, f/5.6 pour un sujet qui bouge. La profondeur de champ est la seule assurance du cadreur qui travaille seul.</li>
+      <li><strong>Agrandis.</strong> Appuie sur le bouton d'agrandissement et cadre l'<strong>œil le plus proche de la caméra</strong>. C'est là, et nulle part ailleurs, que se juge la netteté d'un portrait.</li>
+      <li><strong>Traverse le point.</strong> Ne cherche pas la netteté en t'en approchant doucement : dépasse-la volontairement dans un sens, puis dans l'autre, et arrête-toi au milieu. L'œil repère beaucoup mieux un maximum encadré par deux flous qu'un maximum approché de biais.</li>
+      <li><strong>Sors de l'agrandissement, vérifie au peaking.</strong> Le liseré doit être sur les yeux. S'il est sur les épaules, recommence.</li>
+      <li><strong>Marque tes repères.</strong> Un morceau de ruban gaffer sur la bague de l'objectif et deux traits au crayon : un pour le sujet assis, un pour la marque au sol. Tu pourras revenir sur chaque point sans regarder l'écran, y compris dans le noir.</li>
+    </ol>
+
+    <h3>Le point préréglé, pour un sujet qui bouge</h3>
+    <p>C'est la technique qui remplace un assistant. Au lieu de suivre le sujet avec la bague — ce qui rate presque toujours au début —, tu décides à l'avance de l'endroit où il sera net, et tu l'y amènes.</p>
+    <ol class="steps">
+      <li>Colle un morceau de gaffer au sol, à la distance choisie, hors du cadre ou caché par un meuble.</li>
+      <li>Fais le point sur cette marque, à vide, avec l'agrandissement. Ne touche plus à la bague.</li>
+      <li>Demande au sujet d'entrer dans le cadre et de <strong>s'arrêter sur la marque</strong> — ou de partir de la marque, si le mouvement s'éloigne.</li>
+      <li>Ferme à f/5.6 : le sujet sera net trente centimètres avant et après sa marque, donc l'approximation humaine est absorbée.</li>
+      <li>Fais-en deux prises. C'est gratuit, et c'est la technique la plus fiable qui existe pour un cadreur seul.</li>
+    </ol>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>Trois commandes à connaître par cœur, elles sont physiques et immédiates. Le bouton <strong><code>ZOOM</code></strong> déclenche l'agrandissement — un appui pour entrer, un appui pour sortir ; un <strong>double appui sur l'écran</strong> fait la même chose. Le bouton <strong><code>FOCUS</code></strong> lance une mise au point automatique ponctuelle sur les objectifs compatibles : pratique pour dégrossir en deux secondes, jamais fiable pour valider un plan — on vérifie toujours à l'agrandissement. Enfin, le peaking se règle dans <code>Monitor</code> puis <code>LCD</code> puis <code>Focus Assist</code> : choisis le mode <strong>Colored Lines</strong>, un niveau <strong>moyen</strong>, et une couleur qui n'existe pas dans ta scène — le rouge dans un décor vert, le bleu dans un décor chaud.</p>
+      <p class="rig">Interview <i>·</i> 25 mm <i>·</i> f/4 <i>·</i> point sur l'œil proche <i>·</i> peaking rouge</p>
+    </div>
+
+    <div class="box phone">
+      <p class="box-label"><svg class="ic"><use href="#ic-phone"/></svg>Avec le téléphone</p>
+      <p>Un téléphone a un autofocus excellent — et c'est un problème : il change d'avis en cours de plan, dès qu'une main passe ou que le sujet se penche. Le geste à prendre est donc le même que sur la Pocket : <strong>verrouille</strong>. Un appui long sur le sujet fige le point et l'exposition ; dans une application manuelle, tu peux même régler la distance à la main, avec peaking à l'appui. Et si tu veux du flou d'arrière-plan avec un téléphone, oublie le mode portrait, qui le calcule et se trompe sur les cheveux : approche-toi du sujet et éloigne l'arrière-plan. Le flou sera vrai.</p>
+    </div>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>Les objectifs conçus pour le cinéma ont une bague de point à <strong>course très longue</strong> — souvent 270 degrés, contre 90 sur un objectif photo — et graduée en mètres avec des repères fiables. Ce n'est pas du luxe : c'est ce qui permet de faire un point précis et répétable. Sur un objectif photo, la même précision demande de coller un repère. Un <strong>levier de bague</strong> à 20 ou 30 €, ou un <strong>suivi de point</strong> mécanique à partir de 100 €, améliore beaucoup la finesse du geste. C'est un achat plus utile qu'un objectif supplémentaire.</p>
+    </div>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>La mise au point est la première cause de plans jetés, très loin devant le cadre et la lumière. Et c'est la seule erreur qu'aucun étalonnage ne répare. D'où deux habitudes de tournage à prendre dès maintenant : <strong>vérifier à l'agrandissement après chaque prise</strong>, pas seulement avant, et <strong>toujours faire une seconde prise</strong> sur les plans qui comptent. Le monteur qui ouvre deux prises nettes fait un choix ; celui qui n'en a qu'une, floue, appelle pour un nouveau tournage.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s7">
+    <h2><span class="badge">7</span>La checklist du sac objectifs</h2>
+    <p class="hat">À vérifier la veille, jamais le matin</p>
+
+    <ul class="check">
+      <li><strong>Zoom standard</strong> monté sur la caméra, pare-soleil en place</li>
+      <li><strong>Focale fixe lumineuse</strong> dans le sac, bouchons aux deux extrémités</li>
+      <li><strong>Grand-angle</strong> si le lieu est petit ou inconnu</li>
+      <li><strong>Filtres ND</strong> — au minimum un ND16 ou ND32 ; le variable si la lumière va changer</li>
+      <li><strong>Bagues d'adaptation</strong> de diamètre, celles qui correspondent à tes objectifs</li>
+      <li><strong>Polarisant</strong> s'il y a du verre, de l'eau ou du ciel dans le sujet</li>
+      <li><strong>Chiffon microfibre propre</strong> et une poire soufflante</li>
+      <li><strong>Ruban gaffer et crayon</strong> pour les repères de point et les marques au sol</li>
+      <li><strong>Adaptateur de monture</strong> si tu emportes des objectifs anciens</li>
+      <li>Capteur vérifié, objectifs essuyés, aucune trace de doigt sur les lentilles arrière</li>
+    </ul>
+
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>Un résumé en une phrase, et c'est celle que je répéterai à chaque plan de l'épisode suivant : <strong>le flou d'arrière-plan est une décision, jamais un réglage par défaut.</strong> Demande-toi chaque fois ce que ce flou raconte. S'il ne raconte rien, ferme à f/4, gagne trente centimètres de marge, et va t'occuper du cadre.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mission" id="exercice">
+    <div class="head">
+      <svg class="ic" aria-hidden="true" style="width:24px;height:24px;color:#F2B441"><use href="#ic-target"/></svg>
+      <div><span class="k">Exercice pratique · Épisode 3</span><h2>Le point qui ne bouge pas</h2></div>
+    </div>
+    <div class="body">
+      <div class="mspecs">
+        <div><span>Durée</span><b>40 minutes</b></div>
+        <div><span>Matériel</span><b>Pocket ou téléphone</b></div>
+        <div><span>Lieu</span><b>Un couloir, une pièce</b></div>
+        <div><span>Seul ?</span><b>Oui</b></div>
+      </div>
+
+      <h4>Première partie — sentir la profondeur de champ</h4>
+      <p>Pose un objet sur une table à deux mètres de la caméra, avec un arrière-plan intéressant à trois ou quatre mètres — une fenêtre, une bibliothèque, une plante. Cadre en plan poitrine et fais trois plans de dix secondes.</p>
+      <ul class="clean">
+        <li><svg class="ic"><use href="#ic-cam"/></svg><span><strong>Avec la Pocket :</strong> f/1.8 puis f/4 puis f/8, en compensant l'exposition avec le ND ou, à défaut, avec l'ISO. Cadre identique aux trois plans, point rigoureusement sur le même détail.</span></li>
+        <li><svg class="ic"><use href="#ic-phone"/></svg><span><strong>Avec le téléphone :</strong> l'ouverture est fixe, alors joue sur les deux autres leviers. Plan 1, l'objet à trente centimètres de l'objectif. Plan 2, à deux mètres. Plan 3, à deux mètres mais avec l'objectif téléobjectif. Même sujet, trois arrière-plans complètement différents.</span></li>
+      </ul>
+
+      <h4>Seconde partie — le point préréglé</h4>
+      <ol class="steps">
+        <li>Colle un morceau de ruban au sol, à deux mètres de la caméra.</li>
+        <li>Fais le point sur la marque, à l'agrandissement, et ne touche plus à la bague.</li>
+        <li>Ferme à <strong>f/2</strong> (ou l'ouverture la plus grande possible) et fais <strong>cinq prises</strong> : tu entres dans le cadre et tu t'arrêtes sur la marque.</li>
+        <li>Ferme à <strong>f/5.6</strong> et refais les <strong>cinq mêmes prises</strong>, sans rien changer d'autre.</li>
+        <li>Compte, sur chaque série, combien de prises sont réellement nettes sur les yeux, vérifiées en agrandissant l'image.</li>
+      </ol>
+
+      <div class="success">
+        <p class="box-label"><svg class="ic"><use href="#ic-check"/></svg>Tu as réussi si…</p>
+        <ul>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu peux dire, en regardant les trois premiers plans, ce que chaque arrière-plan raconte — et lequel tu choisirais pour une interview d'entreprise, lequel pour un plan de coupe ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu constates que le levier le plus puissant n'était pas l'ouverture mais la distance ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>à f/5.6, <strong>au moins quatre prises sur cinq</strong> sont nettes ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>à f/2, tu en as raté au moins une — et tu sais maintenant, chiffres en main, ce que coûte une pleine ouverture sur un sujet qui bouge ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu as un repère au crayon sur ta bague de point, et tu sais y revenir sans regarder l'écran.</span></li>
+        </ul>
+      </div>
+
+      <h4>Pour aller plus loin</h4>
+      <p>Monte le grand-angle, ferme à f/8, fais le point sur 1,20 m et vérifie l'hyperfocale de tes propres yeux : filme un plan large avec un premier plan à un mètre et un arrière-plan lointain. Tout doit être net, sans avoir touché à la bague. C'est le réglage des plans d'ensemble, et il te fera gagner un temps considérable en reportage.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2><span class="badge">?</span>Quiz</h2>
+    <p class="hat">Cinq questions — la réponse est dans le dépli</p>
+
+    <details>
+      <summary>Tu montes un 25 mm sur la Pocket 4K. À quoi cela correspond-il dans le vocabulaire plein format ?</summary>
+      <div class="ans"><p><b>À un 48 mm environ, soit un demi-grand-angle très proche de la vision humaine.</b> Le facteur de recadrage de la BMPCC 4K en 4K DCI est d'environ 1,9, arrondi à 2 dans la conversation courante. Retiens la règle : multiplie par deux. Un 12 mm cadre comme un 24 mm, un 45 mm comme un 90 mm.</p></div>
+    </details>
+
+    <details>
+      <summary>Tu veux plus de flou d'arrière-plan. Quel est le levier le plus efficace ?</summary>
+      <div class="ans"><p><b>Rapprocher la caméra du sujet, et éloigner l'arrière-plan.</b> La distance est de très loin le levier le plus puissant, suivie par la focale. L'ouverture n'arrive qu'en troisième position : passer de f/4 à f/1.8 change moins l'image que passer de trois mètres à un mètre. Le plus économique reste donc de faire un pas — et d'écarter le sujet du mur.</p></div>
+    </details>
+
+    <details>
+      <summary>Pourquoi un filtre ND est-il obligatoire avec la Pocket 4K en extérieur, et pas seulement conseillé ?</summary>
+      <div class="ans"><p><b>Parce que l'ISO natif de 400 et l'obturation verrouillée à 1/50 imposent, en plein soleil, une fermeture d'environ f/45 — une valeur qui n'existe sur aucun objectif Micro 4/3.</b> Sans ND, l'image est donc surexposée, quoi que tu fasses. Il faut retirer six à sept diaphragmes de lumière pour retrouver un f/4 confortable.</p></div>
+    </details>
+
+    <details>
+      <summary>Ton sujet marche vers la caméra et tu es seul. Quelle est la bonne technique ?</summary>
+      <div class="ans"><p><b>Le point préréglé sur une marque au sol, avec une ouverture fermée à f/5.6 ou f/8.</b> On ne suit pas le sujet à la bague quand on débute : on décide à l'avance de l'endroit où il sera net, on colle un repère au sol, on fait le point à vide sur cette marque, et on demande au sujet de s'y arrêter. La profondeur de champ absorbe ensuite les vingt ou trente centimètres d'imprécision humaine.</p></div>
+    </details>
+
+    <details>
+      <summary>Le focus peaking souligne le col de la chemise de ton sujet. Le plan est-il bon ?</summary>
+      <div class="ans"><p><b>Non : le point est trop court.</b> Le peaking indique où se trouve le plan de netteté, pas s'il est au bon endroit. Sur un portrait, le liseré doit apparaître sur les yeux — et prioritairement sur l'œil le plus proche de la caméra. Vérifie toujours à l'agrandissement : sur un écran de cinq pouces, un point sur le col et un point sur les yeux se ressemblent beaucoup.</p></div>
+    </details>
+  </section>
+
+  <section class="teaser">
+    <p class="eyebrow">La suite</p>
+    <h2>Épisode 4 — Composer et bouger</h2>
+    <p>Tu maîtrises la machine et l'optique : il est temps de s'occuper du cadre lui-même. La règle des tiers et ses limites, la ligne de regard, l'air devant le sujet, la hauteur de caméra, l'arrière-plan comme personnage. Puis le tournage pensé pour le recadrage vertical, l'axe et la ligne imaginaire enfin expliqués en détail avec la règle des trente degrés, la stabilité sans stabilisation interne — trépied à tête fluide, épaule, appuis du corps, gimbal — et les mouvements qui servent le récit, contre ceux qui trahissent le débutant.</p>
+  </section>
+
+  <nav class="pager" aria-label="Navigation entre les épisodes">
+    <a href="episode2-la-camera-domptee.html">Précédent</a>
+    <a href="index.html">Sommaire</a>
+    <a class="next" href="episode4-composer-et-bouger.html">Suivant — Épisode 4</a>
+  </nav>
+
+  <footer>
+    <p><strong>L'Académie du Cadreur</strong> — Épisode 3 sur 9, plus un hors-série matériel.</p>
+    <p>Les prix et les générations de matériel évoluent : ce sont les critères de choix qui comptent, pas les références citées.</p>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.6});
+  document.querySelectorAll('.rail').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 2 — La caméra domptée · L'Académie du Cadreur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EF;
+  --paper2:#F2EBDD;
+  --ink:#1C1A17;
+  --ink-soft:#4A443C;
+  --rec:#D7263D;
+  --gold:#F2B441;
+  --green:#1F8A70;
+  --blue:#2A4D6E;
+  --violet:#6B4E9B;
+  --brown:#8A6A4F;
+  --w:min(880px,100%);
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:17.5px;line-height:1.62;
+  font-optical-sizing:auto;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{width:var(--w);margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- icônes ---------- */
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;vertical-align:-3.5px;flex:0 0 auto}
+
+/* ---------- barre du haut ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--paper);
+  border-bottom:3px solid var(--ink)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding:9px 18px}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--disp);
+  font-weight:700;letter-spacing:-.01em;font-size:15px}
+.mark svg{width:26px;height:26px;flex:0 0 auto}
+.mark span b{color:var(--gold);font-weight:700}
+.btn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--disp);font-weight:600;font-size:13.5px;text-decoration:none;
+  color:var(--ink);background:var(--gold);border:2px solid var(--paper);
+  padding:5px 12px;border-radius:2px;transition:transform .15s}
+.btn:hover{transform:translate(-1px,-1px)}
+
+/* ---------- panneau signature : équerres de viseur ---------- */
+.panel{
+  position:relative;background:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--ink);padding:26px 20px 24px;margin:0 0 34px;
+  background-image:
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));
+  background-repeat:no-repeat;
+  background-size:16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px;
+  background-position:
+    left 8px top 8px,left 8px top 8px,
+    right 8px top 8px,right 8px top 8px,
+    left 8px bottom 8px,left 8px bottom 8px,
+    right 8px bottom 8px,right 8px bottom 8px;
+}
+.panel > :first-child{margin-top:0}
+.panel > :last-child{margin-bottom:0}
+
+/* ---------- hero : on regarde dans le viseur ---------- */
+.hero{background:var(--ink);color:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--rec);padding:0;margin:26px 0 34px;position:relative;overflow:hidden}
+.hero-in{position:relative;padding:20px 20px 24px}
+.vf{display:flex;align-items:center;gap:10px;font-family:var(--mono);
+  font-size:11.5px;letter-spacing:.09em;color:var(--gold);text-transform:uppercase}
+.vf .dot{width:10px;height:10px;border-radius:50%;background:var(--rec);
+  animation:rec 1.9s steps(1,end) infinite}
+@keyframes rec{0%,55%{opacity:1}56%,100%{opacity:.15}}
+.vf .tc{margin-left:auto;color:#9C958A}
+.eyebrow{font-family:var(--disp);font-weight:700;font-size:12.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);margin:22px 0 6px}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.1rem,8.4vw,3.5rem);
+  line-height:.98;letter-spacing:-.025em;margin:0 0 10px}
+.sub{font-size:1.06rem;color:#D9D2C6;margin:0;max-width:36ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.chip{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border:1.5px solid #55504A;
+  color:#D9D2C6;border-radius:2px}
+
+/* ---------- titres ---------- */
+h2{font-family:var(--disp);font-weight:800;font-size:clamp(1.45rem,5.2vw,1.95rem);
+  line-height:1.06;letter-spacing:-.02em;margin:0 0 4px;display:flex;gap:12px;align-items:flex-start}
+h3{font-family:var(--disp);font-weight:700;font-size:1.14rem;letter-spacing:-.01em;
+  margin:26px 0 6px}
+h4{font-family:var(--disp);font-weight:700;font-size:.98rem;margin:18px 0 4px}
+.hat{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 18px}
+.badge{flex:0 0 auto;width:38px;height:42px;background:var(--ink);color:var(--gold);
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:15px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-top:2px}
+p{margin:0 0 14px}
+strong{font-weight:600}
+.lead{font-size:1.08rem}
+
+/* ---------- définitions ---------- */
+.def{border-left:5px solid var(--ink);background:var(--paper2);padding:11px 14px;margin:0 0 16px}
+.def b{font-family:var(--disp);font-weight:700}
+.def .tag{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:2px}
+
+/* ---------- encarts ---------- */
+.box{border:2.5px solid var(--ink);border-left-width:8px;padding:14px 15px;margin:20px 0;
+  background:var(--paper2)}
+.box p:last-child{margin-bottom:0}
+.box-label{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;
+  font-size:.9rem;letter-spacing:.03em;text-transform:uppercase;margin:0 0 7px}
+.pocket{border-left-color:var(--gold);background:#FDF4E0}
+.pocket .box-label{color:#8A5E06}
+.phone{border-left-color:var(--green);background:#E8F4F0}
+.phone .box-label{color:#125F4C}
+.edit{border-left-color:var(--blue);background:#E9EFF5}
+.edit .box-label{color:var(--blue)}
+.trap{border-left-color:var(--rec);background:#FBE9EB}
+.trap .box-label{color:#98111F}
+.know{border-left-color:var(--violet);background:#EFEAF6}
+.know .box-label{color:var(--violet)}
+.alt{border-left-color:var(--brown);background:#F3EBE2}
+.alt .box-label{color:#6B4F37}
+
+/* ---------- réglages en monospace ---------- */
+.rig{font-family:var(--mono);font-size:13.5px;background:var(--ink);color:var(--gold);
+  padding:10px 13px;margin:14px 0;overflow-x:auto;white-space:nowrap;border-radius:2px}
+.rig i{color:#9C958A;font-style:normal}
+code{font-family:var(--mono);font-size:.88em;background:var(--paper2);
+  border:1px solid #DCD3C2;padding:1px 5px;border-radius:2px}
+
+/* ---------- listes ---------- */
+ul,ol{margin:0 0 15px;padding-left:1.25em}
+li{margin-bottom:7px}
+ul.clean{list-style:none;padding-left:0}
+ul.clean li{display:flex;gap:9px;align-items:flex-start}
+ul.clean .ic{margin-top:4px}
+ol.steps{list-style:none;padding-left:0;counter-reset:st}
+ol.steps > li{counter-increment:st;position:relative;padding-left:44px;margin-bottom:14px}
+ol.steps > li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:33px;
+  background:var(--gold);border:2px solid var(--ink);display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:13px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+
+/* ---------- sommaire en cartes ---------- */
+.cards{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 0}
+@media(min-width:600px){.cards{grid-template-columns:1fr 1fr}}
+.card{display:block;text-decoration:none;border:2.5px solid var(--ink);background:var(--paper);
+  padding:12px 13px;box-shadow:4px 4px 0 var(--ink);transition:transform .14s,box-shadow .14s}
+.card:hover,.card:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rec)}
+.card .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--rec)}
+.card .t{font-family:var(--disp);font-weight:700;font-size:1.02rem;line-height:1.15;margin:2px 0 3px}
+.card .d{font-size:.9rem;color:var(--ink-soft);line-height:1.4}
+
+/* ---------- tableaux ---------- */
+.tw{overflow-x:auto;margin:18px 0;border:2.5px solid var(--ink);background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th{background:var(--ink);color:var(--paper);font-family:var(--disp);font-weight:700;
+  text-align:left;padding:9px 11px;font-size:.86rem;letter-spacing:.02em}
+td{padding:9px 11px;border-top:1.5px solid #DCD3C2;vertical-align:top}
+tbody tr:nth-child(even){background:var(--paper2)}
+td .m{font-family:var(--mono);font-size:.86em}
+
+/* ---------- figures et SVG ---------- */
+figure{margin:22px 0}
+figcaption{font-size:.86rem;color:var(--ink-soft);margin-top:9px;line-height:1.45}
+figcaption b{font-family:var(--disp)}
+.frames{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.frames{grid-template-columns:repeat(3,1fr)}}
+.fr{border:2.5px solid var(--ink);background:#E7E0D2;position:relative;overflow:hidden}
+.fr svg{display:block;width:100%;height:auto;background:#E7E0D2}
+.fr .lbl{position:absolute;left:0;bottom:0;right:0;background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:10.5px;padding:3px 6px;display:flex;justify-content:space-between;gap:6px}
+.fr .lbl em{color:var(--gold);font-style:normal}
+.diagram{border:2.5px solid var(--ink);background:var(--paper2)}
+.diagram svg{display:block;width:100%;height:auto}
+.compare{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0}
+@media(min-width:560px){.compare{grid-template-columns:1fr 1fr}}
+.vs{border:2.5px solid var(--ink);background:var(--paper2)}
+.vs svg{display:block;width:100%;height:auto}
+.vs p{margin:0;padding:9px 11px;font-size:.88rem;border-top:2.5px solid var(--ink)}
+.vs .tt{font-family:var(--disp);font-weight:700;font-size:.82rem;letter-spacing:.08em;
+  text-transform:uppercase;padding:6px 11px;color:var(--paper)}
+.vs.bad .tt{background:var(--rec)}
+.vs.good .tt{background:var(--green)}
+
+/* ---------- Iris, la mascotte ---------- */
+.iris{display:flex;gap:13px;align-items:flex-start;margin:22px 0}
+.iris .av{flex:0 0 auto;width:64px}
+.iris .av svg{display:block;width:100%;height:auto}
+.bub{position:relative;background:var(--paper);border:2.5px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);padding:12px 14px;font-size:.98rem}
+.bub p:last-child{margin-bottom:0}
+.bub::before{content:"";position:absolute;left:-11px;top:18px;width:0;height:0;
+  border:9px solid transparent;border-right-color:var(--ink)}
+.bub::after{content:"";position:absolute;left:-7px;top:18px;width:0;height:0;
+  border:9px solid transparent;border-right-color:var(--paper)}
+.bub .who{font-family:var(--disp);font-weight:700;font-size:.78rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--rec);display:block;margin-bottom:3px}
+
+/* ---------- fil conducteur : la ligne de point ---------- */
+.rail{display:grid;place-items:center;margin:0 0 34px;height:64px}
+.rail svg{width:34px;height:34px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;
+  opacity:.55;transform:rotate(-30deg) scale(.72)}
+.rail.in svg{opacity:1;transform:rotate(0) scale(1)}
+.rail{position:relative}
+.rail i{position:absolute;top:0;bottom:0;left:50%;width:0;border-left:2px dashed #C9BFAC}
+.rail svg{position:relative;background:var(--paper);border-radius:50%}
+
+/* ---------- fiche de mission ---------- */
+.mission{border:3px solid var(--ink);box-shadow:7px 7px 0 var(--gold);background:var(--paper);
+  margin:30px 0 34px}
+.mission .head{background:var(--ink);color:var(--paper);padding:13px 18px;
+  display:flex;align-items:center;gap:11px}
+.mission .head .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);
+  text-transform:uppercase}
+.mission .head h2{color:var(--paper);font-size:1.35rem;margin:0;display:block}
+.mission .body{padding:18px}
+.mspecs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);
+  margin:0 0 18px;background:var(--paper2)}
+@media(min-width:600px){.mspecs{grid-template-columns:repeat(4,1fr)}}
+.mspecs div{padding:9px 11px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.mspecs div:last-child{border-right:0}
+.mspecs span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft)}
+.mspecs b{font-family:var(--disp);font-size:.95rem}
+.success{border:2.5px solid var(--green);border-left-width:8px;background:#E8F4F0;padding:14px 15px}
+.success .box-label{color:#125F4C}
+.success ul{list-style:none;padding-left:0;margin-bottom:0}
+.success li{display:flex;gap:9px;align-items:flex-start}
+.success .ic{margin-top:4px;color:var(--green)}
+
+/* ---------- checklist ---------- */
+.check{list-style:none;padding-left:0}
+.check li{display:flex;gap:10px;align-items:flex-start;border-bottom:1.5px dashed #D3C9B6;
+  padding-bottom:7px}
+.check li::before{content:"";flex:0 0 auto;width:16px;height:16px;border:2.5px solid var(--ink);
+  margin-top:5px;background:var(--paper)}
+
+/* ---------- quiz ---------- */
+details{border:2.5px solid var(--ink);background:var(--paper);margin:0 0 10px;
+  box-shadow:3px 3px 0 var(--ink)}
+details[open]{background:var(--paper2)}
+summary{cursor:pointer;padding:12px 14px;font-family:var(--disp);font-weight:700;
+  font-size:1rem;display:flex;gap:11px;align-items:flex-start;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"?";flex:0 0 auto;width:26px;height:29px;background:var(--violet);
+  color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:13px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+details .ans{padding:0 14px 13px 51px;font-size:.96rem}
+details .ans p:last-child{margin-bottom:0}
+details .ans b{font-family:var(--disp);color:var(--green)}
+
+/* ---------- teaser + navigation ---------- */
+.teaser{background:var(--ink);color:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--gold);padding:22px 20px;margin:30px 0 34px}
+.teaser .eyebrow{margin-top:0}
+.teaser h2{color:var(--paper);font-size:1.5rem}
+.teaser p{color:#D9D2C6;margin-bottom:0}
+nav.pager{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 46px}
+nav.pager a,nav.pager span{flex:1 1 auto;text-align:center;text-decoration:none;
+  font-family:var(--disp);font-weight:700;font-size:.9rem;padding:11px 12px;
+  border:2.5px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink);
+  transition:transform .14s,box-shadow .14s}
+nav.pager a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rec)}
+nav.pager span{opacity:.4;box-shadow:none}
+nav.pager a.next{background:var(--gold)}
+footer{border-top:3px solid var(--ink);padding:18px 0 40px;font-size:.86rem;color:var(--ink-soft)}
+footer p{margin:0 0 4px}
+
+a:focus-visible,summary:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rail svg{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+  <symbol id="ic-cam" viewBox="0 0 24 24"><rect x="2" y="7" width="13.5" height="10.5" rx="1.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5z"/><circle cx="7" cy="12.2" r="2.1"/></symbol>
+  <symbol id="ic-cut" viewBox="0 0 24 24"><path d="M20 4 8.9 15.1M20 20 8.9 8.9"/><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/></symbol>
+  <symbol id="ic-bulb" viewBox="0 0 24 24"><path d="M9.5 21h5M10 18h4"/><path d="M12 3a6 6 0 0 1 3.4 10.9c-.6.5-.9 1.2-.9 2h-5c0-.8-.3-1.5-.9-2A6 6 0 0 1 12 3z"/></symbol>
+  <symbol id="ic-warn" viewBox="0 0 24 24"><path d="M12 3.2 21.6 20.3H2.4z"/><path d="M12 9.5v5M12 17.4h.01"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><rect x="6" y="2.2" width="12" height="19.6" rx="2.2"/><path d="M10 5.4h4"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M3.8 12.6 9.4 18.2 20.2 6.4"/></symbol>
+  <symbol id="ic-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 1.4v3.4M12 19.2v3.4M1.4 12h3.4M19.2 12h3.4"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 6.8v5.6l4 2.1"/></symbol>
+  <symbol id="ic-ear" viewBox="0 0 24 24"><path d="M8.6 21c0-2.1-1-3.1-2.4-4.6"/><path d="M8 8.4a4 4 0 0 1 8 0c0 2.6-2.1 3.1-2.1 5.6a2.6 2.6 0 0 1-5.2 0"/></symbol>
+  <symbol id="ic-frame" viewBox="0 0 24 24"><path d="M3.5 8.5V3.5h5M15.5 3.5h5v5M20.5 15.5v5h-5M8.5 20.5h-5v-5"/></symbol>
+  <symbol id="ic-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3.4-3.4M20 16H7l3.4 3.4"/></symbol>
+
+  <symbol id="ap" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#F2B441" stroke="#1C1A17" stroke-width="2.6"/>
+    <path d="M32 19 20.7 25.5 20.7 38.5 32 45 43.3 38.5 43.3 25.5Z" fill="#1C1A17"/>
+    <g stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round">
+      <path d="M32 19 6.9 17.5M20.7 25.5 6.9 46.5M20.7 38.5 32 61M32 45 57.1 46.5M43.3 38.5 57.1 17.5M43.3 25.5 32 3"/>
+    </g>
+  </symbol>
+
+  <symbol id="iris" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#F2B441" stroke="#1C1A17" stroke-width="2.6"/>
+    <path d="M32 19 20.7 25.5 20.7 38.5 32 45 43.3 38.5 43.3 25.5Z" fill="#1C1A17"/>
+    <g stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round">
+      <path d="M32 19 6.9 17.5M20.7 25.5 6.9 46.5M20.7 38.5 32 61M32 45 57.1 46.5M43.3 38.5 57.1 17.5M43.3 25.5 32 3"/>
+    </g>
+    <circle cx="28.2" cy="29.4" r="2.9" fill="#FAF6EF"/>
+    <circle cx="36" cy="30.4" r="1.6" fill="#FAF6EF"/>
+  </symbol>
+
+  <g id="scene" fill="none" stroke="#1C1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <rect x="18" y="28" width="36" height="46" fill="#F7F1E4"/>
+    <path d="M36 28v46M18 51h36"/>
+    <path d="M0 105h200"/>
+    <path d="M166 105v-11h16v11z" fill="#EFE6D6"/>
+    <path d="M174 94c-6-3-8-9-6-13 4 1 7 5 6 13zM174 94c5-4 6-10 4-13-4 2-6 6-4 13z"/>
+    <path d="M91 30.5c1-6 17-6 18 0 1 4 0 6 0 6" fill="#1C1A17" stroke="none"/>
+    <circle cx="100" cy="40" r="9.5" fill="#FAF6EF"/>
+    <path d="M91 33c1-5 17-5 18 0" />
+    <path d="M95.6 37.2h2M102.4 37.2h2"/>
+    <circle cx="96.7" cy="39.4" r="1" fill="#1C1A17" stroke="none"/>
+    <circle cx="103.3" cy="39.4" r="1" fill="#1C1A17" stroke="none"/>
+    <path d="M97.4 45.4c1.6 1.4 3.6 1.4 5.2 0"/>
+    <path d="M97.5 48.6v4.4M102.5 48.6v4.4"/>
+    <path d="M88 58q4-6.5 12-6.5T112 58l2 26H86z" fill="#E7E0D2"/>
+    <path d="M88 60 83.5 78.5"/>
+    <circle cx="82.6" cy="81.2" r="3.1" fill="#FAF6EF"/>
+    <path d="M112 60.5 116 71l-4.5 6"/>
+    <path d="M104.5 71.5h9.5l-1.2 8.5h-7.1z" fill="#F7F1E4"/>
+    <path d="M114 74h2.6a2 2 0 0 1 0 4H113.6"/>
+    <path d="M107 68.5c-1.5-2 1.5-3 0-5M111 68.5c-1.5-2 1.5-3 0-5"/>
+    <circle cx="109.5" cy="80.5" r="3.1" fill="#FAF6EF"/>
+    <path d="M92.5 84 91 105M107.5 84 109 105"/>
+    <path d="M88 105h4M106 105h5"/>
+  </g>
+</defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="mark"><svg aria-hidden="true"><use href="#ap"/></svg><span>L'Académie du <b>Cadreur</b></span></span>
+    <a class="btn" href="index.html"><svg class="ic"><use href="#ic-list"/></svg>Sommaire</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-in">
+      <p class="vf"><span class="dot"></span>REC<span>25 fps · 1/50 · ISO 400 · f/4</span><span class="tc">00:02:00:00</span></p>
+      <p class="eyebrow">Épisode 2 sur 9</p>
+      <h1>La caméra<br>domptée</h1>
+      <p class="sub">Exposition, obturation, ISO, log, balance des blancs, codecs et cartes : tout ce qui doit être verrouillé avant d'appuyer sur REC.</p>
+      <div class="chips">
+        <span class="chip">Lecture 35 min</span>
+        <span class="chip">Exercice 40 min</span>
+        <span class="chip">Pocket 4K ou téléphone</span>
+        <span class="chip">Chiffres exacts</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="badge">0</span>Où tu en es</h2>
+    <p class="hat">Rappel-éclair de l'épisode 1</p>
+    <p>Tu sais nommer les six valeurs de plan et ce que chacune raconte. Tu sais couvrir une action en cinq plans, depuis plusieurs axes, en laissant trois secondes de poignée de chaque côté. Tu sais lire une pièce en trente secondes et écrire une liste de plans en quatre colonnes.</p>
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>Cet épisode est le plus technique de la série, et c'est le seul qui s'apprend une fois pour toutes. Une caméra correctement réglée se règle en quarante secondes, et ensuite on n'y touche plus : on peut enfin regarder le sujet. Une caméra mal réglée se re-règle en permanence, à chaque plan, et le tournage entier se passe à fixer un écran.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="badge">·</span>Au programme</h2>
+    <p class="hat">Sept sections, un exercice, un quiz</p>
+    <div class="cards">
+      <a class="card" href="#s1"><span class="n">SECTION 1</span><p class="t">Le triangle d'exposition</p><p class="d">Trois molettes, mais une seule vraiment libre en vidéo.</p></a>
+      <a class="card" href="#s2"><span class="n">SECTION 2</span><p class="t">Obturation et règle des 180°</p><p class="d">Le flou de mouvement naturel, et comment on le casse.</p></a>
+      <a class="card" href="#s3"><span class="n">SECTION 3</span><p class="t">Cadences et ralenti</p><p class="d">24, 25, 30, 50, 60 : choisir et ne plus changer.</p></a>
+      <a class="card" href="#s4"><span class="n">SECTION 4</span><p class="t">Le double ISO natif</p><p class="d">400 et 3200, et la zone à ne pas habiter.</p></a>
+      <a class="card" href="#s5"><span class="n">SECTION 5</span><p class="t">Exposer en log sans se tromper</p><p class="d">False color, zebras, histogramme : la méthode de référence.</p></a>
+      <a class="card" href="#s6"><span class="n">SECTION 6</span><p class="t">La balance des blancs</p><p class="d">Kelvins, charte, et pourquoi jamais en automatique.</p></a>
+      <a class="card" href="#s7"><span class="n">SECTION 7</span><p class="t">Codecs, cartes et débits</p><p class="d">ProRes ou Blackmagic RAW, et combien de minutes il reste.</p></a>
+      <a class="card" href="#exercice"><span class="n">EXERCICE</span><p class="t">Quatre expositions du même visage</p><p class="d">40 minutes pour ne plus jamais se tromper.</p></a>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s1">
+    <h2><span class="badge">1</span>Le triangle d'exposition</h2>
+    <p class="hat">Trois réglages, un seul vraiment libre</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Exposer</b> — décider de la quantité de lumière que le capteur va enregistrer. Trop peu : l'image est sombre et bruitée. Trop : les zones claires deviennent d'un blanc uniforme et définitif. Exposer n'est pas « rendre lumineux », c'est <em>placer</em> chaque partie de l'image au bon endroit d'une échelle.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Diaphragme</b> (ou <em>stop</em>, ou <em>IL</em>) — l'unité de mesure de la lumière. Un diaphragme de plus, c'est deux fois plus de lumière ; un diaphragme de moins, deux fois moins. Toutes les échelles de la caméra sont graduées ainsi : passer d'ISO 400 à ISO 800, c'est un diaphragme. C'est le mot le plus utile du métier.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Plage dynamique</b> — l'écart, mesuré en diaphragmes, entre la zone la plus sombre et la zone la plus claire qu'un capteur peut enregistrer en même temps. La BMPCC 4K annonce <strong>13 diaphragmes</strong> : c'est beaucoup, mais l'écart entre une fenêtre ensoleillée et un visage à l'ombre peut atteindre 15 diaphragmes. D'où les décisions à prendre — et l'épisode 5, consacré à la lumière.</p></div>
+
+    <p class="lead">Trois réglages, et trois seulement, déterminent l'exposition. Chacun a un effet secondaire, et c'est cet effet secondaire qui décide de tout.</p>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 480 320" role="img" aria-label="Le triangle d'exposition : ouverture au sommet, obturation en bas à gauche, ISO en bas à droite, avec les mentions verrouillé et libre.">
+          <rect x="0" y="0" width="480" height="320" fill="#F2EBDD"/>
+          <path d="M240 46 424 262H56Z" fill="#FAF6EF" stroke="#1C1A17" stroke-width="3"/>
+          <g font-family="Bricolage Grotesque, sans-serif" text-anchor="middle">
+            <text x="240" y="150" font-size="14" font-weight="700" fill="#1C1A17">LA MÊME</text>
+            <text x="240" y="168" font-size="14" font-weight="700" fill="#1C1A17">QUANTITÉ</text>
+            <text x="240" y="186" font-size="14" font-weight="700" fill="#1C1A17">DE LUMIÈRE</text>
+            <text x="240" y="212" font-size="11" fill="#4A443C">trois façons de l'obtenir</text>
+            <text x="240" y="228" font-size="11" fill="#4A443C">trois conséquences différentes</text>
+          </g>
+          <g fill="#F2B441" stroke="#1C1A17" stroke-width="2.6">
+            <path d="M240 22 261 34 261 58 240 70 219 58 219 34Z"/>
+            <path d="M56 238 77 250 77 274 56 286 35 274 35 250Z"/>
+            <path d="M424 238 445 250 445 274 424 286 403 274 403 250Z"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#1C1A17">
+            <text x="240" y="51">f/</text><text x="56" y="267">1/x</text><text x="424" y="267">ISO</text>
+          </g>
+          <g font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="13" fill="#1C1A17">
+            <text x="278" y="34">OUVERTURE</text>
+            <text x="278" y="50" font-weight="400" font-size="11.5" fill="#4A443C">effet : la profondeur de champ</text>
+            <text x="14" y="304">OBTURATION</text>
+            <text x="14" y="318" font-weight="400" font-size="11.5" fill="#4A443C">effet : le flou de mouvement</text>
+            <text x="466" y="304" text-anchor="end">ISO</text>
+            <text x="466" y="318" font-weight="400" font-size="11.5" fill="#4A443C" text-anchor="end">effet : le bruit</text>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="10">
+            <rect x="286" y="60" width="88" height="18" fill="#F2B441" stroke="#1C1A17" stroke-width="2"/>
+            <text x="330" y="73" text-anchor="middle" fill="#1C1A17">LIBRE</text>
+            <rect x="60" y="196" width="104" height="18" fill="#D7263D" stroke="#1C1A17" stroke-width="2"/>
+            <text x="112" y="209" text-anchor="middle" fill="#FAF6EF">VERROUILLÉ 180°</text>
+            <rect x="320" y="196" width="104" height="18" fill="#D7263D" stroke="#1C1A17" stroke-width="2"/>
+            <text x="372" y="209" text-anchor="middle" fill="#FAF6EF">VERROUILLÉ 400</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption><b>En photo, les trois sommets se négocient. En vidéo, deux sont bloqués.</b> L'obturation est fixée par la cadence (section 2) et l'ISO est fixé sur l'une des deux valeurs natives (section 4). Il ne reste que l'ouverture — et, en extérieur, les filtres ND, qui sont le vrai bouton de luminosité du cadreur.</figcaption>
+    </figure>
+
+    <h3>Les trois réglages, un par un</h3>
+    <ol class="steps">
+      <li><strong>L'ouverture, notée f/</strong> — la taille du trou dans l'objectif. Petit chiffre, grand trou, beaucoup de lumière : <code>f/1.8</code> laisse entrer huit fois plus de lumière que <code>f/5.6</code>. Effet secondaire : plus le trou est grand, plus la zone de netteté est mince. À <code>f/1.8</code>, les yeux sont nets et les oreilles déjà floues. C'est l'objet de l'épisode 3.</li>
+      <li><strong>L'obturation, notée 1/x</strong> — la durée pendant laquelle chaque image reçoit la lumière. <code>1/50</code> de seconde laisse entrer deux fois plus de lumière que <code>1/100</code>. Effet secondaire : elle décide de la quantité de flou dans les mouvements. Et en vidéo, ce réglage n'est pas négociable — voir la section suivante.</li>
+      <li><strong>L'ISO</strong> — et voici le point que presque tout le monde comprend à l'envers. <strong>L'ISO ne récolte aucune lumière.</strong> Il amplifie le signal déjà capté, exactement comme le bouton de volume d'un ampli : si le micro n'a rien entendu, monter le volume monte le souffle. Monter l'ISO éclaircit l'image et fait monter le bruit avec.</li>
+    </ol>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>C'est pour cela qu'un cadreur préfère toujours <strong>ajouter de la lumière plutôt que monter l'ISO</strong>, et <strong>ouvrir le diaphragme plutôt que monter l'ISO</strong>. L'ISO est le dernier recours, pas le premier réflexe. Une petite lampe à vingt euros posée hors cadre fait plus pour ton image que trois diaphragmes de gain.</p>
+    </div>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>Se trouver en plein soleil, voir l'image blanche, et fermer l'obturation à <code>1/500</code> pour assombrir. L'image redevient correcte, mais les mouvements se mettent à saccader comme dans une vieille bande d'actualités : c'est le défaut le plus visible et le plus fréquent des vidéos d'amateur. En extérieur, on assombrit avec un <strong>filtre ND</strong>, jamais avec l'obturation.</p>
+    </div>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>Trois plans du même sujet tournés à trois expositions différentes obligent le monteur à étalonner chaque plan séparément, et les raccords se voient malgré tout — l'œil du spectateur détecte une variation de luminosité bien plus vite qu'un défaut de cadre. Une exposition constante d'un plan à l'autre est le cadeau le plus utile que tu puisses faire à la timeline.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s2">
+    <h2><span class="badge">2</span>L'obturation et la règle des 180°</h2>
+    <p class="hat">Le flou de mouvement qui rend l'image naturelle</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Obturation</b> (ou <em>vitesse d'obturation</em>) — la durée d'exposition de chaque image, notée en fraction de seconde. À 25 images par seconde, chaque image dispose au maximum de 1/25 de seconde ; on n'utilise presque jamais tout ce temps.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Flou de mouvement</b> (<em>motion blur</em>) — la traînée que laisse un objet qui bouge pendant la durée d'exposition. Ce n'est pas un défaut : c'est ce qui fait qu'un mouvement paraît fluide au lieu de sauter d'une position à l'autre. Notre œil, au cinéma, a besoin de cette traînée.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Règle des 180°</b> — la convention qui donne un flou de mouvement naturel : <strong>l'obturation vaut le double de la cadence.</strong> À 25 images par seconde, on règle 1/50. À 24, on règle 1/48. À 50, on règle 1/100. Le nom vient de l'obturateur mécanique des caméras argentiques : un disque tournant percé d'une ouverture de 180 degrés, donc une demi-rotation exposée, une demi-rotation obturée.</p></div>
+
+    <figure>
+      <div class="frames">
+        <div class="fr"><svg viewBox="0 0 150 100" role="img" aria-label="Bras en mouvement à 1/500 : une seule position nette, sans traînée.">
+          <rect x="0" y="0" width="150" height="100" fill="#E7E0D2"/>
+          <path d="M30 62A50 50 0 0 1 120 62" fill="none" stroke="#C9BFAC" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <g stroke="#1C1A17" stroke-width="3" stroke-linecap="round"><path d="M75 15 75 68"/></g>
+          <circle cx="75" cy="75" r="8" fill="#D7263D" stroke="#1C1A17" stroke-width="2.5"/>
+          <circle cx="75" cy="15" r="4" fill="#1C1A17"/>
+        </svg><span class="lbl"><em>1/500</em>net, saccadé</span></div>
+        <div class="fr"><svg viewBox="0 0 150 100" role="img" aria-label="Bras en mouvement à 1/50 : une position nette et deux traînées légères.">
+          <rect x="0" y="0" width="150" height="100" fill="#E7E0D2"/>
+          <path d="M30 62A50 50 0 0 1 120 62" fill="none" stroke="#C9BFAC" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <g opacity=".3"><path d="M75 15 64.6 74.1" stroke="#1C1A17" stroke-width="3" stroke-linecap="round"/><circle cx="64.6" cy="74.1" r="8" fill="#D7263D"/></g>
+          <g opacity=".3"><path d="M75 15 85.4 74.1" stroke="#1C1A17" stroke-width="3" stroke-linecap="round"/><circle cx="85.4" cy="74.1" r="8" fill="#D7263D"/></g>
+          <path d="M75 15 75 68" stroke="#1C1A17" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="75" cy="75" r="8" fill="#D7263D" stroke="#1C1A17" stroke-width="2.5"/>
+          <circle cx="75" cy="15" r="4" fill="#1C1A17"/>
+        </svg><span class="lbl"><em>1/50</em>naturel</span></div>
+        <div class="fr"><svg viewBox="0 0 150 100" role="img" aria-label="Bras en mouvement à 1/12 : six traînées largement étalées, mouvement baveux.">
+          <rect x="0" y="0" width="150" height="100" fill="#E7E0D2"/>
+          <path d="M30 62A50 50 0 0 1 120 62" fill="none" stroke="#C9BFAC" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <g opacity=".22" stroke="#1C1A17" stroke-width="3" stroke-linecap="round" fill="#D7263D">
+            <path d="M75 15 36.4 61"/><circle cx="36.4" cy="61" r="8"/>
+            <path d="M75 15 47.7 68.5"/><circle cx="47.7" cy="68.5" r="8"/>
+            <path d="M75 15 61.5 73.5"/><circle cx="61.5" cy="73.5" r="8"/>
+            <path d="M75 15 88.5 73.5"/><circle cx="88.5" cy="73.5" r="8"/>
+            <path d="M75 15 102.3 68.5"/><circle cx="102.3" cy="68.5" r="8"/>
+            <path d="M75 15 113.6 61"/><circle cx="113.6" cy="61" r="8"/>
+          </g>
+          <g opacity=".5"><path d="M75 15 75 68" stroke="#1C1A17" stroke-width="3" stroke-linecap="round"/><circle cx="75" cy="75" r="8" fill="#D7263D"/></g>
+          <circle cx="75" cy="15" r="4" fill="#1C1A17"/>
+        </svg><span class="lbl"><em>1/12</em>baveux</span></div>
+      </div>
+      <figcaption><b>Le même geste, trois obturations.</b> À gauche, chaque image est un arrêt sur image : le mouvement saccade. À droite, la traînée est si longue que la main devient illisible. Au centre, la règle des 180° : une traînée courte, exactement celle que l'œil attend.</figcaption>
+    </figure>
+
+    <p>Conséquence pratique, et elle est radicale : <strong>l'obturation n'est pas un réglage d'exposition.</strong> Tu la règles une fois selon ta cadence, et tu n'y touches plus de la journée. Si l'image est trop claire, tu fermes le diaphragme ou tu mets un ND. Si elle est trop sombre, tu ouvres, tu ajoutes de la lumière, ou en dernier recours tu montes l'ISO.</p>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>La BMPCC 4K sait afficher l'obturation de deux façons : en <strong>vitesse</strong> (<code>1/50</code>) ou en <strong>angle</strong> (<code>180°</code>). L'affichage en angle est plus confortable : réglé sur 180 degrés, il reste juste même si tu changes de cadence, car la caméra recalcule la vitesse toute seule. Le choix se fait dans le menu, onglet <code>Setup</code>, puis <code>Shutter Measurement</code>. Petit détail précieux : quand tu touches la valeur d'obturation à l'écran, la caméra propose trois vitesses sans scintillement adaptées à la fréquence du secteur du lieu où tu te trouves.</p>
+      <p class="rig">Réglage <i>·</i> Shutter <i>=</i> 180° <i>·</i> soit 1/50 en 25p <i>·</i> soit 1/48 en 24p</p>
+    </div>
+
+    <div class="box phone">
+      <p class="box-label"><svg class="ic"><use href="#ic-phone"/></svg>Avec le téléphone</p>
+      <p>En mode caméra natif, le téléphone décide seul de l'obturation et la monte allègrement au soleil : d'où ce rendu « vidéo de vacances » un peu nerveux. Il faut une application à réglages manuels — <strong>Blackmagic Camera</strong> (gratuite) ou <strong>Filmic Pro</strong> — pour verrouiller <code>1/50</code> et ne plus y toucher. Attention à la conséquence : sans filtre ND, en extérieur, tu ne pourras plus assombrir l'image, puisque le diaphragme d'un téléphone est fixe. Deux solutions : un petit filtre ND à pince (autour de 30 à 60 €) ou accepter, pour les plans en plein soleil seulement, de laisser l'obturation grimper.</p>
+    </div>
+
+    <div class="box alt">
+      <p class="box-label"><svg class="ic"><use href="#ic-swap"/></svg>Les alternatives</p>
+      <p>La règle des 180° est une convention, pas une loi. On s'en écarte volontairement dans deux cas. <strong>Obturation plus rapide</strong> (1/250 et au-delà) : pour analyser un geste technique, un geste sportif, une démonstration au ralenti — chaque image est nette, ce qui est parfait à l'arrêt sur image et désagréable à vitesse normale. <strong>Obturation plus lente</strong> (1/25) : pour gagner un diaphragme en très basse lumière quand il n'y a pas d'autre choix — à réserver aux plans sans mouvement rapide.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s3">
+    <h2><span class="badge">3</span>Cadences et ralenti</h2>
+    <p class="hat">Choisir une fois, ne plus changer</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Cadence</b> (ou <em>frame rate</em>, en images par seconde, ips ou fps) — le nombre d'images enregistrées chaque seconde. Elle n'a rien à voir avec la qualité : c'est un choix de rendu et de compatibilité.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Cadence du projet</b> — la cadence de la timeline de montage, décidée avant le tournage. Tous les plans destinés à la vitesse normale doivent être tournés à cette cadence. Les plans destinés au ralenti sont tournés plus vite, puis ralentis au montage.</p></div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Cadence</th><th>Obturation (180°)</th><th>À quoi elle sert</th><th>Ralenti dans une timeline 25p</th></tr></thead>
+        <tbody>
+          <tr><td class="m">24 fps</td><td class="m">1/48</td><td>Le rendu cinéma, la fiction, les clips</td><td>—</td></tr>
+          <tr><td class="m">25 fps</td><td class="m">1/50</td><td>Le standard européen : diffusion, entreprise, événement, mariage</td><td>—</td></tr>
+          <tr><td class="m">30 fps</td><td class="m">1/60</td><td>Standard nord-américain, écrans et réseaux</td><td>—</td></tr>
+          <tr><td class="m">50 fps</td><td class="m">1/100</td><td>Sport, gestes techniques, ralenti propre</td><td>ralenti x2 fluide</td></tr>
+          <tr><td class="m">60 fps</td><td class="m">1/120</td><td>Ralenti dans une timeline 24 ou 30p</td><td>ralenti x2,4</td></tr>
+          <tr><td class="m">120 fps (1080p)</td><td class="m">1/240</td><td>Ralenti très marqué, gouttes, impacts</td><td>ralenti x4,8</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Le principe du ralenti est arithmétique et sans mystère : <strong>tu tournes plus d'images qu'il n'en sera lu</strong>. Cinquante images enregistrées, relues à raison de vingt-cinq par seconde, occupent deux secondes au lieu d'une. Le mouvement est deux fois plus lent, et il reste fluide parce que chaque image existe réellement — contrairement au ralenti fabriqué après coup par le logiciel, qui invente des images intermédiaires et produit souvent des déformations.</p>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>Le choix entre 25 et 30 images par seconde n'est pas une question de goût : il vient de la fréquence du courant électrique. En Europe, le secteur est à <strong>50 Hz</strong> et de nombreux éclairages pulsent à cette fréquence ; les cadences 25 et 50 tombent juste, tandis que 24 ou 30 peuvent faire apparaître des bandes sombres qui défilent — le <strong>flicker</strong>, ce battement de luminosité. En Amérique du Nord, le secteur est à 60 Hz et ce sont 24, 30 et 60 qui tombent juste. Règle simple : <strong>en Europe, tourne en 25 ou 50 sous éclairage artificiel.</strong></p>
+    </div>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>Tourner la moitié d'un tournage en 25 fps et l'autre moitié en 50 fps « parce que c'est plus beau », sans le noter. Au montage, les plans en 50 fps posés dans une timeline 25p sont lus à vitesse normale par le logiciel ou bien ralentis de moitié selon le réglage — et le son enregistré avec eux devient inutilisable en ralenti. Décide de ta cadence de projet <strong>avant</strong> le tournage, et ne tourne en cadence élevée que les plans dont tu sais déjà qu'ils seront ralentis, en le notant.</p>
+    </div>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>Une timeline mélangeant trois cadences oblige le logiciel à recalculer les images de la plupart des plans, ce qui produit des micro-saccades sur les mouvements de caméra. Un tournage entièrement en 25p, plus quelques plans identifiés en 50p pour les ralentis, se monte sans un seul recalcul. Et note bien : <strong>un plan tourné en cadence élevée n'a pas de son exploitable</strong> une fois ralenti, donc jamais d'interview en 50 fps.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s4">
+    <h2><span class="badge">4</span>Le double ISO natif</h2>
+    <p class="hat">400 et 3200, et la zone à ne pas habiter</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>ISO natif</b> — la sensibilité pour laquelle le capteur a été conçu, celle où il donne le moins de bruit et le plus de plage dynamique. Toute autre valeur est obtenue par amplification, donc au prix d'un peu de qualité.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Double ISO natif</b> (<em>dual native ISO</em>) — un capteur équipé de deux circuits d'amplification distincts, donc de <strong>deux</strong> sensibilités optimales. Sur la BMPCC 4K, ce sont <strong>ISO 400</strong> et <strong>ISO 3200</strong>. Ce n'est pas un mode à activer : la caméra bascule d'un circuit à l'autre toute seule, entre ISO 1000 et ISO 1250.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Bruit</b> — le grain aléatoire, coloré et mouvant qui apparaît dans les zones sombres d'une image amplifiée. Il est bien plus visible en mouvement que sur une image fixe, et il coûte très cher en compression : une image bruitée demande plus de débit pour rester propre.</p></div>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 480 268" role="img" aria-label="Diagramme du bruit selon l'ISO sur la Pocket 4K : le bruit monte jusqu'à ISO 1000, retombe à ISO 1250 lors de la bascule du double ISO natif, atteint un second minimum à ISO 3200 puis remonte.">
+          <rect x="0" y="0" width="480" height="268" fill="#F2EBDD"/>
+          <path d="M28 214h438" stroke="#1C1A17" stroke-width="2.5"/>
+          <path d="M28 214V30" stroke="#1C1A17" stroke-width="2.5"/>
+          <text x="34" y="26" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A443C">BRUIT</text>
+          <g fill="#8A6A4F" stroke="#1C1A17" stroke-width="2">
+            <rect x="40" y="150" width="24" height="64"/>
+            <rect x="72" y="166" width="24" height="48"/>
+            <rect x="104" y="182" width="24" height="32" fill="#F2B441"/>
+            <rect x="136" y="170" width="24" height="44"/>
+            <rect x="168" y="156" width="24" height="58"/>
+            <rect x="200" y="140" width="24" height="74" fill="#D7263D"/>
+            <rect x="248" y="176" width="24" height="38"/>
+            <rect x="280" y="172" width="24" height="42"/>
+            <rect x="312" y="166" width="24" height="48"/>
+            <rect x="344" y="182" width="24" height="32" fill="#F2B441"/>
+            <rect x="376" y="158" width="24" height="56"/>
+            <rect x="408" y="122" width="24" height="92"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="9" fill="#1C1A17" text-anchor="middle">
+            <text x="52" y="228">100</text><text x="84" y="228">200</text><text x="116" y="228">400</text>
+            <text x="148" y="228">640</text><text x="180" y="228">800</text><text x="212" y="228">1000</text>
+            <text x="260" y="228">1250</text><text x="292" y="228">1600</text><text x="324" y="228">2000</text>
+            <text x="356" y="228">3200</text><text x="388" y="228">6400</text><text x="420" y="228">12800</text>
+          </g>
+          <path d="M236 214V44" stroke="#D7263D" stroke-width="2" stroke-dasharray="7 5"/>
+          <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="#D7263D" text-anchor="middle">
+            <text x="236" y="38">BASCULE</text>
+          </g>
+          <g font-family="Bricolage Grotesque, sans-serif" font-size="11.5" font-weight="700" fill="#1C1A17" text-anchor="middle">
+            <text x="116" y="174">natif</text><text x="356" y="174">natif</text>
+            <text x="130" y="256">premier circuit — base 400</text>
+            <text x="340" y="256">second circuit — base 3200</text>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="#D7263D">
+            <text x="212" y="132" text-anchor="middle">pire</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption><b>Le fait le plus contre-intuitif de la caméra : ISO 1250 est plus propre qu'ISO 1000.</b> Au moment de la bascule, la caméra change de circuit et le bruit retombe. Donc en basse lumière, n'escalade pas prudemment de 400 à 640 puis 800 puis 1000 : <strong>saute directement à 1250, ou mieux à 3200.</strong></figcaption>
+    </figure>
+
+    <h3>La façon d'utiliser la caméra qui en découle</h3>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Jour, extérieur, intérieur bien éclairé : ISO 400.</strong> C'est ta valeur par défaut, elle ne bouge pas. Si c'est trop lumineux, on ferme le diaphragme puis on met un ND.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Basse lumière : ISO 3200.</strong> Salle de concert, culte du soir, rue de nuit, mariage en fin de soirée. La qualité y est étonnamment bonne, très proche de celle d'ISO 400.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Valeurs acceptables entre les deux :</strong> 500, 640, 800 côté premier circuit ; 1250, 1600, 2000, 4000, 5000 côté second.</span></li>
+      <li><svg class="ic"><use href="#ic-warn"/></svg><span><strong>À éviter : 1000</strong> (le pire point de la caméra) et tout ce qui dépasse 8000, où le bruit devient impossible à nettoyer.</span></li>
+      <li><svg class="ic"><use href="#ic-warn"/></svg><span><strong>À éviter aussi : ISO 100 et 200 pour assombrir une image.</strong> En dessous de 400, tu ne gagnes pas en propreté, tu perds de la marge dans les hautes lumières — le ciel se brûle plus vite. Pour assombrir, un ND, toujours.</span></li>
+    </ul>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>La plage complète va d'ISO 100 à ISO 25600, mais la caméra ne travaille vraiment bien qu'autour de ses deux valeurs natives. Deux réglages utiles à connaître : dans <code>Setup</code>, tu peux régler l'<strong>ISO en pas d'un tiers de diaphragme</strong> ou d'un diaphragme entier — le pas entier suffit et évite de tergiverser. Et sur l'écran tactile, la molette ISO est directement accessible en bas : tu peux basculer de 400 à 3200 en deux gestes, sans entrer dans les menus.</p>
+      <p class="rig">Jour <i>·</i> ISO 400 <i>·</i> 1/50 <i>·</i> f/4 + ND</p>
+      <p class="rig">Nuit <i>·</i> ISO 3200 <i>·</i> 1/50 <i>·</i> f/1.8</p>
+    </div>
+
+    <div class="box phone">
+      <p class="box-label"><svg class="ic"><use href="#ic-phone"/></svg>Avec le téléphone</p>
+      <p>Un capteur de téléphone est minuscule, donc son ISO natif est bas — souvent 20 à 50 — et le bruit monte très vite. Dans une application manuelle, considère <strong>ISO 400 comme ton plafond raisonnable</strong> et ISO 800 comme un dépannage. Au-delà, le lissage automatique du téléphone transforme les visages en surfaces de plastique. En basse lumière, la bonne réponse avec un téléphone n'est pas de monter l'ISO : c'est d'ajouter la moindre source de lumière, même une lampe de bureau.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s5">
+    <h2><span class="badge">5</span>Exposer en log sans se tromper</h2>
+    <p class="hat">La section la plus importante de l'épisode</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Log</b> (sur la Pocket : le profil <b>Film</b>) — une façon d'enregistrer les niveaux de luminosité selon une courbe logarithmique, afin de conserver toute la plage dynamique du capteur dans le fichier. Le prix à payer : l'image affichée paraît <strong>grise, plate et désaturée</strong>. Ce n'est pas un défaut, c'est le signe que l'information est encore là, en attente d'être étalonnée.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Étalonnage</b> — l'étape de montage où l'on redonne contraste et couleur à une image log. C'est le travail de l'autre académie ; retiens seulement qu'une image log <em>doit</em> être étalonnée et qu'elle ne sera jamais livrée telle quelle.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>LUT</b> (<em>look-up table</em>, table de correspondance) — un petit fichier qui convertit chaque couleur d'entrée en une couleur de sortie. Une LUT ne modifie rien dans le fichier enregistré si elle est utilisée en <b>LUT de contrôle</b> : elle sert uniquement à afficher sur l'écran une image d'aspect normal pendant que la caméra enregistre du log bien plat.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Brûlé</b> (ou <em>écrêté</em>, <em>clippé</em>) — une zone si claire que le capteur a atteint son maximum : tous les pixels valent la même valeur, il n'y a plus aucune information. Aucun étalonnage ne peut la récupérer. C'est le seul dégât irréversible du tournage, et c'est contre lui que servent les outils qui suivent.</p></div>
+
+    <h3>Pourquoi l'œil ne suffit pas</h3>
+    <p>Sur l'écran, une image log paraît terne : la tentation est d'ouvrir le diaphragme jusqu'à ce que « ça ait l'air bien ». C'est l'erreur fondatrice. Une image log qui a l'air bien à l'écran est une image surexposée d'un ou deux diaphragmes, dont les hautes lumières sont déjà brûlées. Il faut donc un instrument de mesure, pas un jugement esthétique.</p>
+
+    <figure class="compare">
+      <div class="vs good">
+        <p class="tt">Ce que tu vois</p>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Vue de la scène : une fenêtre à gauche, une personne à droite.">
+          <rect x="0" y="0" width="240" height="160" fill="#E7E0D2"/>
+          <svg x="0" y="0" width="240" height="160" viewBox="10 22 120 80"><use href="#scene"/></svg>
+        </svg>
+        <p>L'image telle qu'elle apparaît sur l'écran, avec une LUT de contrôle. Agréable, mais impossible à mesurer à l'œil : cette fenêtre est-elle claire ou déjà brûlée ?</p>
+      </div>
+      <div class="vs good">
+        <p class="tt">Ce que dit le false color</p>
+        <svg viewBox="0 0 240 160" role="img" aria-label="La même scène en false color : la fenêtre est rouge, le mur vert, la joue rose, le vêtement bleu.">
+          <rect x="0" y="0" width="240" height="160" fill="#4BAF50"/>
+          <rect x="16" y="12" width="72" height="92" fill="#F2E23B"/>
+          <rect x="26" y="22" width="52" height="72" fill="#E03B3B"/>
+          <rect x="156" y="58" width="52" height="66" fill="#3B6FD4"/>
+          <circle cx="180" cy="36" r="19" fill="#FF9BD2"/>
+          <path d="M180 17A19 19 0 0 1 180 55Z" fill="#4BAF50"/>
+          <path d="M162 30A19 19 0 0 1 198 30Z" fill="#7B4FA8"/>
+          <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1C1A17">
+            <rect x="22" y="52" width="62" height="17" fill="#FAF6EF" stroke="#1C1A17" stroke-width="1.5"/><text x="27" y="64">ROUGE</text>
+            <rect x="96" y="18" width="56" height="17" fill="#FAF6EF" stroke="#1C1A17" stroke-width="1.5"/><text x="101" y="30">ROSE</text>
+            <path d="M152 27 168 32" stroke="#1C1A17" stroke-width="1.5"/>
+            <rect x="96" y="96" width="56" height="17" fill="#FAF6EF" stroke="#1C1A17" stroke-width="1.5"/><text x="101" y="108">VERT</text>
+            <rect x="150" y="128" width="56" height="17" fill="#FAF6EF" stroke="#1C1A17" stroke-width="1.5"/><text x="155" y="140">BLEU</text>
+          </g>
+        </svg>
+        <p>La même image, mesurée. La fenêtre est <strong>rouge</strong> : brûlée, définitivement. La joue éclairée est <strong>rose</strong> : exactement où il faut. Plus aucun jugement à porter, il n'y a qu'à lire.</p>
+      </div>
+    </figure>
+
+    <div class="def"><span class="tag">Définition</span><p><b>False color</b> (fausses couleurs) — un affichage qui remplace l'image par une carte de couleurs, chacune correspondant à un niveau de luminosité précis. Ce n'est pas un filtre appliqué à l'enregistrement : c'est un instrument de mesure, comme un thermomètre posé sur l'image.</p></div>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 480 220" role="img" aria-label="Échelle du false color : violet noir bouché, bleu sombre, vert gris moyen, rose peau claire, jaune presque brûlé, rouge brûlé.">
+          <rect x="0" y="0" width="480" height="220" fill="#F2EBDD"/>
+          <g stroke="#1C1A17" stroke-width="2">
+            <rect x="18" y="14" width="86" height="28" fill="#E03B3B"/>
+            <rect x="18" y="48" width="86" height="28" fill="#F2E23B"/>
+            <rect x="18" y="82" width="86" height="28" fill="#FF9BD2"/>
+            <rect x="18" y="116" width="86" height="28" fill="#4BAF50"/>
+            <rect x="18" y="150" width="86" height="28" fill="#3B6FD4"/>
+            <rect x="18" y="184" width="86" height="28" fill="#7B4FA8"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="11" fill="#1C1A17">
+            <text x="116" y="33">100 %</text><text x="116" y="67">≈ 95 %</text><text x="116" y="101">≈ 60 %</text>
+            <text x="116" y="135">≈ 40 %</text><text x="116" y="169">≈ 10 %</text><text x="116" y="203">0 %</text>
+          </g>
+          <g font-family="Bricolage Grotesque, sans-serif" font-size="12.5" fill="#1C1A17">
+            <text x="184" y="27" font-weight="700">Brûlé</text><text x="240" y="27" font-size="11.5" fill="#4A443C">plus aucune information, irréversible</text>
+            <text x="184" y="61" font-weight="700">Juste avant</text><text x="270" y="61" font-size="11.5" fill="#4A443C">tolérable sur un reflet, une lampe</text>
+            <text x="184" y="95" font-weight="700">Peau claire</text><text x="272" y="95" font-size="11.5" fill="#4A443C">la référence du visage éclairé</text>
+            <text x="184" y="129" font-weight="700">Gris moyen</text><text x="272" y="129" font-size="11.5" fill="#4A443C">murs, décor, peau foncée</text>
+            <text x="184" y="163" font-weight="700">Sombre</text><text x="248" y="163" font-size="11.5" fill="#4A443C">encore récupérable à l'étalonnage</text>
+            <text x="184" y="197" font-weight="700">Noir bouché</text><text x="278" y="197" font-size="11.5" fill="#4A443C">information perdue, bruit garanti</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption><b>L'échelle à retenir par cœur.</b> Les teintes exactes peuvent varier légèrement selon le modèle et la version du logiciel interne de la caméra : ce qui compte est la logique — les extrêmes sont des alarmes, le rose et le vert sont des cibles.</figcaption>
+    </figure>
+
+    <h3>La méthode de référence pour exposer un visage</h3>
+    <ol class="steps">
+      <li><strong>Verrouille tout ce qui n'est pas l'exposition.</strong> Cadence 25 fps, obturation 180° soit 1/50, ISO 400 en lumière normale ou 3200 en basse lumière, balance des blancs mesurée (section suivante). Il ne doit rester qu'une variable : l'ouverture.</li>
+      <li><strong>Active le false color.</strong> Sur la Pocket 4K : menu, onglet <code>Monitor</code>, puis <code>LCD</code>, puis <code>False Color</code>. L'image devient une carte de couleurs illisible — c'est normal, tu n'es plus en train de cadrer, tu es en train de mesurer.</li>
+      <li><strong>Regarde uniquement la joue éclairée du sujet</strong>, pas l'ensemble de l'image. Ouvre ou ferme le diaphragme lentement et observe la couleur de cette joue changer.</li>
+      <li><strong>Amène-la au rose</strong> pour une peau claire. Pour une peau mate, la cible descend vers le vert clair ; pour une peau foncée, vers le vert. Le principe est constant : la peau se place au milieu de l'échelle, jamais dans les alarmes.</li>
+      <li><strong>Vérifie les alarmes.</strong> Du rouge dans l'image ? Demande-toi si cette zone compte. Une fenêtre, un spot au plafond, un reflet de soleil sur une carrosserie : on accepte. Un front, une chemise blanche, la robe de la mariée : on ferme d'un tiers de diaphragme, ou on déplace le sujet.</li>
+      <li><strong>Coupe le false color et cadre.</strong> Le réglage est fait : tu peux revenir à l'image normale et t'occuper de ce qui compte, le sujet.</li>
+    </ol>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Zebras</b> (zébrures) — des hachures diagonales qui viennent recouvrir, sur l'écran seulement, toutes les zones dépassant un seuil de luminosité que tu choisis. Plus simple que le false color, moins précis : c'est une alarme, pas une mesure.</p></div>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 240 160" role="img" aria-label="La même scène avec les zebras : des hachures diagonales recouvrent la fenêtre trop claire.">
+          <defs><pattern id="zeb" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect x="0" y="0" width="6" height="12" fill="#1C1A17" opacity=".8"/></pattern></defs>
+          <rect x="0" y="0" width="240" height="160" fill="#E7E0D2"/>
+          <svg x="0" y="0" width="240" height="160" viewBox="10 22 120 80"><use href="#scene"/></svg>
+          <rect x="16" y="12" width="72" height="92" fill="url(#zeb)"/>
+        </svg>
+      </div>
+      <figcaption><b>Zebras réglés à 95 %.</b> Les hachures signalent que la fenêtre est au bord de la brûlure. Elles n'apparaissent nulle part ailleurs : le visage et le mur sont en sécurité. Réglage sur la Pocket 4K : <code>Monitor</code> puis <code>LCD</code>, activer <code>Zebras</code> et fixer <code>Zebra Level</code> à 95 %.</figcaption>
+    </figure>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Outil</th><th>Ce qu'il montre</th><th>Réglage conseillé</th><th>Quand s'en servir</th></tr></thead>
+        <tbody>
+          <tr><td>False color</td><td>Le niveau exact de chaque zone de l'image</td><td class="m">activé, écran LCD</td><td>Pour poser l'exposition d'un visage : c'est l'outil de référence</td></tr>
+          <tr><td>Zebras</td><td>Uniquement ce qui dépasse un seuil</td><td class="m">95 %</td><td>En surveillance permanente, pendant qu'on cadre</td></tr>
+          <tr><td>Histogramme</td><td>La répartition générale des luminosités</td><td class="m">affiché en bas</td><td>Pour un coup d'œil d'ensemble ; peu fiable en log, où tout se tasse au milieu</td></tr>
+          <tr><td>LUT de contrôle</td><td>À quoi ressemblera l'image étalonnée</td><td class="m">activée à l'écran seulement</td><td>Pour juger le rendu et montrer l'image au client, jamais pour mesurer</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>Deux points concrets. Le premier : la LUT de contrôle se choisit dans <code>Monitor</code> puis <code>3D LUT</code> — commence par la LUT fournie <strong>Blackmagic Pocket 4K Film to Extended Video</strong>. Attention à la case qui permet d'inscrire la LUT dans le fichier enregistré : <strong>laisse-la désactivée</strong>, sinon tu perds tout l'intérêt du log. Le second : selon la version du logiciel interne, les outils d'exposition peuvent tenir compte ou non de la LUT affichée. Fais le test une fois chez toi, cadre un visage, note la couleur du false color avec puis sans la LUT, et retiens ta référence. Un cadreur connaît sa caméra, il ne la découvre pas en tournage.</p>
+      <p class="rig">Base intérieur <i>·</i> 25 fps <i>·</i> 1/50 <i>·</i> ISO 400 <i>·</i> f/2.8 <i>·</i> 5600 K <i>·</i> Film</p>
+    </div>
+
+    <div class="box phone">
+      <p class="box-label"><svg class="ic"><use href="#ic-phone"/></svg>Avec le téléphone</p>
+      <p>Les applications manuelles sérieuses proposent les mêmes instruments. <strong>Blackmagic Camera</strong> affiche false color et zebras, exactement avec la même logique que la caméra : c'est la façon la plus économique d'apprendre à lire l'échelle. <strong>Filmic Pro</strong> propose les zebras et un histogramme. Si ton téléphone enregistre en log — Apple Log sur les iPhone récents, ou l'équivalent proposé par l'application — la règle est la même : ne juge pas à l'œil, mesure. Et si tu n'as aucun instrument, le repli est simple : expose le visage un tout petit peu clair, sans jamais laisser le ciel devenir blanc uniforme.</p>
+    </div>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>Exposer une image log « à l'œil » sur l'écran pour qu'elle paraisse jolie. Résultat systématique : une surexposition d'un à deux diaphragmes, un ciel et des fronts brûlés, et à l'étalonnage un plan qu'on ne peut que baisser — en révélant que les hautes lumières sont plates et sans détail. L'écran d'une caméra en log ne sert pas à juger la luminosité. Il sert à juger le cadre.</p>
+    </div>
+
+    <div class="box alt">
+      <p class="box-label"><svg class="ic"><use href="#ic-swap"/></svg>Les alternatives</p>
+      <p>Pour aller plus loin, deux stratégies existent. <strong>Exposer légèrement à droite</strong> : ajouter volontairement un tiers à un demi-diaphragme au-dessus de la référence, ce qui réduit le bruit dans les ombres — utile en Blackmagic RAW, risqué dès qu'il y a une fenêtre dans le cadre. Et <strong>protéger les hautes lumières</strong> : exposer pour que rien ne soit rouge, quitte à laisser le visage un peu sombre, puis le remonter à l'étalonnage. À réserver aux scènes de contre-jour où l'on ne maîtrise rien.</p>
+    </div>
+
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>Retiens cette phrase et l'épisode entier tient dedans : <strong>les ombres se remontent, les hautes lumières ne se récupèrent pas.</strong> Devant un doute, ferme d'un tiers de diaphragme. Un visage un peu sombre se répare au montage ; un front brûlé, jamais.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s6">
+    <h2><span class="badge">6</span>La balance des blancs</h2>
+    <p class="hat">Verrouillée, mesurée, jamais automatique</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Température de couleur</b> — la teinte d'une source de lumière, mesurée en <b>kelvins</b> (K). Contre-intuitif mais essentiel : <strong>les valeurs basses correspondent à une lumière orange</strong> (une bougie, 1900 K) et <strong>les valeurs hautes à une lumière bleue</strong> (l'ombre d'un ciel dégagé, 7500 K).</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Balance des blancs</b> — le réglage par lequel tu annonces à la caméra la couleur de la lumière ambiante, afin qu'elle rende le blanc blanc. Sous une lampe orange à 3200 K, tu règles la caméra sur 3200 K : elle compense en refroidissant l'image, et la chemise blanche redevient blanche.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Nuance</b> (<em>tint</em>) — un second réglage, perpendiculaire au premier, qui corrige l'excès de vert ou de magenta. Les kelvins gèrent l'axe orange-bleu, la nuance gère l'axe vert-magenta. Elle devient indispensable sous les tubes fluorescents et certains éclairages de salle, qui tirent nettement vers le vert.</p></div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Situation</th><th>Réglage de départ</th><th>Remarque</th></tr></thead>
+        <tbody>
+          <tr><td>Lumière du jour, plein soleil</td><td class="m">5600 K</td><td>La valeur de référence, celle des projecteurs dits « lumière du jour »</td></tr>
+          <tr><td>Ciel couvert</td><td class="m">6500 K</td><td>Lumière douce et légèrement bleue</td></tr>
+          <tr><td>Ombre par ciel bleu</td><td class="m">7000 à 7500 K</td><td>Le piège du portrait en extérieur : très bleu si on reste à 5600</td></tr>
+          <tr><td>Fenêtre orientée au nord</td><td class="m">6500 à 7000 K</td><td>La plus belle lumière d'interview qui existe</td></tr>
+          <tr><td>Ampoule à filament, halogène</td><td class="m">3200 K</td><td>Le « tungstène », très orange</td></tr>
+          <tr><td>LED blanc chaud domestique</td><td class="m">3000 K</td><td>Vérifie au cas par cas, les LED sont très inégales</td></tr>
+          <tr><td>Tubes fluorescents, néons</td><td class="m">4000 K + nuance vers magenta</td><td>Toujours mesurer : c'est le cas le plus traître</td></tr>
+          <tr><td>Bougies, feu</td><td class="m">1900 à 2200 K</td><td>On laisse souvent volontairement orange</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Mesurer sur une charte, en vingt secondes</h3>
+    <ol class="steps">
+      <li>Place une <strong>charte de gris</strong> — un carton gris neutre, de dix à trente euros — ou à défaut une feuille de papier vraiment blanche, à l'endroit exact où sera le visage du sujet, éclairée par la même lumière.</li>
+      <li>Cadre-la de façon qu'elle remplisse le centre de l'image, sans reflet et sans ombre portée.</li>
+      <li>Déclenche la mesure automatique ponctuelle de la caméra. Elle calcule les kelvins et la nuance, puis les <strong>fige</strong> : c'est une mesure, pas un mode automatique.</li>
+      <li>Retire la charte, et note la valeur obtenue sur ton carnet de tournage. Si tu dois revenir filmer ce lieu, tu la retrouveras en deux secondes.</li>
+      <li>Facultatif, et très utilisé : ajoute <strong>200 à 400 K</strong> à la valeur mesurée. L'image se réchauffe légèrement et les peaux sont plus flatteuses. C'est un choix esthétique, à faire une fois et à tenir sur tout le tournage.</li>
+    </ol>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>La BMPCC 4K a un bouton <code>WB</code> dédié. Un appui donne accès aux préréglages et à la valeur en kelvins ainsi qu'à la nuance ; un <strong>double appui</strong> déclenche la mesure automatique ponctuelle, avec un cercle affiché au centre de l'écran qu'il faut remplir avec la charte. La valeur obtenue reste ensuite verrouillée jusqu'à ce que tu la changes — c'est exactement le comportement souhaité. Retiens deux repères de départ si tu n'as pas de charte : <code>5600 K</code> dehors, <code>3200 K</code> sous des ampoules jaunes.</p>
+      <p class="rig">Interview fenêtre nord <i>·</i> 6800 K <i>·</i> tint 0 <i>·</i> mesuré sur charte</p>
+    </div>
+
+    <div class="box phone">
+      <p class="box-label"><svg class="ic"><use href="#ic-phone"/></svg>Avec le téléphone</p>
+      <p>L'application native ne permet pas de figer la balance des blancs, et c'est visible : filme un panoramique lent d'une fenêtre vers une lampe, l'image change de couleur en cours de route. Dans une application manuelle, règle la valeur en kelvins et laisse-la là. Un repère utile pour un tournage rapide : <strong>5600 K partout dehors, 3400 K partout dedans</strong>, et une seule bascule quand tu changes de pièce.</p>
+    </div>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>Aucun réglage ne peut équilibrer deux sources de couleurs différentes dans le même cadre. Si ton sujet est éclairé par une fenêtre bleutée à 6800 K d'un côté et par une lampe orange à 3000 K de l'autre, tu auras forcément une joue bleue et une joue orange. Il faut <strong>décider</strong> : éteindre la lampe, ou fermer le rideau, ou coller un morceau de gélatine correctrice sur la lampe. C'est un choix de lumière, pas un choix de caméra — l'épisode 5 s'y attaque en détail.</p>
+    </div>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>Une interview de vingt minutes tournée en balance automatique donne vingt minutes de couleur qui dérive doucement : chaque coupe fait sauter la teinte, et il faut poser une correction séparée sur chaque morceau. La même interview en balance figée s'étalonne en un seul réglage. Une bonne nouvelle toutefois si tu tournes en Blackmagic RAW : la balance des blancs y est enregistrée comme une simple information modifiable après coup, ce qui pardonne une erreur — mais pas une dérive continue.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s7">
+    <h2><span class="badge">7</span>Codecs, cartes et débits</h2>
+    <p class="hat">Ce que tu enregistres, et sur quoi</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Codec</b> — la méthode utilisée pour écrire l'image dans un fichier, avec la compression qui va avec. Elle décide de trois choses à la fois : la qualité conservée, la place occupée, et la facilité à monter les fichiers ensuite.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Débit</b> — la quantité de données écrite chaque seconde. On la mesure en mégaoctets par seconde (Mo/s ou MB/s) ; attention, les fabricants de cartes annoncent souvent des mégabits (Mb/s), qui sont huit fois plus petits. Une carte doit soutenir le débit <strong>en continu</strong>, pas seulement en pointe.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Blackmagic RAW (BRAW)</b> — un format qui conserve les données du capteur avant leur interprétation. Conséquence remarquable : <strong>l'ISO et la balance des blancs y restent modifiables au montage</strong>, puisqu'ils ne sont enregistrés que comme des indications. Deux familles de réglages : à <em>débit constant</em> (3:1, 5:1, 8:1, 12:1 — le fichier a une taille prévisible) ou à <em>qualité constante</em> (Q0, Q1, Q3, Q5 — la caméra ajuste le débit selon la complexité de l'image).</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>ProRes</b> — un format de post-production développé par Apple, lu par absolument tous les logiciels de montage sans installation. L'ISO et la balance des blancs y sont <strong>définitivement inscrits</strong> dans l'image. Quatre niveaux, du plus lourd au plus léger : 422 HQ, 422, 422 LT, Proxy.</p></div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th></th><th>Blackmagic RAW</th><th>ProRes</th></tr></thead>
+        <tbody>
+          <tr><td>Souplesse à l'étalonnage</td><td>Maximale : ISO et blancs modifiables après coup</td><td>Bonne, mais les réglages sont figés</td></tr>
+          <tr><td>Poids des fichiers</td><td>Léger à moyen selon le réglage</td><td>Moyen à lourd</td></tr>
+          <tr><td>Compatibilité</td><td>Native dans DaVinci Resolve ; module gratuit à installer pour Premiere Pro</td><td>Universelle, sans rien installer</td></tr>
+          <tr><td>Charge pour l'ordinateur</td><td>Décompression au montage, gourmande en processeur</td><td>Très fluide, pensé pour le montage</td></tr>
+          <tr><td>À choisir quand</td><td>Tu montes toi-même dans Resolve et tu veux la meilleure image</td><td>Tu livres les rushes à quelqu'un d'autre, ou tu dois monter très vite</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>La BMPCC 4K est livrée avec une <strong>licence complète de DaVinci Resolve Studio</strong>, le logiciel de montage et d'étalonnage de Blackmagic — soit environ trois cents euros inclus dans la boîte. C'est ce qui rend le choix du Blackmagic RAW cohérent : le format et le logiciel sont conçus ensemble, et l'académie du montage travaillera dans cet environnement. Réglage recommandé pour commencer : <strong>BRAW à qualité constante Q5</strong>, ou <strong>BRAW 8:1</strong> si tu préfères des durées d'enregistrement prévisibles.</p>
+      <p class="rig">Codec <i>·</i> BRAW Q5 <i>·</i> 4K DCI 4096x2160 <i>·</i> 25 fps</p>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Réglage (4K DCI, 25 fps)</th><th>Débit indicatif</th><th>Sur une carte de 128 Go</th><th>Support nécessaire</th></tr></thead>
+        <tbody>
+          <tr><td>BRAW 12:1</td><td class="m">≈ 28 Mo/s</td><td class="m">≈ 75 min</td><td>SD UHS-I V30 correcte</td></tr>
+          <tr><td>BRAW 8:1</td><td class="m">≈ 41 Mo/s</td><td class="m">≈ 50 min</td><td>SD UHS-I V60 ou UHS-II</td></tr>
+          <tr><td>BRAW 5:1</td><td class="m">≈ 66 Mo/s</td><td class="m">≈ 32 min</td><td>SD UHS-II</td></tr>
+          <tr><td>BRAW 3:1</td><td class="m">≈ 110 Mo/s</td><td class="m">≈ 19 min</td><td>SD UHS-II rapide, CFast, SSD</td></tr>
+          <tr><td>ProRes 422 Proxy</td><td class="m">≈ 19 Mo/s</td><td class="m">≈ 110 min</td><td>Toute carte correcte</td></tr>
+          <tr><td>ProRes 422 LT</td><td class="m">≈ 43 Mo/s</td><td class="m">≈ 49 min</td><td>SD UHS-I V60 ou UHS-II</td></tr>
+          <tr><td>ProRes 422</td><td class="m">≈ 61 Mo/s</td><td class="m">≈ 34 min</td><td>SD UHS-II</td></tr>
+          <tr><td>ProRes 422 HQ</td><td class="m">≈ 92 Mo/s</td><td class="m">≈ 23 min</td><td>SD UHS-II rapide, CFast, SSD</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>Valeurs indicatives : elles varient avec la cadence, la résolution et le contenu de l'image. La caméra affiche en permanence la durée restante sur la carte, en haut de l'écran — c'est cette information qui compte pendant le tournage.</em></p>
+
+    <h3>Les trois supports d'enregistrement</h3>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-frame"/></svg><span><strong>Carte SD, de préférence UHS-II.</strong> Le plus pratique et le moins cher. Pour les débits élevés, cherche les mentions <code>V60</code> ou <code>V90</code>, qui garantissent une écriture continue de 60 ou 90 Mo/s. Compte de 40 à 90 € pour 128 Go en UHS-II.</span></li>
+      <li><svg class="ic"><use href="#ic-frame"/></svg><span><strong>Carte CFast 2.0.</strong> Plus rapide, plus robuste, nettement plus chère — de 150 à 300 € pour 128 Go. Réservée aux débits les plus élevés.</span></li>
+      <li><svg class="ic"><use href="#ic-frame"/></svg><span><strong>SSD externe en USB-C.</strong> La solution la plus économique en grande capacité : un SSD de 1 To coûte moins qu'une CFast de 128 Go, enregistre plusieurs heures, et se branche directement sur l'ordinateur au retour — plus de copie depuis une carte. En contrepartie, il faut le fixer sur la cage de la caméra et gérer un câble de plus.</span></li>
+    </ul>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>Acheter une carte rapide « en pointe » et découvrir en tournage que l'enregistrement s'interrompt tout seul. Trois précautions : consulter la <strong>liste des supports validés</strong> publiée par le fabricant de la caméra, <strong>formater la carte dans la caméra</strong> et jamais dans l'ordinateur, et ne jamais remplir une carte au-delà de 90 % de sa capacité. Une carte pleine ralentit, et une carte qui ralentit fait tomber un plan.</p>
+    </div>
+
+    <div class="box alt">
+      <p class="box-label"><svg class="ic"><use href="#ic-swap"/></svg>Les alternatives</p>
+      <p>Trois cas où le choix bascule. <strong>Un mariage ou un événement de huit heures</strong> : ProRes 422 LT ou BRAW 12:1, parce que l'autonomie de stockage et la vitesse de traitement comptent plus que la dernière once de qualité. <strong>Une publicité ou un plan à effets</strong> : BRAW 3:1 ou Q0, où chaque détail servira. <strong>Un rush à livrer le soir même à un monteur qui travaille sur un autre logiciel</strong> : ProRes, sans hésiter — la compatibilité vaut mieux que la perfection.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s8">
+    <h2><span class="badge">8</span>Les réglages verrouillés avant de tourner</h2>
+    <p class="hat">La liste à dérouler, dans cet ordre, avant chaque tournage</p>
+
+    <p>Voici l'aboutissement de l'épisode. Cette liste se déroule en moins d'une minute, toujours dans le même ordre, et elle transforme la caméra en outil silencieux dont on n'a plus à s'occuper.</p>
+
+    <ul class="check">
+      <li><strong>Format et cadence</strong> — 4K DCI, 25 fps (ou la cadence décidée pour le projet)</li>
+      <li><strong>Codec</strong> — BRAW Q5, ou ProRes 422 LT selon la mission et le temps de livraison</li>
+      <li><strong>Obturation</strong> — 180°, soit 1/50 en 25 fps</li>
+      <li><strong>ISO</strong> — 400 en lumière normale, 3200 en basse lumière ; jamais 1000</li>
+      <li><strong>Profil</strong> — Film (log), et LUT de contrôle activée à l'écran uniquement</li>
+      <li><strong>Balance des blancs</strong> — mesurée sur charte, valeur notée, verrouillée</li>
+      <li><strong>Exposition</strong> — visage placé au false color, aucune zone importante en rouge</li>
+      <li><strong>Zebras</strong> — activés à 95 %, laissés en surveillance</li>
+      <li><strong>Repères de cadre</strong> — activés si un recadrage vertical est prévu</li>
+      <li><strong>Carte</strong> — formatée dans la caméra, durée restante vérifiée</li>
+      <li><strong>Horloge et nom du projet</strong> — à l'heure, pour que les fichiers se classent seuls</li>
+      <li><strong>Audio</strong> — niveaux réglés et casque branché (épisode 6)</li>
+      <li><strong>Batterie</strong> — chargée, et la suivante à portée de main</li>
+    </ul>
+
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>Un test honnête pour savoir si cet épisode est acquis : peux-tu dérouler cette liste sans la relire ? Si oui, tu ne réfléchiras plus jamais à ta caméra en tournage — et tu pourras consacrer toute ton attention à la seule question qui vaille, celle que je répète depuis le début.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mission" id="exercice">
+    <div class="head">
+      <svg class="ic" aria-hidden="true" style="width:24px;height:24px;color:#F2B441"><use href="#ic-target"/></svg>
+      <div><span class="k">Exercice pratique · Épisode 2</span><h2>Quatre expositions du même visage</h2></div>
+    </div>
+    <div class="body">
+      <div class="mspecs">
+        <div><span>Durée</span><b>40 minutes</b></div>
+        <div><span>Matériel</span><b>Pocket ou téléphone</b></div>
+        <div><span>Lieu</span><b>Près d'une fenêtre</b></div>
+        <div><span>Seul ?</span><b>Oui, face caméra</b></div>
+      </div>
+
+      <h4>La mission</h4>
+      <p>Installe la caméra sur un support, à un mètre cinquante d'un visage éclairé par une fenêtre — le tien fera parfaitement l'affaire. Verrouille la cadence, l'obturation à 1/50 et la balance des blancs. Puis enregistre <strong>quatre plans de quinze secondes</strong> en ne changeant qu'une seule chose à chaque fois.</p>
+
+      <ol class="steps">
+        <li><strong>La référence.</strong> Expose au false color : la joue éclairée au rose (ou au vert clair selon ta carnation), aucune zone importante en rouge. Note l'ouverture obtenue.</li>
+        <li><strong>Deux diaphragmes en dessous.</strong> Même plan, tu fermes de deux diaphragmes. Rien d'autre ne change.</li>
+        <li><strong>Deux diaphragmes au-dessus.</strong> Tu reviens à la référence puis tu ouvres de deux diaphragmes. Regarde ce que devient la fenêtre au false color.</li>
+        <li><strong>L'obturation cassée.</strong> Retour à la référence, mais obturation à 1/500 — compense la lumière perdue avec l'ouverture ou l'ISO. Pendant les quinze secondes, passe lentement la main devant ton visage.</li>
+      </ol>
+
+      <p>Puis, en bonus, un cinquième plan : balance des blancs en automatique, et tu fais un panoramique lent de la fenêtre vers une lampe allumée.</p>
+
+      <div class="success">
+        <p class="box-label"><svg class="ic"><use href="#ic-check"/></svg>Tu as réussi si…</p>
+        <ul>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu sais dire, sans consulter tes notes, quel plan est lequel en le regardant ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>sur le plan 1, la joue éclairée était au rose ou au vert clair, et rien d'important n'était en rouge ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>sur le plan 3, tu constates que la fenêtre est passée au rouge et que le détail derrière la vitre a définitivement disparu, alors que le plan 2, sombre, se remonte sans problème ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>sur le plan 4, le mouvement de ta main saccade visiblement par rapport aux trois autres ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>sur le plan bonus, tu vois la couleur de l'image se déplacer pendant le panoramique — et tu comprends pourquoi la balance ne se met jamais en automatique.</span></li>
+        </ul>
+      </div>
+
+      <h4>Pour aller plus loin</h4>
+      <p>Refais le plan 2 et le plan 3, puis essaie de les rattraper : éclaircis le plan sombre, assombris le plan clair. Tu vas vérifier de tes propres yeux la phrase à retenir de cet épisode — les ombres se remontent, les hautes lumières ne se récupèrent pas.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2><span class="badge">?</span>Quiz</h2>
+    <p class="hat">Cinq questions — la réponse est dans le dépli</p>
+
+    <details>
+      <summary>Tu tournes en 25 images par seconde et l'image est trop lumineuse. Peux-tu passer l'obturation à 1/500 ?</summary>
+      <div class="ans"><p><b>Non.</b> L'obturation est verrouillée par la règle des 180° : à 25 images par seconde, elle reste à 1/50. Passer à 1/500 supprime le flou de mouvement et rend tous les déplacements saccadés. Pour assombrir, tu fermes le diaphragme, puis tu ajoutes un filtre ND, et en dernier recours seulement tu baisses l'ISO.</p></div>
+    </details>
+
+    <details>
+      <summary>Il fait sombre. Faut-il monter progressivement de 400 à 640 puis 800 puis 1000 ?</summary>
+      <div class="ans"><p><b>Non : il faut sauter directement à 1250, ou mieux à 3200.</b> ISO 1000 est le point le plus bruité de la Pocket 4K, car il se situe en haut du premier circuit d'amplification. Dès 1250, la caméra bascule sur son second circuit et le bruit retombe. ISO 3200 est le second ISO natif : la qualité y est presque aussi bonne qu'à 400.</p></div>
+    </details>
+
+    <details>
+      <summary>Ton image en profil Film paraît grise et fade sur l'écran. Que fais-tu ?</summary>
+      <div class="ans"><p><b>Rien — c'est le comportement normal du log.</b> Cette platitude est le signe que toute la plage dynamique est conservée dans le fichier, en attente d'étalonnage. Si le rendu terne te gêne pour juger l'image, active une LUT de contrôle à l'écran uniquement. Ce qu'il ne faut surtout pas faire, c'est ouvrir le diaphragme pour que « ça ait l'air mieux » : c'est ainsi qu'on surexpose de deux diaphragmes.</p></div>
+    </details>
+
+    <details>
+      <summary>Au false color, la joue de ton sujet est rose et la fenêtre derrière lui est rouge. Faut-il corriger ?</summary>
+      <div class="ans"><p><b>Non, si la fenêtre n'est pas le sujet.</b> Le rose sur la peau est exactement la cible pour une carnation claire. Le rouge signale une zone brûlée : c'est acceptable sur une fenêtre, une lampe ou un reflet de soleil. Ce serait à corriger si le rouge apparaissait sur le front, sur une chemise blanche ou sur toute autre zone dont le détail compte.</p></div>
+    </details>
+
+    <details>
+      <summary>Quel intérêt concret le Blackmagic RAW a-t-il sur le ProRes, et quel est son inconvénient ?</summary>
+      <div class="ans"><p><b>Son intérêt : l'ISO et la balance des blancs restent modifiables au montage</b>, parce qu'ils ne sont enregistrés que comme des informations et non inscrits dans l'image — une erreur de balance devient réparable. <b>Son inconvénient : la compatibilité et la charge machine.</b> Il demande DaVinci Resolve, ou l'installation d'un module gratuit pour Premiere Pro, et il sollicite davantage le processeur au montage. Pour livrer des rushes à un monteur inconnu, le ProRes reste le choix sûr.</p></div>
+    </details>
+  </section>
+
+  <section class="teaser">
+    <p class="eyebrow">La suite</p>
+    <h2>Épisode 3 — Les objectifs</h2>
+    <p>Ta caméra est domptée : c'est maintenant l'objectif qui décide de l'esthétique. Focale et angle de champ, le facteur de recadrage du Micro 4/3 expliqué simplement, l'ouverture et la profondeur de champ — pourquoi le flou d'arrière-plan est aussi séduisant que dangereux en tournage réel. Puis le trio d'objectifs utile pour débuter, avec modèles et prix, les filtres ND indispensables à la Pocket en extérieur, et la mise au point manuelle : focus peaking, agrandissement, repères marqués et point préréglé sur un sujet qui bouge.</p>
+  </section>
+
+  <nav class="pager" aria-label="Navigation entre les épisodes">
+    <a href="episode1-voir-avant-de-filmer.html">Précédent</a>
+    <a href="index.html">Sommaire</a>
+    <a class="next" href="episode3-les-objectifs.html">Suivant — Épisode 3</a>
+  </nav>
+
+  <footer>
+    <p><strong>L'Académie du Cadreur</strong> — Épisode 2 sur 9, plus un hors-série matériel.</p>
+    <p>Les prix et les générations de matériel évoluent : ce sont les critères de choix qui comptent, pas les références citées.</p>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.6});
+  document.querySelectorAll('.rail').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>

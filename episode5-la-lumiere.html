@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 5 — La lumière · L'Académie du Cadreur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EF;
+  --paper2:#F2EBDD;
+  --ink:#1C1A17;
+  --ink-soft:#4A443C;
+  --rec:#D7263D;
+  --gold:#F2B441;
+  --green:#1F8A70;
+  --blue:#2A4D6E;
+  --violet:#6B4E9B;
+  --brown:#8A6A4F;
+  --w:min(880px,100%);
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:17.5px;line-height:1.62;
+  font-optical-sizing:auto;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{width:var(--w);margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- icônes ---------- */
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;vertical-align:-3.5px;flex:0 0 auto}
+
+/* ---------- barre du haut ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--paper);
+  border-bottom:3px solid var(--ink)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding:9px 18px}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--disp);
+  font-weight:700;letter-spacing:-.01em;font-size:15px}
+.mark svg{width:26px;height:26px;flex:0 0 auto}
+.mark span b{color:var(--gold);font-weight:700}
+.btn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--disp);font-weight:600;font-size:13.5px;text-decoration:none;
+  color:var(--ink);background:var(--gold);border:2px solid var(--paper);
+  padding:5px 12px;border-radius:2px;transition:transform .15s}
+.btn:hover{transform:translate(-1px,-1px)}
+
+/* ---------- panneau signature : équerres de viseur ---------- */
+.panel{
+  position:relative;background:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--ink);padding:26px 20px 24px;margin:0 0 34px;
+  background-image:
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));
+  background-repeat:no-repeat;
+  background-size:16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px;
+  background-position:
+    left 8px top 8px,left 8px top 8px,
+    right 8px top 8px,right 8px top 8px,
+    left 8px bottom 8px,left 8px bottom 8px,
+    right 8px bottom 8px,right 8px bottom 8px;
+}
+.panel > :first-child{margin-top:0}
+.panel > :last-child{margin-bottom:0}
+
+/* ---------- hero : on regarde dans le viseur ---------- */
+.hero{background:var(--ink);color:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--rec);padding:0;margin:26px 0 34px;position:relative;overflow:hidden}
+.hero-in{position:relative;padding:20px 20px 24px}
+.vf{display:flex;align-items:center;gap:10px;font-family:var(--mono);
+  font-size:11.5px;letter-spacing:.09em;color:var(--gold);text-transform:uppercase}
+.vf .dot{width:10px;height:10px;border-radius:50%;background:var(--rec);
+  animation:rec 1.9s steps(1,end) infinite}
+@keyframes rec{0%,55%{opacity:1}56%,100%{opacity:.15}}
+.vf .tc{margin-left:auto;color:#9C958A}
+.eyebrow{font-family:var(--disp);font-weight:700;font-size:12.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);margin:22px 0 6px}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.1rem,8.4vw,3.5rem);
+  line-height:.98;letter-spacing:-.025em;margin:0 0 10px}
+.sub{font-size:1.06rem;color:#D9D2C6;margin:0;max-width:36ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.chip{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border:1.5px solid #55504A;
+  color:#D9D2C6;border-radius:2px}
+
+/* ---------- titres ---------- */
+h2{font-family:var(--disp);font-weight:800;font-size:clamp(1.45rem,5.2vw,1.95rem);
+  line-height:1.06;letter-spacing:-.02em;margin:0 0 4px;display:flex;gap:12px;align-items:flex-start}
+h3{font-family:var(--disp);font-weight:700;font-size:1.14rem;letter-spacing:-.01em;
+  margin:26px 0 6px}
+h4{font-family:var(--disp);font-weight:700;font-size:.98rem;margin:18px 0 4px}
+.hat{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 18px}
+.badge{flex:0 0 auto;width:38px;height:42px;background:var(--ink);color:var(--gold);
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:15px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-top:2px}
+p{margin:0 0 14px}
+strong{font-weight:600}
+.lead{font-size:1.08rem}
+
+/* ---------- définitions ---------- */
+.def{border-left:5px solid var(--ink);background:var(--paper2);padding:11px 14px;margin:0 0 16px}
+.def b{font-family:var(--disp);font-weight:700}
+.def .tag{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:2px}
+
+/* ---------- encarts ---------- */
+.box{border:2.5px solid var(--ink);border-left-width:8px;padding:14px 15px;margin:20px 0;
+  background:var(--paper2)}
+.box p:last-child{margin-bottom:0}
+.box-label{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;
+  font-size:.9rem;letter-spacing:.03em;text-transform:uppercase;margin:0 0 7px}
+.pocket{border-left-color:var(--gold);background:#FDF4E0}
+.pocket .box-label{color:#8A5E06}
+.phone{border-left-color:var(--green);background:#E8F4F0}
+.phone .box-label{color:#125F4C}
+.edit{border-left-color:var(--blue);background:#E9EFF5}
+.edit .box-label{color:var(--blue)}
+.trap{border-left-color:var(--rec);background:#FBE9EB}
+.trap .box-label{color:#98111F}
+.know{border-left-color:var(--violet);background:#EFEAF6}
+.know .box-label{color:var(--violet)}
+.alt{border-left-color:var(--brown);background:#F3EBE2}
+.alt .box-label{color:#6B4F37}
+
+/* ---------- réglages en monospace ---------- */
+.rig{font-family:var(--mono);font-size:13.5px;background:var(--ink);color:var(--gold);
+  padding:10px 13px;margin:14px 0;overflow-x:auto;white-space:nowrap;border-radius:2px}
+.rig i{color:#9C958A;font-style:normal}
+code{font-family:var(--mono);font-size:.88em;background:var(--paper2);
+  border:1px solid #DCD3C2;padding:1px 5px;border-radius:2px}
+
+/* ---------- listes ---------- */
+ul,ol{margin:0 0 15px;padding-left:1.25em}
+li{margin-bottom:7px}
+ul.clean{list-style:none;padding-left:0}
+ul.clean li{display:flex;gap:9px;align-items:flex-start}
+ul.clean .ic{margin-top:4px}
+ol.steps{list-style:none;padding-left:0;counter-reset:st}
+ol.steps > li{counter-increment:st;position:relative;padding-left:44px;margin-bottom:14px}
+ol.steps > li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:33px;
+  background:var(--gold);border:2px solid var(--ink);display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:13px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+
+/* ---------- sommaire en cartes ---------- */
+.cards{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 0}
+@media(min-width:600px){.cards{grid-template-columns:1fr 1fr}}
+.card{display:block;text-decoration:none;border:2.5px solid var(--ink);background:var(--paper);
+  padding:12px 13px;box-shadow:4px 4px 0 var(--ink);transition:transform .14s,box-shadow .14s}
+.card:hover,.card:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rec)}
+.card .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--rec)}
+.card .t{font-family:var(--disp);font-weight:700;font-size:1.02rem;line-height:1.15;margin:2px 0 3px}
+.card .d{font-size:.9rem;color:var(--ink-soft);line-height:1.4}
+
+/* ---------- tableaux ---------- */
+.tw{overflow-x:auto;margin:18px 0;border:2.5px solid var(--ink);background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th{background:var(--ink);color:var(--paper);font-family:var(--disp);font-weight:700;
+  text-align:left;padding:9px 11px;font-size:.86rem;letter-spacing:.02em}
+td{padding:9px 11px;border-top:1.5px solid #DCD3C2;vertical-align:top}
+tbody tr:nth-child(even){background:var(--paper2)}
+td .m{font-family:var(--mono);font-size:.86em}
+
+/* ---------- figures et SVG ---------- */
+figure{margin:22px 0}
+figcaption{font-size:.86rem;color:var(--ink-soft);margin-top:9px;line-height:1.45}
+figcaption b{font-family:var(--disp)}
+.frames{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.frames{grid-template-columns:repeat(3,1fr)}}
+.fr{border:2.5px solid var(--ink);background:#E7E0D2;position:relative;overflow:hidden}
+.fr svg{display:block;width:100%;height:auto;background:#E7E0D2}
+.fr .lbl{position:absolute;left:0;bottom:0;right:0;background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:10.5px;padding:3px 6px;display:flex;justify-content:space-between;gap:6px}
+.fr .lbl em{color:var(--gold);font-style:normal}
+.diagram{border:2.5px solid var(--ink);background:var(--paper2)}
+.diagram svg{display:block;width:100%;height:auto}
+.compare{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0}
+@media(min-width:560px){.compare{grid-template-columns:1fr 1fr}}
+.vs{border:2.5px solid var(--ink);background:var(--paper2)}
+.vs svg{display:block;width:100%;height:auto}
+.vs p{margin:0;padding:9px 11px;font-size:.88rem;border-top:2.5px solid var(--ink)}
+.vs .tt{font-family:var(--disp);font-weight:700;font-size:.82rem;letter-spacing:.08em;
+  text-transform:uppercase;padding:6px 11px;color:var(--paper)}
+.vs.bad .tt{background:var(--rec)}
+.vs.good .tt{background:var(--green)}
+
+/* ---------- Iris, la mascotte ---------- */
+.iris{display:flex;gap:13px;align-items:flex-start;margin:22px 0}
+.iris .av{flex:0 0 auto;width:64px}
+.iris .av svg{display:block;width:100%;height:auto}
+.bub{position:relative;background:var(--paper);border:2.5px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);padding:12px 14px;font-size:.98rem}
+.bub p:last-child{margin-bottom:0}
+.bub::before{content:"";position:absolute;left:-11px;top:18px;width:0;height:0;
+  border:9px solid transparent;border-right-color:var(--ink)}
+.bub::after{content:"";position:absolute;left:-7px;top:18px;width:0;height:0;
+  border:9px solid transparent;border-right-color:var(--paper)}
+.bub .who{font-family:var(--disp);font-weight:700;font-size:.78rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--rec);display:block;margin-bottom:3px}
+
+/* ---------- fil conducteur : la ligne de point ---------- */
+.rail{display:grid;place-items:center;margin:0 0 34px;height:64px}
+.rail svg{width:34px;height:34px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;
+  opacity:.55;transform:rotate(-30deg) scale(.72)}
+.rail.in svg{opacity:1;transform:rotate(0) scale(1)}
+.rail{position:relative}
+.rail i{position:absolute;top:0;bottom:0;left:50%;width:0;border-left:2px dashed #C9BFAC}
+.rail svg{position:relative;background:var(--paper);border-radius:50%}
+
+/* ---------- fiche de mission ---------- */
+.mission{border:3px solid var(--ink);box-shadow:7px 7px 0 var(--gold);background:var(--paper);
+  margin:30px 0 34px}
+.mission .head{background:var(--ink);color:var(--paper);padding:13px 18px;
+  display:flex;align-items:center;gap:11px}
+.mission .head .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);
+  text-transform:uppercase}
+.mission .head h2{color:var(--paper);font-size:1.35rem;margin:0;display:block}
+.mission .body{padding:18px}
+.mspecs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);
+  margin:0 0 18px;background:var(--paper2)}
+@media(min-width:600px){.mspecs{grid-template-columns:repeat(4,1fr)}}
+.mspecs div{padding:9px 11px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.mspecs div:last-child{border-right:0}
+.mspecs span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft)}
+.mspecs b{font-family:var(--disp);font-size:.95rem}
+.success{border:2.5px solid var(--green);border-left-width:8px;background:#E8F4F0;padding:14px 15px}
+.success .box-label{color:#125F4C}
+.success ul{list-style:none;padding-left:0;margin-bottom:0}
+.success li{display:flex;gap:9px;align-items:flex-start}
+.success .ic{margin-top:4px;color:var(--green)}
+
+/* ---------- checklist ---------- */
+.check{list-style:none;padding-left:0}
+.check li{display:flex;gap:10px;align-items:flex-start;border-bottom:1.5px dashed #D3C9B6;
+  padding-bottom:7px}
+.check li::before{content:"";flex:0 0 auto;width:16px;height:16px;border:2.5px solid var(--ink);
+  margin-top:5px;background:var(--paper)}
+
+/* ---------- quiz ---------- */
+details{border:2.5px solid var(--ink);background:var(--paper);margin:0 0 10px;
+  box-shadow:3px 3px 0 var(--ink)}
+details[open]{background:var(--paper2)}
+summary{cursor:pointer;padding:12px 14px;font-family:var(--disp);font-weight:700;
+  font-size:1rem;display:flex;gap:11px;align-items:flex-start;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"?";flex:0 0 auto;width:26px;height:29px;background:var(--violet);
+  color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:13px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+details .ans{padding:0 14px 13px 51px;font-size:.96rem}
+details .ans p:last-child{margin-bottom:0}
+details .ans b{font-family:var(--disp);color:var(--green)}
+
+/* ---------- teaser + navigation ---------- */
+.teaser{background:var(--ink);color:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--gold);padding:22px 20px;margin:30px 0 34px}
+.teaser .eyebrow{margin-top:0}
+.teaser h2{color:var(--paper);font-size:1.5rem}
+.teaser p{color:#D9D2C6;margin-bottom:0}
+nav.pager{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 46px}
+nav.pager a,nav.pager span{flex:1 1 auto;text-align:center;text-decoration:none;
+  font-family:var(--disp);font-weight:700;font-size:.9rem;padding:11px 12px;
+  border:2.5px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink);
+  transition:transform .14s,box-shadow .14s}
+nav.pager a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rec)}
+nav.pager span{opacity:.4;box-shadow:none}
+nav.pager a.next{background:var(--gold)}
+footer{border-top:3px solid var(--ink);padding:18px 0 40px;font-size:.86rem;color:var(--ink-soft)}
+footer p{margin:0 0 4px}
+
+a:focus-visible,summary:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rail svg{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+  <symbol id="ic-cam" viewBox="0 0 24 24"><rect x="2" y="7" width="13.5" height="10.5" rx="1.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5z"/><circle cx="7" cy="12.2" r="2.1"/></symbol>
+  <symbol id="ic-cut" viewBox="0 0 24 24"><path d="M20 4 8.9 15.1M20 20 8.9 8.9"/><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/></symbol>
+  <symbol id="ic-bulb" viewBox="0 0 24 24"><path d="M9.5 21h5M10 18h4"/><path d="M12 3a6 6 0 0 1 3.4 10.9c-.6.5-.9 1.2-.9 2h-5c0-.8-.3-1.5-.9-2A6 6 0 0 1 12 3z"/></symbol>
+  <symbol id="ic-warn" viewBox="0 0 24 24"><path d="M12 3.2 21.6 20.3H2.4z"/><path d="M12 9.5v5M12 17.4h.01"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><rect x="6" y="2.2" width="12" height="19.6" rx="2.2"/><path d="M10 5.4h4"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M3.8 12.6 9.4 18.2 20.2 6.4"/></symbol>
+  <symbol id="ic-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 1.4v3.4M12 19.2v3.4M1.4 12h3.4M19.2 12h3.4"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 6.8v5.6l4 2.1"/></symbol>
+  <symbol id="ic-ear" viewBox="0 0 24 24"><path d="M8.6 21c0-2.1-1-3.1-2.4-4.6"/><path d="M8 8.4a4 4 0 0 1 8 0c0 2.6-2.1 3.1-2.1 5.6a2.6 2.6 0 0 1-5.2 0"/></symbol>
+  <symbol id="ic-frame" viewBox="0 0 24 24"><path d="M3.5 8.5V3.5h5M15.5 3.5h5v5M20.5 15.5v5h-5M8.5 20.5h-5v-5"/></symbol>
+  <symbol id="ic-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3.4-3.4M20 16H7l3.4 3.4"/></symbol>
+
+  <symbol id="ap" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#F2B441" stroke="#1C1A17" stroke-width="2.6"/>
+    <path d="M32 19 20.7 25.5 20.7 38.5 32 45 43.3 38.5 43.3 25.5Z" fill="#1C1A17"/>
+    <g stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round">
+      <path d="M32 19 6.9 17.5M20.7 25.5 6.9 46.5M20.7 38.5 32 61M32 45 57.1 46.5M43.3 38.5 57.1 17.5M43.3 25.5 32 3"/>
+    </g>
+  </symbol>
+
+  <symbol id="iris" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#F2B441" stroke="#1C1A17" stroke-width="2.6"/>
+    <path d="M32 19 20.7 25.5 20.7 38.5 32 45 43.3 38.5 43.3 25.5Z" fill="#1C1A17"/>
+    <g stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round">
+      <path d="M32 19 6.9 17.5M20.7 25.5 6.9 46.5M20.7 38.5 32 61M32 45 57.1 46.5M43.3 38.5 57.1 17.5M43.3 25.5 32 3"/>
+    </g>
+    <circle cx="28.2" cy="29.4" r="2.9" fill="#FAF6EF"/>
+    <circle cx="36" cy="30.4" r="1.6" fill="#FAF6EF"/>
+  </symbol>
+
+  <g id="scene" fill="none" stroke="#1C1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <rect x="18" y="28" width="36" height="46" fill="#F7F1E4"/>
+    <path d="M36 28v46M18 51h36"/>
+    <path d="M0 105h200"/>
+    <path d="M166 105v-11h16v11z" fill="#EFE6D6"/>
+    <path d="M174 94c-6-3-8-9-6-13 4 1 7 5 6 13zM174 94c5-4 6-10 4-13-4 2-6 6-4 13z"/>
+    <path d="M91 30.5c1-6 17-6 18 0 1 4 0 6 0 6" fill="#1C1A17" stroke="none"/>
+    <circle cx="100" cy="40" r="9.5" fill="#FAF6EF"/>
+    <path d="M91 33c1-5 17-5 18 0" />
+    <path d="M95.6 37.2h2M102.4 37.2h2"/>
+    <circle cx="96.7" cy="39.4" r="1" fill="#1C1A17" stroke="none"/>
+    <circle cx="103.3" cy="39.4" r="1" fill="#1C1A17" stroke="none"/>
+    <path d="M97.4 45.4c1.6 1.4 3.6 1.4 5.2 0"/>
+    <path d="M97.5 48.6v4.4M102.5 48.6v4.4"/>
+    <path d="M88 58q4-6.5 12-6.5T112 58l2 26H86z" fill="#E7E0D2"/>
+    <path d="M88 60 83.5 78.5"/>
+    <circle cx="82.6" cy="81.2" r="3.1" fill="#FAF6EF"/>
+    <path d="M112 60.5 116 71l-4.5 6"/>
+    <path d="M104.5 71.5h9.5l-1.2 8.5h-7.1z" fill="#F7F1E4"/>
+    <path d="M114 74h2.6a2 2 0 0 1 0 4H113.6"/>
+    <path d="M107 68.5c-1.5-2 1.5-3 0-5M111 68.5c-1.5-2 1.5-3 0-5"/>
+    <circle cx="109.5" cy="80.5" r="3.1" fill="#FAF6EF"/>
+    <path d="M92.5 84 91 105M107.5 84 109 105"/>
+    <path d="M88 105h4M106 105h5"/>
+  </g>
+</defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="mark"><svg aria-hidden="true"><use href="#ap"/></svg><span>L'Académie du <b>Cadreur</b></span></span>
+    <a class="btn" href="index.html"><svg class="ic"><use href="#ic-list"/></svg>Sommaire</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-in">
+      <p class="vf"><span class="dot"></span>REC<span>25 fps · 1/50 · ISO 400 · 5600 K</span><span class="tc">00:05:00:00</span></p>
+      <p class="eyebrow">Épisode 5 sur 9</p>
+      <h1>La<br>lumière</h1>
+      <p class="sub">Direction, douceur, contraste : la matière première du cadreur. Puis six situations réelles résolues pas à pas, avec ce qu'on a sous la main.</p>
+      <div class="chips">
+        <span class="chip">Lecture 40 min</span>
+        <span class="chip">Exercice 45 min</span>
+        <span class="chip">Une lampe suffit</span>
+        <span class="chip">Six cas concrets</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="badge">0</span>Où tu en es</h2>
+    <p class="hat">Rappel-éclair des épisodes 1 à 4</p>
+    <p>Tu couvres une action en cinq plans, tu verrouilles la caméra en quarante secondes, tu exposes au false color sans brûler, tu choisis une focale et une ouverture pour ce qu'elles racontent, et tu composes un cadre qui se raccordera. Il te manque la variable qui produit le plus grand écart visible entre une image d'amateur et une image professionnelle.</p>
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>Une caméra à cinq mille euros mal éclairée donne une image moins bonne qu'un téléphone bien éclairé. C'est vérifiable, et c'est la meilleure nouvelle de la série : la lumière ne s'achète pas, elle se place. Une fenêtre, un mur blanc et un carton valent souvent mieux qu'un projecteur.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="badge">·</span>Au programme</h2>
+    <p class="hat">Sept sections, un exercice, un quiz</p>
+    <div class="cards">
+      <a class="card" href="#s1"><span class="n">SECTION 1</span><p class="t">Les trois questions de la lumière</p><p class="d">D'où elle vient, dure ou douce, quel écart.</p></a>
+      <a class="card" href="#s2"><span class="n">SECTION 2</span><p class="t">Les trois points, puis démontés</p><p class="d">Le schéma classique, et ce qu'on en garde vraiment.</p></a>
+      <a class="card" href="#s3"><span class="n">SECTION 3</span><p class="t">La fenêtre, ton meilleur projecteur</p><p class="d">L'exploiter, la dompter, la compléter d'un carton.</p></a>
+      <a class="card" href="#s4"><span class="n">SECTION 4</span><p class="t">Le matériel utile</p><p class="d">Ce qui vaut son prix, dans l'ordre d'achat.</p></a>
+      <a class="card" href="#s5"><span class="n">SECTION 5</span><p class="t">Les sources mélangées</p><p class="d">Deux couleurs dans un cadre : décider, pas subir.</p></a>
+      <a class="card" href="#s6"><span class="n">SECTION 6</span><p class="t">Six situations réelles</p><p class="d">Bureau, atelier, midi, culte, restaurant, l'ingérable.</p></a>
+      <a class="card" href="#s7"><span class="n">CHECKLIST</span><p class="t">Le protocole lumière</p><p class="d">Cinq questions, dans l'ordre, sur place.</p></a>
+      <a class="card" href="#exercice"><span class="n">EXERCICE</span><p class="t">Une fenêtre, six lumières</p><p class="d">45 minutes, un carton, aucun projecteur.</p></a>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s1">
+    <h2><span class="badge">1</span>Les trois questions de la lumière</h2>
+    <p class="hat">Direction, douceur, contraste</p>
+
+    <p class="lead">Toute la lumière tient dans trois questions, et elles se posent dans cet ordre. La première décide de la forme du visage, la deuxième de la sévérité, la troisième de l'ambiance. Aucune ne demande de matériel.</p>
+
+    <h3>Question 1 — d'où vient-elle ?</h3>
+    <div class="def"><span class="tag">Définition</span><p><b>Direction</b> — la position de la source par rapport à l'axe caméra-sujet, mesurée en degrés. Elle décide de <strong>l'emplacement des ombres</strong>, et les ombres sont ce qui donne du volume à un visage. Une lumière sans ombre est une lumière sans relief.</p></div>
+
+    <figure>
+      <div class="frames">
+        <div class="fr"><svg viewBox="0 0 150 100" role="img" aria-label="Visage éclairé de face : aucune ombre, image plate.">
+          <rect x="0" y="0" width="150" height="100" fill="#3A352E"/>
+          <circle cx="75" cy="46" r="30" fill="#F0E2CE"/>
+          <path d="M55 90q20-16 40 0z" fill="#DCD3C2"/>
+          <circle cx="64" cy="42" r="3" fill="#1C1A17"/><circle cx="86" cy="42" r="3" fill="#1C1A17"/>
+          <path d="M67 60q8 6 16 0" stroke="#1C1A17" stroke-width="2" fill="none"/>
+          <circle cx="75" cy="14" r="6" fill="#F2B441"/>
+        </svg><span class="lbl"><em>0°</em>de face — plat</span></div>
+        <div class="fr"><svg viewBox="0 0 150 100" role="img" aria-label="Visage éclairé à quarante-cinq degrés : une joue claire, l'autre en ombre douce, nez dessiné.">
+          <rect x="0" y="0" width="150" height="100" fill="#3A352E"/>
+          <circle cx="75" cy="46" r="30" fill="#F0E2CE"/>
+          <path d="M75 16a30 30 0 0 1 0 60q-14-16 0-60z" fill="#B9A88F"/>
+          <path d="M75 44q5 8 0 12" stroke="#8A7A63" stroke-width="2.4" fill="none"/>
+          <path d="M55 90q20-16 40 0z" fill="#DCD3C2"/>
+          <circle cx="64" cy="42" r="3" fill="#1C1A17"/><circle cx="86" cy="42" r="3" fill="#1C1A17"/>
+          <path d="M67 60q8 6 16 0" stroke="#1C1A17" stroke-width="2" fill="none"/>
+          <circle cx="34" cy="16" r="6" fill="#F2B441"/>
+        </svg><span class="lbl"><em>45°</em>la référence</span></div>
+        <div class="fr"><svg viewBox="0 0 150 100" role="img" aria-label="Visage éclairé de côté : une moitié claire, une moitié sombre, effet dramatique.">
+          <rect x="0" y="0" width="150" height="100" fill="#3A352E"/>
+          <circle cx="75" cy="46" r="30" fill="#F0E2CE"/>
+          <path d="M75 16a30 30 0 0 1 0 60z" fill="#6B6153"/>
+          <path d="M55 90q20-16 40 0z" fill="#DCD3C2"/>
+          <circle cx="64" cy="42" r="3" fill="#1C1A17"/><circle cx="86" cy="42" r="3" fill="#0F0E0C"/>
+          <path d="M67 60q8 6 16 0" stroke="#1C1A17" stroke-width="2" fill="none"/>
+          <circle cx="12" cy="46" r="6" fill="#F2B441"/>
+        </svg><span class="lbl"><em>90°</em>de côté</span></div>
+        <div class="fr"><svg viewBox="0 0 150 100" role="img" aria-label="Visage en contre-jour : silhouette sombre avec un liseré lumineux sur le contour.">
+          <rect x="0" y="0" width="150" height="100" fill="#3A352E"/>
+          <circle cx="75" cy="46" r="30" fill="#5A5044"/>
+          <path d="M75 16a30 30 0 0 1 0 60" stroke="#F2E7CE" stroke-width="4" fill="none"/>
+          <path d="M55 90q20-16 40 0z" fill="#4A443C"/>
+          <circle cx="130" cy="24" r="7" fill="#F2B441"/>
+        </svg><span class="lbl"><em>180°</em>contre-jour</span></div>
+        <div class="fr"><svg viewBox="0 0 150 100" role="img" aria-label="Visage éclairé par le haut : ombres sous les yeux et sous le nez.">
+          <rect x="0" y="0" width="150" height="100" fill="#3A352E"/>
+          <circle cx="75" cy="46" r="30" fill="#F0E2CE"/>
+          <path d="M45 46a30 30 0 0 0 60 0 30 30 0 0 1-60 0z" fill="#B9A88F"/>
+          <ellipse cx="64" cy="46" rx="6" ry="4" fill="#8A7A63"/><ellipse cx="86" cy="46" rx="6" ry="4" fill="#8A7A63"/>
+          <path d="M69 58h12v6H69z" fill="#8A7A63"/>
+          <path d="M55 90q20-16 40 0z" fill="#DCD3C2"/>
+          <circle cx="64" cy="42" r="3" fill="#1C1A17"/><circle cx="86" cy="42" r="3" fill="#1C1A17"/>
+          <circle cx="75" cy="8" r="6" fill="#F2B441"/>
+        </svg><span class="lbl"><em>Haut</em>à éviter</span></div>
+        <div class="fr"><svg viewBox="0 0 150 100" role="img" aria-label="Visage éclairé par le bas : ombres inversées, effet inquiétant.">
+          <rect x="0" y="0" width="150" height="100" fill="#3A352E"/>
+          <circle cx="75" cy="46" r="30" fill="#F0E2CE"/>
+          <path d="M45 46a30 30 0 0 1 60 0 30 30 0 0 0-60 0z" fill="#9C8B72"/>
+          <path d="M69 50h12v-8H69z" fill="#8A7A63"/>
+          <path d="M55 90q20-16 40 0z" fill="#DCD3C2"/>
+          <circle cx="64" cy="42" r="3" fill="#1C1A17"/><circle cx="86" cy="42" r="3" fill="#1C1A17"/>
+          <circle cx="75" cy="92" r="6" fill="#F2B441"/>
+        </svg><span class="lbl"><em>Bas</em>inquiétant</span></div>
+      </div>
+      <figcaption><b>Le même visage, six directions.</b> Le 45 degrés est la référence de l'interview : il dessine le nez et le relief sans couper le visage en deux. Le 90 degrés dramatise. Le contre-jour détache mais n'éclaire pas — il lui faut toujours un complément de face. La lumière du haut, celle des plafonniers de bureau, creuse les yeux : c'est la plus fréquente et la plus laide.</figcaption>
+    </figure>
+
+    <h3>Question 2 — est-elle dure ou douce ?</h3>
+    <div class="def"><span class="tag">Définition</span><p><b>Lumière dure</b> — elle produit des ombres à bord net et des contrastes violents. Elle vient d'une source <em>petite par rapport au sujet</em> : le soleil sans nuage, une ampoule nue, une lampe torche.</p></div>
+    <div class="def"><span class="tag">Définition</span><p><b>Lumière douce</b> — ses ombres ont un bord progressif, dégradé. Elle vient d'une source <em>grande par rapport au sujet</em> : un ciel couvert, une fenêtre voilée, un mur blanc qui renvoie la lumière.</p></div>
+
+    <p>Voici le principe, et c'est celui qui fait de la lumière une compétence gratuite : <strong>la douceur ne dépend pas de la puissance de la source, mais de sa taille apparente vue depuis le sujet.</strong> Une même lampe est dure à trois mètres et douce à cinquante centimètres. Deux conséquences pratiques immédiates : approche la source pour l'adoucir, agrandis-la avec un diffuseur, ou fais-la rebondir sur un mur — un mur blanc de trois mètres est une source de trois mètres.</p>
+
+    <figure class="compare">
+      <div class="vs bad">
+        <p class="tt">Source petite — ombre nette</p>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Une petite source projette une ombre à bord net derrière un objet.">
+          <defs><linearGradient id="gpen" x1="0" x2="1"><stop offset="0" stop-color="#1C1A17" stop-opacity=".55"/><stop offset="1" stop-color="#1C1A17" stop-opacity="0"/></linearGradient></defs>
+          <rect x="0" y="0" width="240" height="160" fill="#EFE6D6"/>
+          <circle cx="42" cy="34" r="9" fill="#F2B441" stroke="#1C1A17" stroke-width="2"/>
+          <g stroke="#F2B441" stroke-width="1.6" opacity=".9"><path d="M52 40 116 88M50 46 108 100"/></g>
+          <path d="M0 128h240" stroke="#1C1A17" stroke-width="2.5"/>
+          <rect x="112" y="80" width="22" height="48" fill="#1C1A17"/>
+          <path d="M134 128 214 128 156 92Z" fill="#1C1A17" opacity=".55"/>
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#D7263D"><text x="150" y="150">bord tranché</text></g>
+        </svg>
+        <p>Une ampoule nue, un soleil de midi, une petite LED : les ombres tombent net, les pores et les rides se marquent, le contraste est brutal.</p>
+      </div>
+      <div class="vs good">
+        <p class="tt">Source grande — ombre dégradée</p>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Une grande source diffuse projette une ombre à bord progressif derrière le même objet.">
+          <rect x="0" y="0" width="240" height="160" fill="#EFE6D6"/>
+          <rect x="14" y="12" width="20" height="76" fill="#F2E5C4" stroke="#1C1A17" stroke-width="2"/>
+          <g stroke="#F2B441" stroke-width="1.4" opacity=".7"><path d="M36 20 116 84M36 40 112 92M36 60 110 100M36 80 112 110"/></g>
+          <path d="M0 128h240" stroke="#1C1A17" stroke-width="2.5"/>
+          <rect x="112" y="80" width="22" height="48" fill="#1C1A17"/>
+          <path d="M134 128 200 128 152 96Z" fill="url(#gpen)"/>
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#1F8A70"><text x="146" y="150">bord progressif</text></g>
+        </svg>
+        <p>Une fenêtre voilée, un ciel couvert, un mur blanc en renvoi : les ombres s'estompent, la peau s'aplanit agréablement, le visage pardonne tout.</p>
+      </div>
+    </figure>
+
+    <h3>Question 3 — quel écart entre le clair et le sombre ?</h3>
+    <div class="def"><span class="tag">Définition</span><p><b>Rapport de contraste</b> — l'écart de luminosité entre le côté éclairé du visage et le côté dans l'ombre, exprimé en diaphragmes. Un écart d'un diaphragme donne une image douce et institutionnelle ; trois diaphragmes donnent du caractère ; cinq donnent une moitié de visage noire.</p></div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Écart</th><th>Rendu</th><th>Pour quoi</th><th>Comment l'obtenir</th></tr></thead>
+        <tbody>
+          <tr><td class="m">1 diaph.</td><td>Doux, ouvert, rassurant</td><td>Entreprise, institution, formation, médecine</td><td>Un mur blanc du côté ombre, ou un carton à un mètre</td></tr>
+          <tr><td class="m">2 diaph.</td><td>Naturel avec du relief</td><td>Le réglage passe-partout du témoignage</td><td>Un carton un peu plus loin, ou une pièce claire</td></tr>
+          <tr><td class="m">3 diaph.</td><td>Marqué, du caractère</td><td>Portrait d'artisan, documentaire, musicien</td><td>Rien du côté ombre, pièce aux murs sombres</td></tr>
+          <tr><td class="m">4 à 5</td><td>Dramatique, une moitié perdue</td><td>Fiction, clip, atmosphère nocturne</td><td>Un drap noir ou un panneau du côté ombre</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>Le false color de l'épisode 2 devient ici un <strong>mesureur de contraste</strong>, et c'est son plus bel usage. Relève la couleur de la joue éclairée, puis celle de la joue dans l'ombre : le nombre de paliers entre les deux te donne directement l'écart en diaphragmes. Un visage qui passe du rose au vert franc, c'est environ deux diaphragmes — le réglage naturel. S'il passe du rose au bleu, tu es à quatre ou cinq : place un carton, ou assume la dramatisation.</p>
+      <p class="rig">Mesure du contraste <i>·</i> joue claire = rose <i>·</i> joue ombre = vert <i>·</i> ≈ 2 diaph.</p>
+    </div>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>Les <strong>reflets dans les yeux</strong> — on les appelle les <em>catchlights</em> — sont ce qui rend un regard vivant. Ils sont l'image de ta source, réfléchie sur la cornée : une fenêtre carrée laisse un carré, un parapluie un cercle, un plafonnier une barre horizontale peu flatteuse. Regarde n'importe quelle interview soignée, tu les trouveras. Et l'inverse est vrai : un regard éteint, c'est presque toujours une source placée trop haut ou trop loin sur le côté pour se refléter.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s2">
+    <h2><span class="badge">2</span>Les trois points, puis démontés</h2>
+    <p class="hat">Le schéma classique, et ce qu'on en garde en vrai</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Lumière principale</b> (<em>key light</em>) — la source qui éclaire réellement le sujet, celle qui crée les ombres. C'est elle qui décide de tout ; les deux autres ne font que corriger.</p></div>
+    <div class="def"><span class="tag">Définition</span><p><b>Lumière d'appoint</b> (<em>fill</em>) — une source douce et faible, placée du côté opposé, qui éclaircit les ombres sans créer d'ombre nouvelle. Elle règle le rapport de contraste. Le plus souvent, ce n'est pas une lampe mais un carton blanc.</p></div>
+    <div class="def"><span class="tag">Définition</span><p><b>Contre-jour</b> (<em>back light</em>) — une source derrière le sujet, hors cadre, qui dessine un liseré lumineux sur les épaules et les cheveux. Elle ne sert pas à éclairer : elle <strong>décolle le sujet du fond</strong>.</p></div>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 480 300" role="img" aria-label="Schéma vu de dessus de l'éclairage à trois points : lumière principale à quarante-cinq degrés, appoint de l'autre côté, contre-jour derrière le sujet, et lumière de fond sur le mur.">
+          <rect x="0" y="0" width="480" height="300" fill="#F2EBDD"/>
+          <rect x="60" y="24" width="360" height="12" fill="#DCD3C2" stroke="#1C1A17" stroke-width="2"/>
+          <text x="66" y="20" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A443C">FOND</text>
+          <circle cx="240" cy="150" r="20" fill="#FAF6EF" stroke="#1C1A17" stroke-width="2.5"/>
+          <path d="M232 170h16l-8 12z" fill="#1C1A17"/>
+          <text x="240" y="155" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">SUJET</text>
+          <g fill="#1C1A17"><rect x="228" y="264" width="24" height="18"/><rect x="252" y="268" width="9" height="10"/></g>
+          <text x="240" y="296" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" fill="#4A443C">CAMÉRA</text>
+          <g stroke="#4A443C" stroke-width="1.5" stroke-dasharray="5 4">
+            <path d="M240 262V172M132 216 224 162M348 216 256 162M304 66 252 132M120 74 168 30"/>
+          </g>
+          <g stroke="#1C1A17" stroke-width="2.4">
+            <rect x="104" y="196" width="40" height="30" rx="3" fill="#F2B441"/>
+            <rect x="336" y="196" width="40" height="30" rx="3" fill="#FAF6EF"/>
+            <rect x="284" y="44" width="40" height="26" rx="3" fill="#F2B441"/>
+            <rect x="96" y="54" width="34" height="24" rx="3" fill="#F2E5C4"/>
+          </g>
+          <g font-family="Bricolage Grotesque, sans-serif" font-size="12.5" font-weight="700" fill="#1C1A17">
+            <text x="60" y="248">PRINCIPALE</text>
+            <text x="330" y="248">APPOINT</text>
+            <text x="286" y="88">CONTRE-JOUR</text>
+            <text x="96" y="96">FOND</text>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#4A443C">
+            <text x="60" y="262">45° · douce · la plus forte</text>
+            <text x="330" y="262">carton blanc</text>
+            <text x="286" y="102">hors cadre, derrière</text>
+            <text x="96" y="110">facultative</text>
+          </g>
+          <path d="M240 150 L 200 220" stroke="#D7263D" stroke-width="0"/>
+          <path d="M170 194A90 90 0 0 1 240 240" fill="none" stroke="#D7263D" stroke-width="1.8" stroke-dasharray="4 4"/>
+          <text x="176" y="232" font-family="JetBrains Mono, monospace" font-size="11" fill="#D7263D">45°</text>
+        </svg>
+      </div>
+      <figcaption><b>Le schéma d'école, à connaître pour pouvoir s'en passer.</b> Il fonctionne, il est enseigné partout, et sur le terrain on l'applique rarement en entier — parce qu'on n'a pas trois lampes, parce qu'on n'a pas trente minutes, et parce qu'une fenêtre remplace souvent la principale à elle seule.</figcaption>
+    </figure>
+
+    <h3>Ce qu'on garde vraiment, par ordre d'importance</h3>
+    <ol class="steps">
+      <li><strong>Une seule source principale, douce, à 45 degrés.</strong> Si tu ne fais que cela, tu as déjà quatre-vingts pour cent du résultat. Une fenêtre, une lampe à travers un drap, ou une LED sur un mur blanc.</li>
+      <li><strong>Un renvoi du côté ombre.</strong> Pas une lampe : un carton blanc, un mur clair, une nappe, un drap, une feuille de polystyrène. Le geste le plus rentable de tout l'épisode, et le moins cher.</li>
+      <li><strong>Un point clair dans le fond.</strong> Une lampe existante allumée derrière le sujet, une fenêtre en coin de cadre, un halo sur un mur : cela donne la profondeur dont parlait l'épisode 4, souvent mieux qu'un contre-jour.</li>
+      <li><strong>Le contre-jour, en dernier.</strong> Beau, mais capricieux — il entre facilement dans le cadre, il crée des reflets parasites dans l'objectif, et il demande un pied de plus. Utile surtout quand le sujet est sombre sur un fond sombre.</li>
+    </ol>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>Passer vingt-cinq minutes à installer trois pieds pendant qu'un dirigeant attend en consultant sa montre, puis tourner une interview tendue en huit minutes. Le calcul est mauvais. <strong>Une fenêtre, un carton, six minutes</strong>, et vingt minutes de conversation détendue : l'image est presque aussi bonne et le témoignage est bien meilleur. Le confort du sujet fait partie de la qualité du plan.</p>
+    </div>
+
+    <div class="box phone">
+      <p class="box-label"><svg class="ic"><use href="#ic-phone"/></svg>Avec le téléphone</p>
+      <p>Un capteur de téléphone déteste le manque de lumière et le montre immédiatement — bruit, lissage plastique, contours mangés. Donc c'est avec un téléphone que la lumière rapporte le plus. Le trio gagnant : <strong>sujet face à une fenêtre à 45 degrés, un mur blanc ou une feuille de l'autre côté, et le sujet à deux mètres du fond.</strong> Filmé ainsi, un téléphone récent produit une image que beaucoup de gens ne distinguent pas d'une caméra.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s3">
+    <h2><span class="badge">3</span>La fenêtre, ton meilleur projecteur</h2>
+    <p class="hat">Gratuite, immense, et déjà installée</p>
+
+    <p class="lead">Une fenêtre est une source énorme — donc douce — et sa lumière est celle que l'œil trouve la plus naturelle. Aucun projecteur à moins de mille euros ne fait mieux. Encore faut-il s'en servir correctement, et cela tient en quatre placements.</p>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 480 300" role="img" aria-label="Quatre placements par rapport à une fenêtre : à quarante-cinq degrés, de côté, en contre-jour, et face à la fenêtre.">
+          <rect x="0" y="0" width="480" height="300" fill="#F2EBDD"/>
+          <g stroke="#1C1A17" stroke-width="2" fill="none">
+            <rect x="16" y="18" width="212" height="124" fill="#FAF6EF"/>
+            <rect x="252" y="18" width="212" height="124" fill="#FAF6EF"/>
+            <rect x="16" y="158" width="212" height="124" fill="#FAF6EF"/>
+            <rect x="252" y="158" width="212" height="124" fill="#FAF6EF"/>
+          </g>
+          <g stroke="#2A4D6E" stroke-width="6">
+            <path d="M60 18h80"/><path d="M296 18h80"/><path d="M60 158h80"/><path d="M296 158h80"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="8.5" fill="#2A4D6E">
+            <text x="146" y="26">fenêtre</text><text x="382" y="26">fenêtre</text><text x="146" y="166">fenêtre</text><text x="382" y="166">fenêtre</text>
+          </g>
+          <g stroke="#F2B441" stroke-width="2.4" opacity=".85">
+            <path d="M80 22 116 66M100 22 136 66"/>
+            <path d="M316 22 316 60M336 22 336 60"/>
+            <path d="M316 162 320 210M340 162 344 210"/>
+            <path d="M80 162 96 206M100 162 116 206"/>
+          </g>
+          <g stroke="#1C1A17" stroke-width="2.4">
+            <circle cx="128" cy="78" r="13" fill="#F0E2CE"/>
+            <path d="M128 65a13 13 0 0 1 0 26q-6-13 0-26z" fill="#B9A88F"/>
+            <circle cx="336" cy="72" r="13" fill="#F0E2CE"/>
+            <path d="M336 59a13 13 0 0 1 0 26z" fill="#6B6153"/>
+            <circle cx="330" cy="222" r="13" fill="#5A5044"/>
+            <circle cx="106" cy="218" r="13" fill="#F0E2CE"/>
+          </g>
+          <g fill="#1C1A17">
+            <g transform="translate(66 116) rotate(-32)"><rect x="0" y="-7" width="19" height="14"/><rect x="19" y="-4" width="7" height="8"/></g>
+            <g transform="translate(288 96) rotate(0)"><rect x="0" y="-7" width="19" height="14"/><rect x="19" y="-4" width="7" height="8"/></g>
+            <g transform="translate(408 236) rotate(180)"><rect x="0" y="-7" width="19" height="14"/><rect x="19" y="-4" width="7" height="8"/></g>
+            <g transform="translate(180 258) rotate(212)"><rect x="0" y="-7" width="19" height="14"/><rect x="19" y="-4" width="7" height="8"/></g>
+          </g>
+          <rect x="160" y="60" width="8" height="40" fill="#FAF6EF" stroke="#1F8A70" stroke-width="2.4"/>
+          <text x="172" y="84" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#1F8A70">carton</text>
+          <g font-family="Bricolage Grotesque, sans-serif" font-size="12" font-weight="700" fill="#1C1A17">
+            <text x="24" y="136">1 · À 45° — la référence</text>
+            <text x="260" y="136">2 · De côté — dramatique</text>
+            <text x="24" y="276">3 · Face à la fenêtre — plat</text>
+            <text x="260" y="276">4 · Contre-jour — silhouette</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption><b>Quatre placements, quatre récits.</b> Le premier est celui que tu utiliseras neuf fois sur dix : sujet tourné à 45 degrés de la fenêtre, caméra du même côté que la lumière, carton blanc face à la fenêtre pour ouvrir l'ombre. Le troisième, face à la fenêtre, éclaire tout mais supprime le relief — utile pour un tutoriel, jamais pour un portrait. Le quatrième ne s'utilise que volontairement, avec un complément de face.</figcaption>
+    </figure>
+
+    <h3>Dompter une fenêtre trop forte</h3>
+    <p>Le problème inverse existe et il est fréquent : un soleil direct qui entre, dur et écrasant, avec une plage de contraste que le capteur ne peut pas contenir. Quatre remèdes, du plus simple au plus technique :</p>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Le voilage.</strong> Un rideau blanc fin transforme une fenêtre dure en boîte à lumière géante. C'est le meilleur diffuseur du monde et il est déjà posé.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Le déplacement.</strong> Écarte le sujet d'un mètre de la fenêtre : l'écart entre son côté clair et son côté sombre chute très vite. La lumière décroît selon le carré de la distance, donc un pas change beaucoup.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Le renvoi.</strong> Tourne le dos du sujet à la fenêtre, non pour le mettre en contre-jour mais pour envoyer cette lumière sur un mur blanc en face de lui. Il est alors éclairé par le mur : une source de trois mètres de large, incomparablement douce.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Le calque.</strong> Une feuille de papier calque, un drap fin ou un diffuseur du commerce scotché sur la vitre. Compte de <strong>15 à 40 €</strong> pour un rouleau de diffusion qui durera des années.</span></li>
+    </ul>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Réflecteur</b> — toute surface qui renvoie la lumière vers l'ombre. Un réflecteur pliable du commerce coûte <strong>15 à 30 €</strong> ; un carton mousse blanc de 50 x 70 cm coûte <strong>2 à 4 €</strong> et fonctionne aussi bien. Le blanc renvoie une lumière douce et neutre, l'argenté renvoie plus fort et plus dur, l'or réchauffe — et se remarque vite.</p></div>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>Une fenêtre orientée au <strong>nord</strong> (dans l'hémisphère nord) ne reçoit jamais le soleil direct : sa lumière est stable du matin au soir, douce, et légèrement bleue — autour de 6500 à 7000 K. Les peintres construisaient leurs ateliers ainsi, et c'est la meilleure salle d'interview d'un bâtiment. À l'inverse, une fenêtre plein sud te fera changer tes réglages toutes les vingt minutes. Quand un client te laisse choisir la pièce, cherche d'abord l'orientation.</p>
+    </div>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>La lumière naturelle a un défaut redoutable : elle change. Un nuage qui passe pendant une interview de vingt minutes produit des variations d'exposition et de couleur au milieu des phrases — et ces sauts tombent presque toujours sur les coupes. Deux protections : <strong>tourner les plans de coupe dans la même tranche de lumière</strong> que l'interview, et non une heure plus tard ; et noter l'heure du tournage, pour savoir dans quel ordre les plans s'assemblent le plus proprement.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s4">
+    <h2><span class="badge">4</span>Le matériel utile</h2>
+    <p class="hat">Dans l'ordre d'achat, avec les prix</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>IRC</b> (indice de rendu des couleurs, en anglais <em>CRI</em>) — une note sur 100 qui mesure la fidélité des couleurs restituées par une lampe. En dessous de 90, les peaux tirent vers le verdâtre et aucun étalonnage ne les rattrape complètement. <strong>Cherche 95 ou plus</strong> : c'est le seul chiffre qui compte vraiment sur une fiche technique de LED, bien avant la puissance.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Bi-couleur</b> — une lampe dont on règle la température de 3200 K à 5600 K environ. Pratique, mais souvent moins bon en IRC qu'une lampe à température fixe équivalente. <b>RVB</b> — une lampe qui produit en plus des couleurs saturées ; amusant, rarement nécessaire pour un cadreur qui filme des gens.</p></div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Ordre</th><th>Achat</th><th>Prix</th><th>Ce que ça change</th></tr></thead>
+        <tbody>
+          <tr><td class="m">1</td><td><strong>Deux cartons mousse blancs 50 x 70 cm</strong></td><td class="m">4 à 8 €</td><td>Le rapport qualité-prix absolu de la vidéo. Renvoi, coupe-flux, fond improvisé</td></tr>
+          <tr><td class="m">2</td><td><strong>Un panneau LED sur batterie</strong><br>Aputure Amaran AL-F7, Neewer 660, Godox LED P260</td><td class="m">70 à 150 €</td><td>Une source qu'on emmène partout : appoint, contre-jour, dépannage en basse lumière</td></tr>
+          <tr><td class="m">3</td><td><strong>Un pied d'éclairage</strong> + une pince à mâchoires</td><td class="m">25 à 60 €</td><td>Sans pied, une lampe reste posée sur une table, donc trop basse</td></tr>
+          <tr><td class="m">4</td><td><strong>Un rouleau de diffusion</strong> ou un cadre diffuseur</td><td class="m">15 à 60 €</td><td>Transforme n'importe quelle source dure en source douce</td></tr>
+          <tr><td class="m">5</td><td><strong>Une LED COB avec parapluie ou boîte</strong><br>Aputure Amaran 60x, Godox SL60, Nanlite Forza 60</td><td class="m">200 à 350 €</td><td>La vraie lumière principale : puissante, IRC élevé, indépendante de la météo</td></tr>
+          <tr><td class="m">6</td><td><strong>Une seconde LED du même modèle</strong></td><td class="m">200 à 350 €</td><td>Contre-jour ou lumière de fond ; même modèle pour éviter les écarts de couleur</td></tr>
+          <tr><td class="m">7</td><td><strong>Gélatines correctrices</strong> (CTB, CTO, Minus Green)</td><td class="m">10 à 30 €</td><td>Accorder une lampe à la lumière ambiante : voir la section suivante</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Une remarque qui vaut de l'argent : les postes 1 à 4 coûtent moins de <strong>250 € au total</strong> et améliorent davantage tes images qu'un objectif supplémentaire ou qu'un gimbal. Les postes 5 et 6 ne deviennent indispensables que lorsqu'on tourne dans des lieux sans fenêtre, ou le soir.</p>
+
+    <div class="box alt">
+      <p class="box-label"><svg class="ic"><use href="#ic-swap"/></svg>Les alternatives</p>
+      <p>Trois substituts qui fonctionnent réellement. <strong>Une lampe de bureau à col de cygne</strong>, ampoule LED blanc froid à IRC élevé, dirigée sur un mur blanc : une source douce pour dix euros. <strong>Un drap blanc</strong> tendu entre deux chaises devant une lampe : un diffuseur d'un mètre. <strong>Un téléphone en lampe torche</strong> derrière un papier calque : un appoint d'appoint, suffisant pour rattraper un œil dans l'ombre sur un insert.</p>
+    </div>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>Acheter un anneau lumineux. Il produit un reflet en cercle dans les yeux qui signe immédiatement l'amateur, il éclaire de face donc à plat, et son IRC est souvent médiocre. Pour le même prix, un panneau LED décalé à 45 degrés sur un pied donnera une image sans comparaison. L'anneau n'a qu'un usage légitime : le maquillage.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s5">
+    <h2><span class="badge">5</span>Les sources mélangées</h2>
+    <p class="hat">Deux couleurs dans un cadre : décider, jamais subir</p>
+
+    <p>Rappel de l'épisode 2 : aucune balance des blancs ne peut équilibrer deux sources de températures différentes en même temps. Une joue éclairée par une fenêtre à 6800 K et l'autre par une lampe à 3000 K restera bleue d'un côté et orange de l'autre. Il faut donc trancher, et il n'y a que quatre décisions possibles.</p>
+
+    <ol class="steps">
+      <li><strong>Éteindre l'intruse.</strong> La solution la plus rapide et la plus fréquente. Éteins les plafonniers, garde la fenêtre, règle à 6500 K. Demande l'autorisation, et n'oublie pas de rallumer en partant.</li>
+      <li><strong>Fermer la fenêtre.</strong> L'inverse : tire les rideaux, garde l'éclairage artificiel, règle à 3200 K. Utile le soir, ou quand la météo est instable.</li>
+      <li><strong>Accorder les deux avec une gélatine.</strong> Un <strong>CTO</strong> (orange) posé sur une LED blanche la fait passer pour une lampe à filament ; un <strong>CTB</strong> (bleu) sur une lampe chaude la rapproche de la lumière du jour. Un <strong>Minus Green</strong> corrige les néons verdâtres. Une feuille coûte 5 à 10 € et se découpe cent fois.</li>
+      <li><strong>Assumer le mélange.</strong> C'est un choix esthétique parfaitement valable, à condition qu'il soit réfléchi : lumière chaude sur le sujet, fond bleuté, ou l'inverse. La règle est simple — <strong>le visage doit rester d'une seule couleur</strong>, le mélange n'est acceptable que sur le fond.</li>
+    </ol>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Situation courante</th><th>Décision</th></tr></thead>
+        <tbody>
+          <tr><td>Bureau avec fenêtre et néons au plafond</td><td>Éteindre les néons, exploiter la fenêtre, 6500 K</td></tr>
+          <tr><td>Salle sans fenêtre, néons uniquement</td><td>Balance mesurée sur charte, nuance vers magenta, et une LED de face pour reprendre le visage</td></tr>
+          <tr><td>Salon le soir, lampes à filament</td><td>3000 K assumé, chaleureux ; ajoute une LED avec gélatine CTO</td></tr>
+          <tr><td>Atelier avec grande porte ouverte et néons</td><td>Placer le sujet dans la lumière de la porte, dos aux néons, 5600 K</td></tr>
+          <tr><td>Restaurant : bougies, spots chauds, vitrine</td><td>Assumer le chaud, 3200 K, et une petite LED discrète avec CTO sur le visage</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>Si tu tournes en <strong>Blackmagic RAW</strong>, la balance des blancs reste modifiable au montage : une erreur de kelvins devient réparable, et c'est un vrai filet de sécurité en situation mélangée. Mais attention à ne pas s'y fier trop : <strong>seule la balance globale est ajustable</strong>, pas la couleur d'une joue par rapport à l'autre. Un visage à deux couleurs reste un visage à deux couleurs, en RAW comme ailleurs. La décision se prend toujours sur place.</p>
+    </div>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>La lumière chaude du soir — la fameuse <strong>heure dorée</strong>, environ une heure après le lever et avant le coucher du soleil — n'est pas seulement plus orange : elle est aussi <strong>beaucoup plus douce et bien plus basse</strong>. Le soleil traverse une épaisseur d'atmosphère plus grande, ce qui diffuse ses rayons, et il éclaire les visages de côté au lieu du dessus. Trois avantages en un. Un extérieur programmé à cette heure-là demande deux fois moins de matériel qu'un extérieur de midi.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s6">
+    <h2><span class="badge">6</span>Six situations réelles</h2>
+    <p class="hat">Résolues pas à pas, avec ce qu'on a</p>
+
+    <h3>Cas 1 — L'interview de bureau, néons au plafond et une fenêtre</h3>
+    <p>La situation la plus fréquente du métier, et la plus mal traitée : on s'assoit face au dirigeant, dos à la fenêtre, sous les plafonniers.</p>
+    <ol class="steps">
+      <li>Éteins les plafonniers. C'est le premier geste, et il se demande avec le sourire — les néons creusent les yeux et verdissent les peaux.</li>
+      <li>Place le sujet à 45 degrés de la fenêtre, à un mètre cinquante d'elle, et à deux mètres du mur du fond.</li>
+      <li>Carton blanc du côté ombre, tenu par une pince ou posé sur une chaise, à un mètre du visage. Approche-le jusqu'à ce que l'ombre s'ouvre sans disparaître.</li>
+      <li>Balance mesurée sur charte, autour de 6500 K. Exposition au false color, joue éclairée au rose.</li>
+      <li>Si le fond est un mur nu, allume une lampe de bureau existante dans le cadre, décalée derrière l'épaule : le point clair crée la profondeur.</li>
+    </ol>
+    <p class="rig">Bureau <i>·</i> 25 mm <i>·</i> f/4 <i>·</i> ISO 400 <i>·</i> 1/50 <i>·</i> 6500 K</p>
+
+    <h3>Cas 2 — L'atelier d'artisan, grande porte et néons</h3>
+    <ol class="steps">
+      <li>Repère la porte ou la verrière : c'est ta source. Amène l'établi ou le sujet dans sa lumière, quitte à déplacer un tabouret.</li>
+      <li>Oriente le sujet pour que la lumière arrive de côté, à 60 ou 90 degrés : dans un atelier, une lumière latérale raconte la matière, la poussière, le grain du bois. On <em>veut</em> du contraste ici.</li>
+      <li>Ne cherche pas à ouvrir toutes les ombres : deux à trois diaphragmes d'écart donnent le caractère attendu.</li>
+      <li>Pour les inserts sur les mains, approche un carton blanc à trente centimètres, juste hors cadre : le geste devient lisible sans perdre l'ambiance.</li>
+      <li>Attention aux néons du fond qui verdissent : s'ils sont dans le cadre, éteins-les ou recadre.</li>
+    </ol>
+
+    <h3>Cas 3 — L'extérieur à midi, soleil au zénith</h3>
+    <p>La pire lumière de la journée : dure, venue du haut, elle creuse les yeux et brûle les fronts. Trois solutions, par ordre de préférence.</p>
+    <ol class="steps">
+      <li><strong>Cherche de l'ombre ouverte</strong> — sous un arbre, un auvent, contre le mur nord d'un bâtiment, à l'entrée d'un porche. On y trouve une lumière douce venue du ciel, et le sujet cesse de plisser les yeux.</li>
+      <li><strong>Mets le soleil derrière le sujet</strong> et récupère son visage avec un réflecteur ou un mur clair. Le soleil devient un contre-jour flatteur, et le fond n'est plus brûlé puisque tu exposes pour le visage.</li>
+      <li><strong>Si tu ne peux rien changer</strong>, place le soleil sur le côté plutôt que dans le dos de la caméra, et protège les hautes lumières : expose pour que le front ne soit pas rouge au false color, quitte à laisser l'ombre sombre.</li>
+      <li>N'oublie pas le filtre ND, obligatoire ici, et le pare-soleil sur l'objectif.</li>
+    </ol>
+    <p class="rig">Midi <i>·</i> ND32 ou ND64 <i>·</i> f/4 <i>·</i> ISO 400 <i>·</i> 1/50 <i>·</i> 5600 K</p>
+
+    <h3>Cas 4 — Le culte ou la conférence, lumière imposée</h3>
+    <ol class="steps">
+      <li>Tu ne modifieras rien : tu t'adaptes. Arrive tôt et repère où tombent les projecteurs de scène — la lumière y est souvent forte au centre et très faible sur les bords.</li>
+      <li>Choisis ton emplacement en fonction de la lumière, pas de la vue : mieux vaut un axe légèrement décalé avec un visage éclairé qu'un axe central avec une silhouette.</li>
+      <li>ISO 3200, le second ISO natif, et une focale fixe lumineuse à f/2. C'est la situation exacte pour laquelle on achète un 25 mm f/1.7.</li>
+      <li>Balance des blancs mesurée sur une feuille blanche sous la lumière de scène. Les projecteurs de salle sont souvent très verts : n'hésite pas sur la nuance.</li>
+      <li>Attends les moments où le sujet entre dans la bonne lumière plutôt que de forcer un plan quand il est mal éclairé. La patience remplace le matériel.</li>
+    </ol>
+    <p class="rig">Salle sombre <i>·</i> 25 mm <i>·</i> f/2 <i>·</i> ISO 3200 <i>·</i> 1/50</p>
+
+    <h3>Cas 5 — Le restaurant le soir, ambiance chaude</h3>
+    <ol class="steps">
+      <li>Assume le chaud : 3000 à 3200 K. Une image de restaurant refroidie à 5600 K perd tout son intérêt.</li>
+      <li>Cherche une table près d'une source existante — un mur lumineux, une applique, une bougie — et place le sujet pour que cette source l'éclaire de trois-quarts.</li>
+      <li>Ajoute un tout petit appoint, panneau LED réglé très bas avec une gélatine CTO, posé sur une chaise voisine, orienté vers le visage. L'objectif est de récupérer les yeux, pas d'éclairer la salle.</li>
+      <li>Garde les lumières du fond dans le cadre, légèrement floues : ce sont elles qui font l'ambiance, et à f/2 elles deviennent de jolies taches.</li>
+      <li>ISO 3200, f/2, et accepte que l'image soit sombre. Une scène de nuit doit rester une scène de nuit.</li>
+    </ol>
+
+    <h3>Cas 6 — Le plan où tu ne maîtrises rien</h3>
+    <p>Un événement en marche, une personne qui ne s'arrêtera pas, une salle que tu découvres en entrant. Ordre de priorité, et il ne change jamais :</p>
+    <ol class="steps">
+      <li><strong>Un visage éclairé.</strong> Déplace-toi de deux mètres pour trouver l'axe où la lumière existante atteint le visage. C'est le seul geste qui compte vraiment.</li>
+      <li><strong>Pas de contre-jour non voulu.</strong> Si la fenêtre est derrière ton sujet, change de place — même si le cadre est moins beau.</li>
+      <li><strong>Pas de brûlure sur le visage.</strong> Vérifie au false color ou aux zebras, et ferme d'un tiers en cas de doute.</li>
+      <li><strong>Une exposition constante</strong> d'un plan à l'autre, pour que la séquence se monte.</li>
+      <li><strong>Le beau, s'il reste du temps.</strong> Il en reste plus souvent qu'on ne croit, mais jamais avant les quatre premiers points.</li>
+    </ol>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>Un mot sur ce que l'étalonnage peut et ne peut pas. Il rattrape sans peine une image un peu sombre, une balance légèrement décalée, un contraste mou. Il ne rattrape pas : un visage brûlé, une lumière venue du haut qui creuse les yeux, un contre-jour non compensé, et deux joues de deux couleurs différentes. Autrement dit, <strong>l'étalonnage corrige les erreurs de réglage, pas les erreurs de placement.</strong> Cet épisode ne parle que de placement, et c'est pour cela qu'il est le plus rentable.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s7">
+    <h2><span class="badge">7</span>Le protocole lumière</h2>
+    <p class="hat">Cinq questions, dans cet ordre, en arrivant</p>
+
+    <ul class="check">
+      <li><strong>Où est ma source dominante ?</strong> Fenêtre, porte, plafonnier, soleil</li>
+      <li><strong>Est-elle dure ou douce ?</strong> Si elle est dure : voilage, éloignement, ou renvoi sur un mur</li>
+      <li><strong>Le visage est-il éclairé à 45 degrés</strong>, et non de face, du haut, ou dans le dos ?</li>
+      <li><strong>Ai-je ouvert l'ombre</strong> avec un carton, un mur clair ou une lampe faible ?</li>
+      <li><strong>Y a-t-il un point clair dans le fond</strong> pour créer la profondeur ?</li>
+      <li>Combien de couleurs de lumière ai-je dans le cadre ? Une seule sur le visage ?</li>
+      <li>Les yeux ont-ils un reflet vivant ?</li>
+      <li>La lumière risque-t-elle de changer pendant le tournage ? Nuages, heure, minuterie</li>
+      <li>Ai-je vérifié le contraste au false color — joue claire, joue sombre ?</li>
+      <li>Ai-je rallumé ce que j'ai éteint, avant de partir ?</li>
+    </ul>
+
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>Si tu ne devais retenir qu'une seule phrase de cet épisode, prends celle-ci : <strong>une source douce à 45 degrés, un carton en face, et deux mètres entre le sujet et le fond.</strong> Ce sont trois gestes, ils prennent six minutes, ils ne coûtent rien, et ils suffisent à faire passer une image d'amateur à professionnelle. Tout le reste de cet épisode n'est qu'une variation autour de ces trois gestes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mission" id="exercice">
+    <div class="head">
+      <svg class="ic" aria-hidden="true" style="width:24px;height:24px;color:#F2B441"><use href="#ic-target"/></svg>
+      <div><span class="k">Exercice pratique · Épisode 5</span><h2>Une fenêtre, six lumières</h2></div>
+    </div>
+    <div class="body">
+      <div class="mspecs">
+        <div><span>Durée</span><b>45 minutes</b></div>
+        <div><span>Matériel</span><b>Un carton blanc</b></div>
+        <div><span>Lieu</span><b>Une pièce, une fenêtre</b></div>
+        <div><span>Seul ?</span><b>Oui, face caméra</b></div>
+      </div>
+
+      <h4>La mission</h4>
+      <p>Une seule source — la fenêtre — et aucun projecteur. Tu vas produire six images différentes du même visage, en te déplaçant, toi et ton carton. Caméra sur support, plan poitrine, réglages verrouillés et identiques aux six plans : même cadence, même obturation, même ISO, même balance des blancs mesurée. Seule l'ouverture s'ajuste pour l'exposition. Dix secondes par plan.</p>
+
+      <ol class="steps">
+        <li><strong>Face à la fenêtre.</strong> Sujet tourné vers elle, caméra devant lui. Note la platitude.</li>
+        <li><strong>À 45 degrés, sans carton.</strong> La référence de l'interview, avec son ombre naturelle.</li>
+        <li><strong>À 45 degrés, avec le carton</strong> à un mètre du côté ombre. Compare avec le plan 2.</li>
+        <li><strong>À 45 degrés, carton à trente centimètres.</strong> Observe l'ombre presque disparaître : c'est le rendu institutionnel.</li>
+        <li><strong>De côté, à 90 degrés, sans carton.</strong> Une moitié claire, une moitié sombre.</li>
+        <li><strong>Dos à la fenêtre, carton devant le visage</strong> pour renvoyer la lumière. Le contre-jour dompté.</li>
+      </ol>
+
+      <div class="success">
+        <p class="box-label"><svg class="ic"><use href="#ic-check"/></svg>Tu as réussi si…</p>
+        <ul>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu peux nommer, en revoyant les six plans en désordre, lequel est lequel ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu peux dire lequel tu choisirais pour une vidéo d'entreprise, lequel pour un portrait d'artisan, et pourquoi ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu constates que le seul écart entre les plans 2, 3 et 4 est la <strong>distance du carton</strong> — et que cette distance suffit à changer le ton de l'image ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu vois un reflet de la fenêtre dans tes yeux sur au moins quatre des six plans ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>aucun plan n'a de zone brûlée sur le visage, vérifié au false color ou aux zebras.</span></li>
+        </ul>
+      </div>
+
+      <h4>Pour aller plus loin</h4>
+      <p>Refais le plan 3, puis éloigne-toi de la fenêtre d'un mètre, puis de deux. Le contraste va chuter à chaque pas : tu vérifieras de tes propres yeux que la distance à la source est un réglage de contraste, gratuit et instantané. Et si tu as une lampe de bureau, refais le plan 3 en remplaçant la fenêtre par la lampe dirigée sur un mur blanc — tu obtiendras une lumière presque identique, à toute heure du jour ou de la nuit.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2><span class="badge">?</span>Quiz</h2>
+    <p class="hat">Cinq questions — la réponse est dans le dépli</p>
+
+    <details>
+      <summary>Comment rend-on une lumière plus douce, sans acheter quoi que ce soit ?</summary>
+      <div class="ans"><p><b>En agrandissant sa taille apparente vue depuis le sujet.</b> Trois moyens gratuits : approcher la source du sujet, la diffuser à travers un voilage ou un drap fin, ou la faire rebondir sur un mur blanc — le mur devient alors la source, et un mur de trois mètres est une source de trois mètres. La douceur ne dépend jamais de la puissance de la lampe, seulement de sa taille relative.</p></div>
+    </details>
+
+    <details>
+      <summary>Ton sujet est éclairé par les plafonniers d'un bureau et a des cernes marqués. Que fais-tu ?</summary>
+      <div class="ans"><p><b>Tu éteins les plafonniers et tu utilises la fenêtre.</b> Une lumière venue du haut creuse les orbites, marque les cernes et éteint le regard — c'est la direction la plus défavorable pour un visage. Place ensuite le sujet à 45 degrés de la fenêtre, un carton blanc du côté ombre, et à deux mètres du mur du fond.</p></div>
+    </details>
+
+    <details>
+      <summary>Une joue de ton sujet est bleutée et l'autre orangée. Que peut faire l'étalonnage ?</summary>
+      <div class="ans"><p><b>Rien d'utile.</b> La balance des blancs est un réglage global : elle déplace toute l'image sur l'axe orange-bleu et ne peut pas traiter deux zones différemment. Même en Blackmagic RAW, où la balance reste modifiable après coup, un visage à deux couleurs reste à deux couleurs. La décision se prend sur place : éteindre une source, fermer un rideau, ou poser une gélatine correctrice sur la lampe intruse.</p></div>
+    </details>
+
+    <details>
+      <summary>Il est midi, plein soleil, et tu dois filmer un témoignage dehors. Quel est ton premier réflexe ?</summary>
+      <div class="ans"><p><b>Chercher de l'ombre ouverte</b> — sous un arbre, un auvent, un porche, ou contre un mur exposé au nord. On y trouve une lumière douce venue du ciel entier, le sujet cesse de plisser les yeux, et le contraste redevient gérable. Deuxième option si l'ombre n'existe pas : mettre le soleil derrière le sujet et récupérer son visage avec un réflecteur. Et dans tous les cas, un filtre ND est obligatoire.</p></div>
+    </details>
+
+    <details>
+      <summary>Quel est le premier achat d'éclairage à faire, et pourquoi pas un anneau lumineux ?</summary>
+      <div class="ans"><p><b>Deux cartons mousse blancs, à quatre euros.</b> Ils servent de réflecteur pour ouvrir les ombres, de coupe-flux pour bloquer une lumière parasite, et de fond improvisé. Aucun accessoire n'a un meilleur rapport qualité-prix. L'anneau lumineux, lui, éclaire de face — donc sans relief —, laisse un reflet circulaire caractéristique dans les yeux, et affiche souvent un IRC médiocre qui verdit les peaux. Pour le même budget, un panneau LED décalé à 45 degrés sur un pied donne un résultat incomparable.</p></div>
+    </details>
+  </section>
+
+  <section class="teaser">
+    <p class="eyebrow">La suite</p>
+    <h2>Épisode 6 — Le son</h2>
+    <p>La moitié de ton film, et celle que le public pardonne le moins : on tolère une image moyenne, jamais un son inaudible. Pourquoi le micro intégré ne suffit jamais, la distance comme seul vrai réglage, les quatre familles de micros — cravate, canon, main, enregistreur — avec modèles et prix. Régler ses niveaux sans saturer, la règle des −12 dB, le casque obligatoire, la chasse aux bruits parasites, et le son d'ambiance qu'on oublie toujours. Puis les branchements réels sur la Pocket 4K et sur un téléphone, le double système avec synchronisation, et six situations de tournage résolues.</p>
+  </section>
+
+  <nav class="pager" aria-label="Navigation entre les épisodes">
+    <a href="episode4-composer-et-bouger.html">Précédent</a>
+    <a href="index.html">Sommaire</a>
+    <a class="next" href="episode6-le-son.html">Suivant — Épisode 6</a>
+  </nav>
+
+  <footer>
+    <p><strong>L'Académie du Cadreur</strong> — Épisode 5 sur 9, plus un hors-série matériel.</p>
+    <p>Les prix et les générations de matériel évoluent : ce sont les critères de choix qui comptent, pas les références citées.</p>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.6});
+  document.querySelectorAll('.rail').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>

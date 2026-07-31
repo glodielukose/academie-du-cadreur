@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 4 — Composer et bouger · L'Académie du Cadreur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EF;
+  --paper2:#F2EBDD;
+  --ink:#1C1A17;
+  --ink-soft:#4A443C;
+  --rec:#D7263D;
+  --gold:#F2B441;
+  --green:#1F8A70;
+  --blue:#2A4D6E;
+  --violet:#6B4E9B;
+  --brown:#8A6A4F;
+  --w:min(880px,100%);
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:17.5px;line-height:1.62;
+  font-optical-sizing:auto;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{width:var(--w);margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- icônes ---------- */
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;vertical-align:-3.5px;flex:0 0 auto}
+
+/* ---------- barre du haut ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--paper);
+  border-bottom:3px solid var(--ink)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding:9px 18px}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--disp);
+  font-weight:700;letter-spacing:-.01em;font-size:15px}
+.mark svg{width:26px;height:26px;flex:0 0 auto}
+.mark span b{color:var(--gold);font-weight:700}
+.btn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--disp);font-weight:600;font-size:13.5px;text-decoration:none;
+  color:var(--ink);background:var(--gold);border:2px solid var(--paper);
+  padding:5px 12px;border-radius:2px;transition:transform .15s}
+.btn:hover{transform:translate(-1px,-1px)}
+
+/* ---------- panneau signature : équerres de viseur ---------- */
+.panel{
+  position:relative;background:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--ink);padding:26px 20px 24px;margin:0 0 34px;
+  background-image:
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));
+  background-repeat:no-repeat;
+  background-size:16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px;
+  background-position:
+    left 8px top 8px,left 8px top 8px,
+    right 8px top 8px,right 8px top 8px,
+    left 8px bottom 8px,left 8px bottom 8px,
+    right 8px bottom 8px,right 8px bottom 8px;
+}
+.panel > :first-child{margin-top:0}
+.panel > :last-child{margin-bottom:0}
+
+/* ---------- hero : on regarde dans le viseur ---------- */
+.hero{background:var(--ink);color:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--rec);padding:0;margin:26px 0 34px;position:relative;overflow:hidden}
+.hero-in{position:relative;padding:20px 20px 24px}
+.vf{display:flex;align-items:center;gap:10px;font-family:var(--mono);
+  font-size:11.5px;letter-spacing:.09em;color:var(--gold);text-transform:uppercase}
+.vf .dot{width:10px;height:10px;border-radius:50%;background:var(--rec);
+  animation:rec 1.9s steps(1,end) infinite}
+@keyframes rec{0%,55%{opacity:1}56%,100%{opacity:.15}}
+.vf .tc{margin-left:auto;color:#9C958A}
+.eyebrow{font-family:var(--disp);font-weight:700;font-size:12.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);margin:22px 0 6px}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.1rem,8.4vw,3.5rem);
+  line-height:.98;letter-spacing:-.025em;margin:0 0 10px}
+.sub{font-size:1.06rem;color:#D9D2C6;margin:0;max-width:36ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.chip{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border:1.5px solid #55504A;
+  color:#D9D2C6;border-radius:2px}
+
+/* ---------- titres ---------- */
+h2{font-family:var(--disp);font-weight:800;font-size:clamp(1.45rem,5.2vw,1.95rem);
+  line-height:1.06;letter-spacing:-.02em;margin:0 0 4px;display:flex;gap:12px;align-items:flex-start}
+h3{font-family:var(--disp);font-weight:700;font-size:1.14rem;letter-spacing:-.01em;
+  margin:26px 0 6px}
+h4{font-family:var(--disp);font-weight:700;font-size:.98rem;margin:18px 0 4px}
+.hat{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 18px}
+.badge{flex:0 0 auto;width:38px;height:42px;background:var(--ink);color:var(--gold);
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:15px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-top:2px}
+p{margin:0 0 14px}
+strong{font-weight:600}
+.lead{font-size:1.08rem}
+
+/* ---------- définitions ---------- */
+.def{border-left:5px solid var(--ink);background:var(--paper2);padding:11px 14px;margin:0 0 16px}
+.def b{font-family:var(--disp);font-weight:700}
+.def .tag{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:2px}
+
+/* ---------- encarts ---------- */
+.box{border:2.5px solid var(--ink);border-left-width:8px;padding:14px 15px;margin:20px 0;
+  background:var(--paper2)}
+.box p:last-child{margin-bottom:0}
+.box-label{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;
+  font-size:.9rem;letter-spacing:.03em;text-transform:uppercase;margin:0 0 7px}
+.pocket{border-left-color:var(--gold);background:#FDF4E0}
+.pocket .box-label{color:#8A5E06}
+.phone{border-left-color:var(--green);background:#E8F4F0}
+.phone .box-label{color:#125F4C}
+.edit{border-left-color:var(--blue);background:#E9EFF5}
+.edit .box-label{color:var(--blue)}
+.trap{border-left-color:var(--rec);background:#FBE9EB}
+.trap .box-label{color:#98111F}
+.know{border-left-color:var(--violet);background:#EFEAF6}
+.know .box-label{color:var(--violet)}
+.alt{border-left-color:var(--brown);background:#F3EBE2}
+.alt .box-label{color:#6B4F37}
+
+/* ---------- réglages en monospace ---------- */
+.rig{font-family:var(--mono);font-size:13.5px;background:var(--ink);color:var(--gold);
+  padding:10px 13px;margin:14px 0;overflow-x:auto;white-space:nowrap;border-radius:2px}
+.rig i{color:#9C958A;font-style:normal}
+code{font-family:var(--mono);font-size:.88em;background:var(--paper2);
+  border:1px solid #DCD3C2;padding:1px 5px;border-radius:2px}
+
+/* ---------- listes ---------- */
+ul,ol{margin:0 0 15px;padding-left:1.25em}
+li{margin-bottom:7px}
+ul.clean{list-style:none;padding-left:0}
+ul.clean li{display:flex;gap:9px;align-items:flex-start}
+ul.clean .ic{margin-top:4px}
+ol.steps{list-style:none;padding-left:0;counter-reset:st}
+ol.steps > li{counter-increment:st;position:relative;padding-left:44px;margin-bottom:14px}
+ol.steps > li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:33px;
+  background:var(--gold);border:2px solid var(--ink);display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:13px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+
+/* ---------- sommaire en cartes ---------- */
+.cards{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 0}
+@media(min-width:600px){.cards{grid-template-columns:1fr 1fr}}
+.card{display:block;text-decoration:none;border:2.5px solid var(--ink);background:var(--paper);
+  padding:12px 13px;box-shadow:4px 4px 0 var(--ink);transition:transform .14s,box-shadow .14s}
+.card:hover,.card:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rec)}
+.card .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--rec)}
+.card .t{font-family:var(--disp);font-weight:700;font-size:1.02rem;line-height:1.15;margin:2px 0 3px}
+.card .d{font-size:.9rem;color:var(--ink-soft);line-height:1.4}
+
+/* ---------- tableaux ---------- */
+.tw{overflow-x:auto;margin:18px 0;border:2.5px solid var(--ink);background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th{background:var(--ink);color:var(--paper);font-family:var(--disp);font-weight:700;
+  text-align:left;padding:9px 11px;font-size:.86rem;letter-spacing:.02em}
+td{padding:9px 11px;border-top:1.5px solid #DCD3C2;vertical-align:top}
+tbody tr:nth-child(even){background:var(--paper2)}
+td .m{font-family:var(--mono);font-size:.86em}
+
+/* ---------- figures et SVG ---------- */
+figure{margin:22px 0}
+figcaption{font-size:.86rem;color:var(--ink-soft);margin-top:9px;line-height:1.45}
+figcaption b{font-family:var(--disp)}
+.frames{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.frames{grid-template-columns:repeat(3,1fr)}}
+.fr{border:2.5px solid var(--ink);background:#E7E0D2;position:relative;overflow:hidden}
+.fr svg{display:block;width:100%;height:auto;background:#E7E0D2}
+.fr .lbl{position:absolute;left:0;bottom:0;right:0;background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:10.5px;padding:3px 6px;display:flex;justify-content:space-between;gap:6px}
+.fr .lbl em{color:var(--gold);font-style:normal}
+.diagram{border:2.5px solid var(--ink);background:var(--paper2)}
+.diagram svg{display:block;width:100%;height:auto}
+.compare{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0}
+@media(min-width:560px){.compare{grid-template-columns:1fr 1fr}}
+.vs{border:2.5px solid var(--ink);background:var(--paper2)}
+.vs svg{display:block;width:100%;height:auto}
+.vs p{margin:0;padding:9px 11px;font-size:.88rem;border-top:2.5px solid var(--ink)}
+.vs .tt{font-family:var(--disp);font-weight:700;font-size:.82rem;letter-spacing:.08em;
+  text-transform:uppercase;padding:6px 11px;color:var(--paper)}
+.vs.bad .tt{background:var(--rec)}
+.vs.good .tt{background:var(--green)}
+
+/* ---------- Iris, la mascotte ---------- */
+.iris{display:flex;gap:13px;align-items:flex-start;margin:22px 0}
+.iris .av{flex:0 0 auto;width:64px}
+.iris .av svg{display:block;width:100%;height:auto}
+.bub{position:relative;background:var(--paper);border:2.5px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);padding:12px 14px;font-size:.98rem}
+.bub p:last-child{margin-bottom:0}
+.bub::before{content:"";position:absolute;left:-11px;top:18px;width:0;height:0;
+  border:9px solid transparent;border-right-color:var(--ink)}
+.bub::after{content:"";position:absolute;left:-7px;top:18px;width:0;height:0;
+  border:9px solid transparent;border-right-color:var(--paper)}
+.bub .who{font-family:var(--disp);font-weight:700;font-size:.78rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--rec);display:block;margin-bottom:3px}
+
+/* ---------- fil conducteur : la ligne de point ---------- */
+.rail{display:grid;place-items:center;margin:0 0 34px;height:64px}
+.rail svg{width:34px;height:34px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;
+  opacity:.55;transform:rotate(-30deg) scale(.72)}
+.rail.in svg{opacity:1;transform:rotate(0) scale(1)}
+.rail{position:relative}
+.rail i{position:absolute;top:0;bottom:0;left:50%;width:0;border-left:2px dashed #C9BFAC}
+.rail svg{position:relative;background:var(--paper);border-radius:50%}
+
+/* ---------- fiche de mission ---------- */
+.mission{border:3px solid var(--ink);box-shadow:7px 7px 0 var(--gold);background:var(--paper);
+  margin:30px 0 34px}
+.mission .head{background:var(--ink);color:var(--paper);padding:13px 18px;
+  display:flex;align-items:center;gap:11px}
+.mission .head .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);
+  text-transform:uppercase}
+.mission .head h2{color:var(--paper);font-size:1.35rem;margin:0;display:block}
+.mission .body{padding:18px}
+.mspecs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);
+  margin:0 0 18px;background:var(--paper2)}
+@media(min-width:600px){.mspecs{grid-template-columns:repeat(4,1fr)}}
+.mspecs div{padding:9px 11px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.mspecs div:last-child{border-right:0}
+.mspecs span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft)}
+.mspecs b{font-family:var(--disp);font-size:.95rem}
+.success{border:2.5px solid var(--green);border-left-width:8px;background:#E8F4F0;padding:14px 15px}
+.success .box-label{color:#125F4C}
+.success ul{list-style:none;padding-left:0;margin-bottom:0}
+.success li{display:flex;gap:9px;align-items:flex-start}
+.success .ic{margin-top:4px;color:var(--green)}
+
+/* ---------- checklist ---------- */
+.check{list-style:none;padding-left:0}
+.check li{display:flex;gap:10px;align-items:flex-start;border-bottom:1.5px dashed #D3C9B6;
+  padding-bottom:7px}
+.check li::before{content:"";flex:0 0 auto;width:16px;height:16px;border:2.5px solid var(--ink);
+  margin-top:5px;background:var(--paper)}
+
+/* ---------- quiz ---------- */
+details{border:2.5px solid var(--ink);background:var(--paper);margin:0 0 10px;
+  box-shadow:3px 3px 0 var(--ink)}
+details[open]{background:var(--paper2)}
+summary{cursor:pointer;padding:12px 14px;font-family:var(--disp);font-weight:700;
+  font-size:1rem;display:flex;gap:11px;align-items:flex-start;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"?";flex:0 0 auto;width:26px;height:29px;background:var(--violet);
+  color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:13px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+details .ans{padding:0 14px 13px 51px;font-size:.96rem}
+details .ans p:last-child{margin-bottom:0}
+details .ans b{font-family:var(--disp);color:var(--green)}
+
+/* ---------- teaser + navigation ---------- */
+.teaser{background:var(--ink);color:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--gold);padding:22px 20px;margin:30px 0 34px}
+.teaser .eyebrow{margin-top:0}
+.teaser h2{color:var(--paper);font-size:1.5rem}
+.teaser p{color:#D9D2C6;margin-bottom:0}
+nav.pager{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 46px}
+nav.pager a,nav.pager span{flex:1 1 auto;text-align:center;text-decoration:none;
+  font-family:var(--disp);font-weight:700;font-size:.9rem;padding:11px 12px;
+  border:2.5px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink);
+  transition:transform .14s,box-shadow .14s}
+nav.pager a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rec)}
+nav.pager span{opacity:.4;box-shadow:none}
+nav.pager a.next{background:var(--gold)}
+footer{border-top:3px solid var(--ink);padding:18px 0 40px;font-size:.86rem;color:var(--ink-soft)}
+footer p{margin:0 0 4px}
+
+a:focus-visible,summary:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rail svg{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+  <symbol id="ic-cam" viewBox="0 0 24 24"><rect x="2" y="7" width="13.5" height="10.5" rx="1.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5z"/><circle cx="7" cy="12.2" r="2.1"/></symbol>
+  <symbol id="ic-cut" viewBox="0 0 24 24"><path d="M20 4 8.9 15.1M20 20 8.9 8.9"/><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/></symbol>
+  <symbol id="ic-bulb" viewBox="0 0 24 24"><path d="M9.5 21h5M10 18h4"/><path d="M12 3a6 6 0 0 1 3.4 10.9c-.6.5-.9 1.2-.9 2h-5c0-.8-.3-1.5-.9-2A6 6 0 0 1 12 3z"/></symbol>
+  <symbol id="ic-warn" viewBox="0 0 24 24"><path d="M12 3.2 21.6 20.3H2.4z"/><path d="M12 9.5v5M12 17.4h.01"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><rect x="6" y="2.2" width="12" height="19.6" rx="2.2"/><path d="M10 5.4h4"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M3.8 12.6 9.4 18.2 20.2 6.4"/></symbol>
+  <symbol id="ic-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 1.4v3.4M12 19.2v3.4M1.4 12h3.4M19.2 12h3.4"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 6.8v5.6l4 2.1"/></symbol>
+  <symbol id="ic-ear" viewBox="0 0 24 24"><path d="M8.6 21c0-2.1-1-3.1-2.4-4.6"/><path d="M8 8.4a4 4 0 0 1 8 0c0 2.6-2.1 3.1-2.1 5.6a2.6 2.6 0 0 1-5.2 0"/></symbol>
+  <symbol id="ic-frame" viewBox="0 0 24 24"><path d="M3.5 8.5V3.5h5M15.5 3.5h5v5M20.5 15.5v5h-5M8.5 20.5h-5v-5"/></symbol>
+  <symbol id="ic-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3.4-3.4M20 16H7l3.4 3.4"/></symbol>
+
+  <symbol id="ap" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#F2B441" stroke="#1C1A17" stroke-width="2.6"/>
+    <path d="M32 19 20.7 25.5 20.7 38.5 32 45 43.3 38.5 43.3 25.5Z" fill="#1C1A17"/>
+    <g stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round">
+      <path d="M32 19 6.9 17.5M20.7 25.5 6.9 46.5M20.7 38.5 32 61M32 45 57.1 46.5M43.3 38.5 57.1 17.5M43.3 25.5 32 3"/>
+    </g>
+  </symbol>
+
+  <symbol id="iris" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#F2B441" stroke="#1C1A17" stroke-width="2.6"/>
+    <path d="M32 19 20.7 25.5 20.7 38.5 32 45 43.3 38.5 43.3 25.5Z" fill="#1C1A17"/>
+    <g stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round">
+      <path d="M32 19 6.9 17.5M20.7 25.5 6.9 46.5M20.7 38.5 32 61M32 45 57.1 46.5M43.3 38.5 57.1 17.5M43.3 25.5 32 3"/>
+    </g>
+    <circle cx="28.2" cy="29.4" r="2.9" fill="#FAF6EF"/>
+    <circle cx="36" cy="30.4" r="1.6" fill="#FAF6EF"/>
+  </symbol>
+
+  <g id="scene" fill="none" stroke="#1C1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <rect x="18" y="28" width="36" height="46" fill="#F7F1E4"/>
+    <path d="M36 28v46M18 51h36"/>
+    <path d="M0 105h200"/>
+    <path d="M166 105v-11h16v11z" fill="#EFE6D6"/>
+    <path d="M174 94c-6-3-8-9-6-13 4 1 7 5 6 13zM174 94c5-4 6-10 4-13-4 2-6 6-4 13z"/>
+    <path d="M91 30.5c1-6 17-6 18 0 1 4 0 6 0 6" fill="#1C1A17" stroke="none"/>
+    <circle cx="100" cy="40" r="9.5" fill="#FAF6EF"/>
+    <path d="M91 33c1-5 17-5 18 0" />
+    <path d="M95.6 37.2h2M102.4 37.2h2"/>
+    <circle cx="96.7" cy="39.4" r="1" fill="#1C1A17" stroke="none"/>
+    <circle cx="103.3" cy="39.4" r="1" fill="#1C1A17" stroke="none"/>
+    <path d="M97.4 45.4c1.6 1.4 3.6 1.4 5.2 0"/>
+    <path d="M97.5 48.6v4.4M102.5 48.6v4.4"/>
+    <path d="M88 58q4-6.5 12-6.5T112 58l2 26H86z" fill="#E7E0D2"/>
+    <path d="M88 60 83.5 78.5"/>
+    <circle cx="82.6" cy="81.2" r="3.1" fill="#FAF6EF"/>
+    <path d="M112 60.5 116 71l-4.5 6"/>
+    <path d="M104.5 71.5h9.5l-1.2 8.5h-7.1z" fill="#F7F1E4"/>
+    <path d="M114 74h2.6a2 2 0 0 1 0 4H113.6"/>
+    <path d="M107 68.5c-1.5-2 1.5-3 0-5M111 68.5c-1.5-2 1.5-3 0-5"/>
+    <circle cx="109.5" cy="80.5" r="3.1" fill="#FAF6EF"/>
+    <path d="M92.5 84 91 105M107.5 84 109 105"/>
+    <path d="M88 105h4M106 105h5"/>
+  </g>
+</defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="mark"><svg aria-hidden="true"><use href="#ap"/></svg><span>L'Académie du <b>Cadreur</b></span></span>
+    <a class="btn" href="index.html"><svg class="ic"><use href="#ic-list"/></svg>Sommaire</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-in">
+      <p class="vf"><span class="dot"></span>REC<span>25 fps · 1/50 · ISO 400 · f/4</span><span class="tc">00:04:00:00</span></p>
+      <p class="eyebrow">Épisode 4 sur 9</p>
+      <h1>Composer<br>et bouger</h1>
+      <p class="sub">Le cadre, la hauteur, l'arrière-plan, la ligne imaginaire, la stabilité sans stabilisation — et les mouvements qui servent vraiment le récit.</p>
+      <div class="chips">
+        <span class="chip">Lecture 35 min</span>
+        <span class="chip">Exercice 45 min</span>
+        <span class="chip">Téléphone suffisant</span>
+        <span class="chip">Raccords</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="badge">0</span>Où tu en es</h2>
+    <p class="hat">Rappel-éclair des épisodes 1 à 3</p>
+    <p>Tu couvres une action en cinq plans avec des poignées, tu verrouilles cadence, obturation, ISO natif et balance des blancs, et tu exposes un visage au false color. Tu sais choisir une focale, ce qu'elle raconte, et pourquoi f/4 est plus prudent que f/1.8 sur un sujet qui bouge. Ce qui te manque : l'organisation de l'espace dans le cadre, et le droit de bouger la caméra.</p>
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>Cet épisode contient la règle la plus rentable de toute la série — la ligne imaginaire — et la tentation la plus coûteuse : bouger la caméra. Retiens dès maintenant la proportion honnête d'un tournage professionnel : <strong>quatre-vingts pour cent de plans fixes.</strong> Les mouvements sont l'exception, et c'est ce qui leur donne de la valeur.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="badge">·</span>Au programme</h2>
+    <p class="hat">Sept sections, un exercice, un quiz</p>
+    <div class="cards">
+      <a class="card" href="#s1"><span class="n">SECTION 1</span><p class="t">Composer le cadre</p><p class="d">Les tiers, la ligne de regard, l'air devant le sujet.</p></a>
+      <a class="card" href="#s2"><span class="n">SECTION 2</span><p class="t">La hauteur de caméra</p><p class="d">Trois hauteurs, trois rapports de force.</p></a>
+      <a class="card" href="#s3"><span class="n">SECTION 3</span><p class="t">L'arrière-plan est un personnage</p><p class="d">La profondeur, et ce qu'il faut retirer du cadre.</p></a>
+      <a class="card" href="#s4"><span class="n">SECTION 4</span><p class="t">Formats et recadrage vertical</p><p class="d">Tourner une fois, livrer en 16/9 et en 9/16.</p></a>
+      <a class="card" href="#s5"><span class="n">SECTION 5</span><p class="t">L'axe et la ligne imaginaire</p><p class="d">La règle des 30° : les raccords qui ne sautent pas.</p></a>
+      <a class="card" href="#s6"><span class="n">SECTION 6</span><p class="t">La stabilité</p><p class="d">Trépied, épaule, monopode, gimbal : quoi, quand, combien.</p></a>
+      <a class="card" href="#s7"><span class="n">SECTION 7</span><p class="t">Les mouvements et le rolling shutter</p><p class="d">Le panoramique motivé, et celui qu'il ne faut jamais faire.</p></a>
+      <a class="card" href="#exercice"><span class="n">EXERCICE</span><p class="t">Trois axes, un raccord</p><p class="d">45 minutes pour vérifier que tes plans se collent.</p></a>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s1">
+    <h2><span class="badge">1</span>Composer le cadre</h2>
+    <p class="hat">Où poser le sujet, et pourquoi</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Règle des tiers</b> — on divise mentalement le cadre en trois colonnes et trois rangées, et on place les éléments importants sur ces lignes plutôt qu'au centre. Ce n'est pas une loi esthétique, c'est un <strong>réglage par défaut qui évite les erreurs</strong> : il empêche de coller le sujet au milieu, de le coincer contre un bord, et de laisser un ciel vide occuper la moitié de l'image.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Ligne de regard</b> — la direction dans laquelle le sujet regarde. Elle est la force la plus puissante du cadre : le spectateur suit le regard avant tout le reste, y compris avant le mouvement.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Air devant le sujet</b> (on dit aussi <em>l'espace de regard</em>) — la place laissée dans le cadre du côté où le sujet regarde. Un visage tourné vers la droite doit avoir de l'espace à sa droite. Sans cet air, le cadre paraît étouffé et le spectateur ressent un malaise qu'il ne sait pas nommer.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Tête-espace</b> (<em>headroom</em>) — la marge au-dessus du crâne. Trop généreuse, le sujet semble couler au fond de l'image ; absente, il paraît décapité. Le remède est mécanique : <strong>place les yeux sur la ligne du tiers supérieur</strong>, et le tête-espace devient juste tout seul, quelle que soit la valeur de plan.</p></div>
+
+    <figure class="compare">
+      <div class="vs bad">
+        <p class="tt">À éviter</p>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Cadre mal composé : le sujet est placé à droite et regarde vers le bord droit, sans espace devant lui.">
+          <rect x="0" y="0" width="240" height="160" fill="#E7E0D2"/>
+          <g stroke="#C9BFAC" stroke-width="1.5"><path d="M80 0v160M160 0v160M0 53h240M0 107h240"/></g>
+          <g stroke="#1C1A17" stroke-width="2.5" fill="#FAF6EF">
+            <circle cx="172" cy="72" r="26"/>
+            <path d="M196 66 212 74 196 82Z" fill="#1C1A17"/>
+            <path d="M148 160c0-24 11-38 24-38s24 14 24 38" fill="#DCD3C2"/>
+          </g>
+          <circle cx="186" cy="62" r="3.4" fill="#1C1A17"/>
+          <g stroke="#D7263D" stroke-width="2" stroke-dasharray="5 4"><path d="M214 74h20"/></g>
+          <path d="M232 70l8 4-8 4z" fill="#D7263D"/>
+          <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="#D7263D">
+            <text x="12" y="150">espace perdu derrière le regard</text>
+          </g>
+        </svg>
+        <p>Le sujet regarde vers le bord le plus proche : son regard se cogne au cadre. Toute la place disponible est <strong>derrière</strong> lui, là où il n'y a rien à voir.</p>
+      </div>
+      <div class="vs good">
+        <p class="tt">À faire</p>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Cadre bien composé : le sujet est sur le tiers gauche, les yeux sur le tiers supérieur, et l'espace est devant son regard.">
+          <rect x="0" y="0" width="240" height="160" fill="#E7E0D2"/>
+          <g stroke="#C9BFAC" stroke-width="1.5"><path d="M80 0v160M160 0v160M0 53h240M0 107h240"/></g>
+          <g stroke="#1C1A17" stroke-width="2.5" fill="#FAF6EF">
+            <circle cx="66" cy="72" r="26"/>
+            <path d="M90 66 106 74 90 82Z" fill="#1C1A17"/>
+            <path d="M42 160c0-24 11-38 24-38s24 14 24 38" fill="#DCD3C2"/>
+          </g>
+          <circle cx="80" cy="53" r="3.4" fill="#1C1A17"/>
+          <g stroke="#1F8A70" stroke-width="2" stroke-dasharray="5 4"><path d="M108 74h108"/></g>
+          <path d="M214 70l8 4-8 4z" fill="#1F8A70"/>
+          <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1F8A70">
+            <text x="112" y="150">air devant le regard</text>
+          </g>
+        </svg>
+        <p>Sujet sur le tiers gauche, <strong>œil posé exactement sur l'intersection</strong>, et deux tiers d'espace dans la direction du regard. Le cadre respire, et l'œil du spectateur a un endroit où aller.</p>
+      </div>
+    </figure>
+
+    <h3>Les limites de la règle des tiers</h3>
+    <p>Elle est un garde-fou, pas un objectif. Trois cas très courants où l'on s'en écarte volontairement :</p>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-target"/></svg><span><strong>Le regard caméra.</strong> Un témoignage face à l'objectif, un présentateur, une adresse directe : le sujet est <strong>centré</strong>, et c'est cette symétrie qui crée la relation avec le spectateur.</span></li>
+      <li><svg class="ic"><use href="#ic-target"/></svg><span><strong>La symétrie assumée.</strong> Une nef d'église, un couloir, une façade : centrer produit une force que décentrer détruit. À condition d'être vraiment symétrique — un centrage approximatif est le pire des cadres.</span></li>
+      <li><svg class="ic"><use href="#ic-target"/></svg><span><strong>Le déséquilibre expressif.</strong> Un sujet écrasé dans un coin, un vide immense à côté de lui : c'est un choix narratif, la solitude ou l'attente. Il faut l'assumer franchement, sinon on croit à une erreur.</span></li>
+    </ul>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>La BMPCC 4K affiche une <strong>grille de composition</strong> réglable : menu <code>Monitor</code>, puis <code>LCD</code>, puis <code>Grids</code>. Trois choix utiles — <code>Thirds</code> pour les tiers, <code>Crosshairs</code> pour le centre exact quand tu cherches une symétrie, et <code>Horizon</code>, un indicateur d'horizontalité électronique qui vaut à lui seul le détour : la ligne d'horizon penchée est le défaut le plus fréquent des plans à main levée, et le plus facile à éviter.</p>
+      <p class="rig">Cadrage <i>·</i> Grids: Thirds + Horizon <i>·</i> Frame Guides 9:16</p>
+    </div>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>Pour une interview, la position de l'intervieweur décide du cadre entier. Assis <strong>juste à côté de l'objectif</strong>, à quinze ou vingt centimètres, il obtient un regard presque caméra, très intime, qui donne l'impression que le sujet parle au spectateur. Reculé à un mètre sur le côté, il obtient un regard de profil, plus distant, plus « reportage ». Ce n'est pas un détail de confort : c'est un choix de ton, et il se décide avant de s'asseoir.</p>
+    </div>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>Cadrer un visage en laissant un grand ciel vide au-dessus du crâne, parce qu'on regarde le sujet et non le cadre. Le sujet semble alors couler vers le bas de l'image. Le réflexe correctif tient en une seconde : <strong>les yeux au tiers supérieur</strong>. Sur un gros plan, cela signifie couper franchement le haut du crâne — et c'est parfaitement normal, tous les films le font.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s2">
+    <h2><span class="badge">2</span>La hauteur de caméra</h2>
+    <p class="hat">Le réglage qu'on oublie, et qui change le rapport de force</p>
+
+    <p class="lead">La hauteur de l'objectif est une phrase que tu prononces sans le savoir. Elle dit au spectateur s'il est l'égal du sujet, son admirateur ou son juge. Et la plupart des débutants la choisissent sans y penser : celle de leurs propres yeux, debout.</p>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 480 268" role="img" aria-label="Trois hauteurs de caméra : à hauteur des yeux, en contre-plongée depuis le bas, et en plongée depuis le haut.">
+          <rect x="0" y="0" width="480" height="268" fill="#F2EBDD"/>
+          <g stroke="#1C1A17" stroke-width="2"><path d="M20 232h440"/></g>
+          <g stroke="#1C1A17" stroke-width="2.5" fill="#FAF6EF">
+            <circle cx="108" cy="120" r="15"/><path d="M108 135v60M88 155h40M96 195l-6 37M120 195l6 37" fill="none"/>
+            <circle cx="256" cy="120" r="15"/><path d="M256 135v60M236 155h40M244 195l-6 37M268 195l6 37" fill="none"/>
+            <circle cx="404" cy="120" r="15"/><path d="M404 135v60M384 155h40M392 195l-6 37M416 195l6 37" fill="none"/>
+          </g>
+          <g stroke="#4A443C" stroke-width="1.6" stroke-dasharray="5 4">
+            <path d="M46 120h44"/><path d="M196 214 240 128"/><path d="M344 42 388 112"/>
+          </g>
+          <g fill="#1C1A17">
+            <rect x="20" y="112" width="22" height="16"/><rect x="42" y="116" width="8" height="9"/>
+            <g transform="translate(180 210) rotate(-63)"><rect x="0" y="-8" width="22" height="16"/><rect x="22" y="-4" width="8" height="9"/></g>
+            <g transform="translate(328 38) rotate(58)"><rect x="0" y="-8" width="22" height="16"/><rect x="22" y="-4" width="8" height="9"/></g>
+          </g>
+          <g font-family="Bricolage Grotesque, sans-serif" text-anchor="middle" fill="#1C1A17">
+            <text x="108" y="254" font-size="13" font-weight="700">Hauteur des yeux</text>
+            <text x="256" y="254" font-size="13" font-weight="700">Contre-plongée</text>
+            <text x="404" y="254" font-size="13" font-weight="700">Plongée</text>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A443C" text-anchor="middle">
+            <text x="108" y="268">neutre, d'égal à égal</text>
+            <text x="256" y="268">le sujet domine</text>
+            <text x="404" y="268">le sujet est dominé</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption><b>Trois hauteurs, trois affirmations.</b> La hauteur des yeux est le choix neutre, celui de l'interview et du témoignage : elle met le spectateur à égalité. La contre-plongée grandit — un artisan, un orateur, un sportif. La plongée diminue, ou renseigne : elle sert à montrer une disposition, un plan de travail, un espace.</figcaption>
+    </figure>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Sujet</th><th>Hauteur de l'objectif</th><th>Pourquoi</th></tr></thead>
+        <tbody>
+          <tr><td>Personne assise, interview</td><td>À la hauteur de <strong>ses</strong> yeux, donc trépied bas</td><td>C'est l'erreur numéro un : filmer un sujet assis en restant debout crée une plongée involontaire et condescendante</td></tr>
+          <tr><td>Personne debout, en pied</td><td>Vers la poitrine ou la taille</td><td>À hauteur d'yeux, on écrase le bas du corps ; un peu plus bas, la silhouette s'allonge</td></tr>
+          <tr><td>Enfant</td><td>À sa hauteur, donc accroupi</td><td>Filmer un enfant depuis un mètre soixante-dix raconte un adulte qui regarde, pas un enfant qui vit</td></tr>
+          <tr><td>Objet, produit, plat</td><td>Légère plongée, ou à 45 degrés</td><td>On veut lire la forme et le dessus en même temps</td></tr>
+          <tr><td>Assemblée, public, salle</td><td>Un peu au-dessus des têtes</td><td>Pour voir les rangs se dégager au lieu de se superposer</td></tr>
+          <tr><td>Geste technique sur un plan de travail</td><td>Plongée franche, presque à la verticale</td><td>La lisibilité passe avant l'esthétique</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box phone">
+      <p class="box-label"><svg class="ic"><use href="#ic-phone"/></svg>Avec le téléphone</p>
+      <p>Le téléphone rend la hauteur paresseuse : on filme à la hauteur où la main se trouve. Le remède est physique et coûte trois euros — un <strong>petit trépied de table</strong> ou une pince, qui te permettront de poser la caméra à la bonne hauteur au lieu de la bonne hauteur pour ton bras. Et un réflexe qui ne coûte rien du tout : <strong>plie les genoux.</strong> Descendre de trente centimètres change plus une image que n'importe quel réglage.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s3">
+    <h2><span class="badge">3</span>L'arrière-plan est un personnage</h2>
+    <p class="hat">Ce qui est derrière raconte autant que ce qui est devant</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Profondeur</b> — l'impression de relief obtenue quand le cadre contient plusieurs plans distincts : un premier plan, le sujet, un fond. Une image plate n'est pas un défaut d'objectif, c'est un défaut de placement : sujet collé au mur, caméra en face, rien entre les deux.</p></div>
+
+    <h3>Trois outils, du plus efficace au plus subtil</h3>
+    <ol class="steps">
+      <li><strong>Éloigner le sujet du fond.</strong> Un mètre cinquante à deux mètres, c'est le minimum. Le fond devient un peu flou, les ombres du sujet ne se plaquent plus sur le mur, et l'image gagne instantanément en relief. Coût : deux pas.</li>
+      <li><strong>Poser une lumière dans le fond.</strong> Une lampe allumée à mi-distance, un halo sur un mur, une fenêtre en coin de cadre : un point clair derrière le sujet crée la profondeur mieux que n'importe quel objectif. C'est le truc le plus rentable de la vidéo d'entreprise, et l'épisode 5 le détaille.</li>
+      <li><strong>Ajouter un premier plan.</strong> Filmer à travers l'encadrement d'une porte, derrière le feuillage d'une plante, par-dessus l'épaule de quelqu'un. Un élément flou au bord du cadre suffit à faire exister l'espace — et c'est aussi le plan de coupe le plus élégant qui existe.</li>
+    </ol>
+
+    <h3>La chasse aux parasites, avant d'appuyer</h3>
+    <p>Un balayage du regard sur le pourtour du cadre, deux secondes, et tu élimines quatre-vingt-dix pour cent des reproches faits aux images d'amateur :</p>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-warn"/></svg><span>La <strong>tangente</strong> : une plante, un lampadaire ou un cadre qui semble pousser sur le crâne du sujet. Un pas de côté et le problème disparaît.</span></li>
+      <li><svg class="ic"><use href="#ic-warn"/></svg><span>Les <strong>lignes qui coupent le cou</strong> : une plinthe, un plan de travail, une rambarde qui traverse la nuque. Change la hauteur de caméra de vingt centimètres.</span></li>
+      <li><svg class="ic"><use href="#ic-warn"/></svg><span>Les <strong>reflets</strong> dans une vitre, un cadre, un écran éteint, une carrosserie — où l'on te voit, toi et ta caméra. Regarde l'image, pas la scène.</span></li>
+      <li><svg class="ic"><use href="#ic-warn"/></svg><span>Le <strong>désordre banal</strong> : poubelle, câbles, chargeur, gobelet, panneau de sortie de secours vert et lumineux. Trente secondes de rangement valent une heure de montage.</span></li>
+      <li><svg class="ic"><use href="#ic-warn"/></svg><span>Ce qui <strong>date</strong> la vidéo : calendrier, affiche d'événement, écran allumé, journal. Un client réutilise une vidéo pendant des années.</span></li>
+    </ul>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>À l'apparition d'un nouveau plan, le spectateur consacre environ une seconde à lire le décor avant de revenir au visage. Ce temps-là est un budget : s'il est dépensé sur une poubelle ou un panneau lumineux, il est perdu pour ton sujet. C'est la raison profonde pour laquelle on soigne l'arrière-plan — pas par coquetterie, mais pour ne pas gaspiller l'attention.</p>
+    </div>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>Deux plans d'une même interview doivent avoir soit <strong>exactement le même arrière-plan</strong>, soit un arrière-plan <strong>franchement différent</strong>. L'entre-deux — le même mur mais décalé de trente centimètres, avec le cadre photo qui a bougé dans le champ — produit une secousse désagréable au raccord. C'est une variante du faux raccord, et elle est très fréquente quand on déplace la caméra « un petit peu » entre deux prises.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s4">
+    <h2><span class="badge">4</span>Formats et recadrage vertical</h2>
+    <p class="hat">Tourner une fois, livrer deux fois</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Format d'image</b> (ou <em>rapport d'aspect</em>) — la proportion entre la largeur et la hauteur du cadre. Le <strong>16/9</strong> (soit 1,78) est le standard de tous les écrans ; le <strong>2,39:1</strong> est le format large du cinéma ; le <strong>9/16</strong> est le vertical des réseaux sociaux ; le <strong>4/5</strong> et le <strong>1/1</strong> se rencontrent encore sur certains fils d'actualité.</p></div>
+
+    <h3>Le calcul qui autorise à ne tourner qu'une fois</h3>
+    <p>La BMPCC 4K enregistre en 4K DCI, soit <strong>4096 x 2160 pixels</strong>. Si l'on découpe dans cette image une bande verticale au format 9/16, on obtient <strong>1215 x 2160 pixels</strong> — davantage que le 1080 x 1920 attendu par les réseaux. Autrement dit : <strong>un plan tourné en 16/9 en 4K peut fournir un plan vertical de qualité parfaite</strong>, sans agrandissement. À une condition, et elle est entièrement de ton ressort : avoir cadré en pensant à cette bande.</p>
+
+    <figure class="compare">
+      <div class="vs bad">
+        <p class="tt">Irrécupérable en vertical</p>
+        <svg viewBox="0 0 320 180" role="img" aria-label="Cadre 16/9 avec le sujet sur le tiers gauche : la bande verticale centrale ne contient pas le sujet.">
+          <rect x="0" y="0" width="320" height="180" fill="#E7E0D2"/>
+          <rect x="109" y="0" width="102" height="180" fill="#D7263D" opacity=".12"/>
+          <g stroke="#D7263D" stroke-width="2.5" stroke-dasharray="7 5" fill="none"><rect x="109" y="0" width="102" height="180"/></g>
+          <g stroke="#1C1A17" stroke-width="2.5" fill="#FAF6EF">
+            <circle cx="62" cy="66" r="24"/><path d="M38 180c0-26 11-42 24-42s24 16 24 42" fill="#DCD3C2"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#D7263D"><text x="222" y="172">bande 9/16 vide</text></g>
+        </svg>
+        <p>Le sujet est parfaitement composé sur le tiers gauche — mais il tombe entièrement hors de la bande verticale. Le recadrage est impossible : il faudrait agrandir.</p>
+      </div>
+      <div class="vs good">
+        <p class="tt">Recadrable</p>
+        <svg viewBox="0 0 320 180" role="img" aria-label="Cadre 16/9 avec le sujet centré dans la bande verticale : le recadrage 9/16 fonctionne.">
+          <rect x="0" y="0" width="320" height="180" fill="#E7E0D2"/>
+          <rect x="109" y="0" width="102" height="180" fill="#1F8A70" opacity=".12"/>
+          <g stroke="#1F8A70" stroke-width="2.5" stroke-dasharray="7 5" fill="none"><rect x="109" y="0" width="102" height="180"/></g>
+          <g stroke="#1C1A17" stroke-width="2.5" fill="#FAF6EF">
+            <circle cx="158" cy="66" r="24"/><path d="M134 180c0-26 11-42 24-42s24 16 24 42" fill="#DCD3C2"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#1F8A70"><text x="222" y="172">1215 x 2160</text></g>
+        </svg>
+        <p>Le sujet est dans la bande, avec de l'air en haut et en bas. Le plan fonctionne en 16/9 <strong>et</strong> fournit un vertical propre. C'est le cadre à adopter dès qu'un client parle de réseaux.</p>
+      </div>
+    </figure>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Livrable</th><th>Format</th><th>Conséquence sur le tournage</th></tr></thead>
+        <tbody>
+          <tr><td>Site web, YouTube, écran d'accueil</td><td class="m">16/9</td><td>Le cadre normal, règle des tiers libre</td></tr>
+          <tr><td>Réseaux verticaux uniquement</td><td class="m">9/16</td><td>Tourne directement en vertical : tu gagnes en résolution et en confort</td></tr>
+          <tr><td>Les deux, à partir du même tournage</td><td class="m">16/9 recadré</td><td><strong>Sujet centré</strong>, repères 9/16 affichés, aucun plan à deux personnes côte à côte</td></tr>
+          <tr><td>Les deux, avec du budget</td><td class="m">deux prises</td><td>Refais les plans clés en vertical : c'est toujours meilleur qu'un recadrage</td></tr>
+          <tr><td>Rendu cinéma</td><td class="m">2,39:1</td><td>Cadre avec les repères, mais enregistre en 16/9 : ne rogne jamais à la caméra</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>Appliquer religieusement la règle des tiers sur un tournage dont le livrable principal est vertical. Les deux règles se contredisent, et c'est le format de livraison qui gagne : <strong>quand un plan doit exister dans les deux formats, on centre le sujet.</strong> Pose la question au client avant le tournage — « où cette vidéo sera-t-elle vue ? » — elle décide de tes cadres, et l'épisode 9 en fait la première question du métier.</p>
+    </div>
+
+    <div class="box phone">
+      <p class="box-label"><svg class="ic"><use href="#ic-phone"/></svg>Avec le téléphone</p>
+      <p>Le téléphone est le meilleur outil vertical qui existe : tiens-le simplement dans le sens du livrable. Deux précautions tout de même. Si les deux formats sont demandés, filme en <strong>4K horizontal</strong> puis recadre — jamais l'inverse, car un plan vertical ne se recadre pas en 16/9 sans perdre les trois quarts de l'image. Et pense au bandeau d'interface des applications sociales, qui mange le bas du cadre : <strong>garde les visages et les textes dans le tiers central en hauteur.</strong></p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s5">
+    <h2><span class="badge">5</span>L'axe et la ligne imaginaire</h2>
+    <p class="hat">La règle la plus rentable de la série</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Ligne imaginaire</b> (ou <em>ligne des regards</em>, ou <em>règle des 180 degrés</em> — à ne pas confondre avec la règle des 180 degrés de l'obturation) — la ligne qui joint deux personnes qui se parlent, ou qui prolonge le regard et le déplacement d'un sujet seul. <strong>Tant que la caméra reste du même côté de cette ligne</strong>, les directions à l'écran restent cohérentes : chacun continue de regarder du même côté d'un plan à l'autre.</p></div>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 480 300" role="img" aria-label="Vue de dessus de deux personnes face à face, la ligne imaginaire les reliant, trois positions de caméra du même côté et une quatrième interdite de l'autre côté.">
+          <rect x="0" y="0" width="480" height="300" fill="#F2EBDD"/>
+          <path d="M30 120h420" stroke="#D7263D" stroke-width="2.5" stroke-dasharray="9 6"/>
+          <text x="32" y="112" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#D7263D">LIGNE IMAGINAIRE</text>
+          <g stroke="#4A443C" stroke-width="1.5" stroke-dasharray="5 4">
+            <path d="M140 236 300 132M240 250 190 136M240 250 292 136M340 236 182 132M352 62 196 110"/>
+          </g>
+          <g stroke="#1C1A17" stroke-width="2.5">
+            <circle cx="170" cy="120" r="17" fill="#FAF6EF"/><path d="M186 112 200 120 186 128Z" fill="#1C1A17"/>
+            <circle cx="310" cy="120" r="17" fill="#FAF6EF"/><path d="M294 112 280 120 294 128Z" fill="#1C1A17"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" fill="#1C1A17">
+            <text x="170" y="124">A</text><text x="310" y="124">B</text>
+          </g>
+          <g fill="#F2B441" stroke="#1C1A17" stroke-width="2.4">
+            <path d="M140 224 151.3 230.5 151.3 243.5 140 250 128.7 243.5 128.7 230.5Z"/>
+            <path d="M240 238 251.3 244.5 251.3 257.5 240 264 228.7 257.5 228.7 244.5Z"/>
+            <path d="M340 224 351.3 230.5 351.3 243.5 340 250 328.7 243.5 328.7 230.5Z"/>
+          </g>
+          <path d="M352 50 363.3 56.5 363.3 69.5 352 76 340.7 69.5 340.7 56.5Z" fill="#D7263D" stroke="#1C1A17" stroke-width="2.4"/>
+          <g font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#1C1A17">
+            <text x="140" y="242">1</text><text x="240" y="256">2</text><text x="340" y="242">3</text>
+          </g>
+          <path d="M344 56 360 70M360 56 344 70" stroke="#FAF6EF" stroke-width="2.6"/>
+          <g font-family="Bricolage Grotesque, sans-serif" font-size="12" fill="#1C1A17" text-anchor="middle">
+            <text x="140" y="272">sur B</text><text x="240" y="286">les deux</text><text x="340" y="272">sur A</text>
+            <text x="392" y="66" text-anchor="start" font-weight="700" fill="#D7263D">interdit</text>
+            <text x="392" y="82" text-anchor="start" font-size="11" fill="#4A443C">A et B regarderaient</text>
+            <text x="392" y="96" text-anchor="start" font-size="11" fill="#4A443C">du même côté</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption><b>Trois caméras du même côté, une quatrième interdite.</b> Depuis les positions 1, 2 et 3, A regarde toujours vers la droite de l'écran et B toujours vers la gauche : les plans se raccordent dans n'importe quel ordre. Depuis la position 4, de l'autre côté de la ligne, A regarderait soudain vers la gauche — et le spectateur croirait que les deux personnes se sont retournées.</figcaption>
+    </figure>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Règle des 30 degrés</b> — entre deux plans successifs du même sujet, la caméra doit avoir tourné d'au moins <strong>trente degrés</strong> autour de lui. En dessous, le raccord ne se lit pas comme un changement de point de vue mais comme une secousse : l'image saute. Quarante-cinq degrés est plus confortable encore.</p></div>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 480 240" role="img" aria-label="Un sujet vu de dessus avec trois positions de caméra sur un arc : deux séparées de vingt degrés dont le raccord saute, et une troisième à quarante-cinq degrés dont le raccord fonctionne.">
+          <rect x="0" y="0" width="480" height="240" fill="#F2EBDD"/>
+          <path d="M148 98A130 130 0 0 1 284 68" fill="none" stroke="#C9BFAC" stroke-width="2" stroke-dasharray="6 5"/>
+          <g stroke="#4A443C" stroke-width="1.5" stroke-dasharray="5 4">
+            <path d="M240 68 240 172M284 76 244 168M156 106 232 172"/>
+          </g>
+          <g stroke="#1C1A17" stroke-width="2.5">
+            <circle cx="240" cy="190" r="18" fill="#FAF6EF"/><path d="M232 172h16l-8-14z" fill="#1C1A17"/>
+          </g>
+          <text x="240" y="195" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">SUJET</text>
+          <g stroke="#1C1A17" stroke-width="2.4">
+            <path d="M240 46 251.3 52.5 251.3 65.5 240 72 228.7 65.5 228.7 52.5Z" fill="#F2B441"/>
+            <path d="M284 54 295.3 60.5 295.3 73.5 284 80 272.7 73.5 272.7 60.5Z" fill="#D7263D"/>
+            <path d="M148 84 159.3 90.5 159.3 103.5 148 110 136.7 103.5 136.7 90.5Z" fill="#1F8A70"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">
+            <text x="240" y="64" fill="#1C1A17">A</text><text x="284" y="72" fill="#FAF6EF">B</text><text x="148" y="102" fill="#FAF6EF">C</text>
+          </g>
+          <g font-family="Bricolage Grotesque, sans-serif" font-size="12">
+            <text x="304" y="66" fill="#D7263D" font-weight="700">A vers B : 20°</text>
+            <text x="304" y="82" fill="#4A443C" font-size="11">le raccord saute</text>
+            <text x="20" y="70" fill="#1F8A70" font-weight="700">A vers C : 45°</text>
+            <text x="20" y="86" fill="#4A443C" font-size="11">le raccord passe</text>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#4A443C">
+            <text x="330" y="200">déplace-toi, ou change franchement</text>
+            <text x="330" y="214">de valeur de plan</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption><b>Trente degrés, c'est environ quatre pas de côté à trois mètres du sujet.</b> Et il existe une porte de sortie : si tu ne peux pas te déplacer, <strong>change franchement de valeur</strong> — passer d'un plan large à un gros plan raccorde même dans le même axe, parce que le changement d'échelle fait à lui seul l'effet d'un nouveau point de vue.</figcaption>
+    </figure>
+
+    <h3>La direction du mouvement, corollaire de la ligne</h3>
+    <p>La même logique s'applique aux déplacements. Si une personne sort du cadre <strong>par la droite</strong>, elle doit entrer dans le plan suivant <strong>par la gauche</strong> : sa trajectoire continue. Si elle entre à nouveau par la droite, le spectateur comprend qu'elle est revenue sur ses pas. Dans un mariage, un cortège, une course, cette continuité est ce qui rend une séquence lisible sans un mot d'explication.</p>
+
+    <div class="box alt">
+      <p class="box-label"><svg class="ic"><use href="#ic-swap"/></svg>Les alternatives</p>
+      <p>On traverse la ligne dans deux cas, et volontairement. <strong>Un mouvement de caméra visible</strong> : si la caméra elle-même fait le trajet à l'image, le spectateur suit et comprend. <strong>Un plan neutre entre les deux</strong> : un plan de coupe, un insert, ou un plan pris exactement sur la ligne — de face — réinitialise la géométrie et autorise à repartir de l'autre côté. Tant que tu débutes, retiens surtout la version simple : <strong>reste du même côté.</strong></p>
+    </div>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>Le franchissement de ligne est la seule erreur de cette série qu'un monteur peut parfois corriger — en inversant l'image de gauche à droite. Mais tout s'inverse avec elle : les textes deviennent illisibles, les alliances changent de main, les raies de coiffure sautent, une porte s'ouvre du mauvais côté. C'est un pansement, pas un remède. Trente secondes de réflexion sur le terrain valent mieux.</p>
+    </div>
+
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>Voilà ma question habituelle qui devient un outil concret : <strong>se raccordera-t-il ?</strong> Avant de reposer le trépied, demande-toi deux choses — suis-je resté du même côté de la ligne, et ai-je bougé d'au moins trente degrés ou changé franchement de valeur ? Si les deux réponses sont oui, ton plan est monnayable.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s6">
+    <h2><span class="badge">6</span>La stabilité</h2>
+    <p class="hat">Sans stabilisation dans le boîtier, le corps devient le matériel</p>
+
+    <p class="lead">La BMPCC 4K n'a aucune stabilisation interne. Cela paraît être un handicap ; c'est en réalité un excellent professeur, parce que cela oblige à apprendre les appuis — et les appuis, contrairement au matériel, ne se démodent pas.</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Tête fluide</b> — la partie supérieure d'un trépied vidéo, remplie d'un fluide visqueux qui freine le mouvement de façon régulière. C'est ce qui distingue un trépied vidéo d'un trépied photo : sans elle, un panoramique démarre par une secousse et s'arrête par une autre. C'est <strong>le</strong> critère d'achat, bien avant les pieds.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Gimbal</b> (ou <em>nacelle stabilisée</em>) — un support motorisé à trois axes qui maintient la caméra à l'horizontale pendant que tu marches. Il supprime les secousses mais il apporte son propre rendu, très flottant, qu'il faut choisir sciemment.</p></div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Support</th><th>Prix indicatif</th><th>Ce qu'il permet</th><th>Sa limite</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Trépied à tête fluide</strong><br>Manfrotto Befree Live, Benro S4, Sirui SH-15</td><td class="m">150 à 350 €</td><td>Le plan fixe irréprochable, le panoramique lent, l'interview. Quatre-vingts pour cent de ton travail</td><td>Lent à déplacer ; interdit dans certains lieux</td></tr>
+          <tr><td><strong>Monopode à pieds</strong><br>Manfrotto XPRO, Benro A38</td><td class="m">100 à 220 €</td><td>Le reportage : on se déplace en trois secondes, la verticalité est tenue</td><td>Ne fige pas totalement ; pas de panoramique fluide</td></tr>
+          <tr><td><strong>Cage et poignée</strong><br>SmallRig, Tilta pour BMPCC 4K</td><td class="m">80 à 250 €</td><td>Deux points d'appui au lieu d'un, protection du boîtier, accroche pour micro et moniteur</td><td>Poids et volume ; ne stabilise pas seul</td></tr>
+          <tr><td><strong>Gimbal</strong><br>DJI RS 3 Mini, Zhiyun Weebill</td><td class="m">300 à 600 €</td><td>Le plan qui marche, le suivi, l'entrée dans un lieu</td><td>Équilibrage à refaire à chaque changement d'objectif ; rendu flottant reconnaissable</td></tr>
+          <tr><td><strong>Sac de riz ou coussin</strong></td><td class="m">10 à 30 €</td><td>Poser la caméra sur un mur, un capot, une table, au sol : le plan fixe partout</td><td>Aucune hauteur réglable</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Les appuis du corps, qui ne coûtent rien</h3>
+    <ol class="steps">
+      <li><strong>Trois points de contact.</strong> Caméra contre le front ou la pommette, coudes serrés contre les côtes, sangle tendue autour du cou. Le corps devient un trépied à trois branches.</li>
+      <li><strong>Les pieds écartés, le poids sur l'avant.</strong> Pas les jambes raides : légèrement fléchies, le bassin bas. La stabilité vient des hanches, jamais des bras.</li>
+      <li><strong>Expire et bloque.</strong> Un plan tenu de dix secondes se fait en fin d'expiration : la respiration est la première source de tremblement visible.</li>
+      <li><strong>Cherche un appui du décor.</strong> Un mur pour l'épaule, un montant de porte, un dossier de chaise, un genou posé au sol. Un cadreur expérimenté touche toujours quelque chose.</li>
+      <li><strong>Choisis le grand-angle.</strong> Un 12 mm pardonne dix fois plus de tremblement qu'un 45 mm, qui amplifie tout. À main levée, la focale longue est un piège.</li>
+    </ol>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>Trois points concrets. La BMPCC 4K pèse environ <strong>720 g nue</strong>, et cette masse est une alliée à main levée : elle amortit les micro-tremblements bien mieux qu'un téléphone. Sa seule aide reste la <strong>stabilisation optique de l'objectif</strong>, à activer dans <code>Setup</code> — d'où l'intérêt du 12-35 mm stabilisé de l'épisode 3. Et sur trépied, coupe-la : une stabilisation active sur un support fixe cherche des mouvements qui n'existent pas et produit une lente dérive de l'image.</p>
+      <p class="rig">Main levée <i>·</i> 12 mm <i>·</i> OIS on <i>·</i> 3 appuis <i>·</i> expirer</p>
+    </div>
+
+    <div class="box phone">
+      <p class="box-label"><svg class="ic"><use href="#ic-phone"/></svg>Avec le téléphone</p>
+      <p>Un téléphone récent stabilise remarquablement bien, au point de rendre le gimbal presque superflu pour la marche lente. Mais attention à ce que la stabilisation coûte : elle <strong>rogne les bords de l'image</strong>, donc élargit un peu ton cadre réel, et elle produit parfois un effet de flottement sur les plans fixes. Pour un plan vraiment fixe, la bonne réponse reste de <strong>poser le téléphone</strong> et de couper la stabilisation si l'application le permet.</p>
+    </div>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>Acheter un gimbal avant un trépied. C'est l'ordre inverse du besoin réel : quatre-vingts pour cent des plans utiles sont fixes, et un plan fixe tremblotant ne se répare pas, alors qu'un plan mouvant absent se remplace par un plan fixe. Un trépied à tête fluide à deux cents euros améliorera plus tes vidéos que n'importe quel accessoire motorisé.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s7">
+    <h2><span class="badge">7</span>Les mouvements et le rolling shutter</h2>
+    <p class="hat">Bouger pour une raison, et connaître la limite de la machine</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Panoramique</b> — la caméra pivote horizontalement sur place. <b>Basculement</b> (<em>tilt</em>) — elle pivote verticalement. <b>Travelling</b> — elle se déplace réellement dans l'espace. <b>Rapprochement</b> (<em>push-in</em>) — elle avance vers le sujet ; c'est un travelling, pas un zoom, et cela ne se ressemble pas du tout à l'écran.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Mouvement motivé</b> — un mouvement déclenché par quelque chose dans l'image : le sujet marche, un objet tombe, quelqu'un entre. Le contraire est le mouvement décoratif, fait « pour que ça bouge » — et c'est celui que le spectateur remarque comme un défaut.</p></div>
+
+    <h3>Le protocole de tout mouvement, en cinq temps</h3>
+    <ol class="steps">
+      <li><strong>Un cadre fixe de départ</strong>, tenu deux à trois secondes. Il doit fonctionner seul, comme une photographie.</li>
+      <li><strong>Un démarrage progressif</strong>, jamais brusque. La tête fluide fait ce travail ; à main levée, c'est le poignet.</li>
+      <li><strong>Un mouvement lent et régulier</strong>, à une seule vitesse. Un panoramique correct met environ cinq secondes pour balayer un quart de tour.</li>
+      <li><strong>Un ralentissement</strong> avant l'arrêt, symétrique du démarrage.</li>
+      <li><strong>Un cadre fixe d'arrivée</strong>, tenu deux à trois secondes lui aussi, et qui fonctionne seul.</li>
+    </ol>
+    <p>Les deux extrémités fixes ne sont pas du zèle : ce sont les <strong>poignées de l'épisode 1</strong> appliquées au mouvement. Elles offrent au monteur trois plans en un — le fixe de départ, le mouvement, le fixe d'arrivée — et il en choisira souvent un seul.</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Mouvement</th><th>Ce qu'il raconte</th><th>Motivation nécessaire</th></tr></thead>
+        <tbody>
+          <tr><td>Panoramique lent</td><td>L'étendue d'un lieu, la découverte</td><td>Un sujet qui se déplace, ou une révélation en fin de course</td></tr>
+          <tr><td>Basculement</td><td>La hauteur, l'échelle : un bâtiment, un arbre</td><td>Presque toujours du bas vers le haut, pour grandir</td></tr>
+          <tr><td>Travelling latéral</td><td>L'accompagnement : on marche avec le sujet</td><td>Le sujet marche ; sinon le mouvement est gratuit</td></tr>
+          <tr><td>Rapprochement</td><td>L'attention qui se concentre, la tension qui monte</td><td>Une phrase importante, une décision, un aveu</td></tr>
+          <tr><td>Éloignement</td><td>La révélation du contexte, la fin d'une séquence</td><td>Excellent plan de conclusion</td></tr>
+          <tr><td>Zoom pendant le plan</td><td>Rien, sauf dans un style volontairement daté</td><td>À éviter tant qu'on débute</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Rolling shutter</b> (obturateur déroulant) — le capteur ne lit pas toute l'image d'un coup mais ligne par ligne, du haut vers le bas. Si quelque chose bouge vite pendant cette lecture, le haut et le bas de l'image ne correspondent plus au même instant : les verticales <strong>penchent</strong>. C'est le fameux effet « jello » ou gélatine, et la BMPCC 4K y est nettement sensible.</p></div>
+
+    <figure class="compare">
+      <div class="vs bad">
+        <p class="tt">Panoramique rapide</p>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Trois poteaux verticaux fortement penchés à cause du rolling shutter pendant un panoramique rapide.">
+          <rect x="0" y="0" width="240" height="160" fill="#E7E0D2"/>
+          <path d="M0 132h240" stroke="#1C1A17" stroke-width="2.5"/>
+          <g stroke="#1C1A17" stroke-width="7" stroke-linecap="round">
+            <path d="M44 132 74 26"/><path d="M112 132 142 26"/><path d="M180 132 210 26"/>
+          </g>
+          <g stroke="#D7263D" stroke-width="2" stroke-dasharray="5 4"><path d="M44 132V26M112 132V26M180 132V26"/></g>
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#D7263D"><text x="14" y="152">verticales penchées</text></g>
+        </svg>
+        <p>Un panoramique trop rapide fait basculer toutes les verticales. Aucun logiciel ne redresse cela proprement — et l'effet est encore plus visible sur une architecture.</p>
+      </div>
+      <div class="vs good">
+        <p class="tt">Panoramique lent</p>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Les mêmes trois poteaux restant verticaux lors d'un panoramique lent.">
+          <rect x="0" y="0" width="240" height="160" fill="#E7E0D2"/>
+          <path d="M0 132h240" stroke="#1C1A17" stroke-width="2.5"/>
+          <g stroke="#1C1A17" stroke-width="7" stroke-linecap="round">
+            <path d="M50 132V26"/><path d="M118 132V26"/><path d="M186 132V26"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#1F8A70"><text x="14" y="152">5 s pour un quart de tour</text></g>
+        </svg>
+        <p>Le même plan, à la vitesse d'un panoramique utilisable. La lenteur n'est pas une esthétique : c'est une contrainte technique du capteur, et elle produit de meilleurs plans de toute façon.</p>
+      </div>
+    </figure>
+
+    <h3>Les quatre situations où le rolling shutter se voit</h3>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-warn"/></svg><span><strong>Le panoramique rapide</strong> devant une architecture ou des arbres. Remède : ralentir, ou couper le plan.</span></li>
+      <li><svg class="ic"><use href="#ic-warn"/></svg><span><strong>La marche non stabilisée</strong> : chaque pas fait onduler l'image comme une gélatine. Remède : gimbal, ou plan plus court, ou grand-angle.</span></li>
+      <li><svg class="ic"><use href="#ic-warn"/></svg><span><strong>La caméra embarquée</strong> sur une voiture ou un vélo, avec des vibrations. Remède : un amortisseur, ou un support mousse.</span></li>
+      <li><svg class="ic"><use href="#ic-warn"/></svg><span><strong>Le flash d'un photographe</strong> pendant un mariage : il n'éclaire qu'une bande de l'image, laissant une barre plus claire en travers du cadre. Aucun remède, sinon prévoir des prises supplémentaires.</span></li>
+    </ul>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>Le rolling shutter explique une convention de tournage plus ancienne que lui, et qu'on croyait purement esthétique : la <strong>lenteur des panoramiques</strong>. Sur les caméras argentiques, un panoramique rapide produisait déjà un défilement illisible. Les deux contraintes ont convergé vers la même règle de métier, et c'est rassurant : ce que la technique t'impose ici est aussi ce que le récit préfère. Un panoramique lent laisse le temps de lire, et un plan qu'on peut lire est un plan qu'on garde.</p>
+    </div>
+
+    <div class="box alt">
+      <p class="box-label"><svg class="ic"><use href="#ic-swap"/></svg>Les alternatives</p>
+      <p>Trois façons d'obtenir l'effet d'un mouvement sans en tourner un. <strong>Le mouvement dans le cadre</strong> : caméra fixe, et c'est le sujet qui traverse — c'est presque toujours plus élégant. <strong>Le recadrage au montage</strong> : un plan fixe en 4K livré en 1080p autorise un lent rapprochement numérique parfaitement propre, sans aucun tremblement. <strong>Le montage de deux fixes</strong> : un large puis un serré du même sujet raconte le rapprochement mieux qu'un travelling raté.</p>
+    </div>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>Un mouvement ne peut être coupé qu'à ses extrémités fixes : on ne raccorde pas au milieu d'un panoramique sans que cela se voie violemment. Un mouvement sans début ni fin fixes est donc un plan qu'il faut prendre <strong>en entier ou pas du tout</strong> — et il dictera la durée de ta séquence au lieu de la servir. C'est la raison la plus prosaïque, et la plus convaincante, de tourner surtout des plans fixes.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s8">
+    <h2><span class="badge">8</span>La checklist du cadre</h2>
+    <p class="hat">Deux secondes de balayage, avant chaque REC</p>
+
+    <ul class="check">
+      <li>Les yeux du sujet sont-ils sur le tiers supérieur ?</li>
+      <li>Y a-t-il de l'air <strong>devant</strong> son regard, et non derrière ?</li>
+      <li>L'objectif est-il à la hauteur des yeux <strong>du sujet</strong>, pas des miens ?</li>
+      <li>Le sujet est-il à un mètre cinquante minimum du fond ?</li>
+      <li>Rien ne pousse sur son crâne, aucune ligne ne coupe son cou ?</li>
+      <li>Aucun reflet de moi ou de la caméra dans le cadre ?</li>
+      <li>Si le livrable est vertical : le sujet tient-il dans la bande centrale ?</li>
+      <li>Suis-je resté du même côté de la ligne imaginaire ?</li>
+      <li>Ai-je bougé d'au moins trente degrés, ou changé franchement de valeur ?</li>
+      <li>Si je bouge : ai-je un fixe de départ et un fixe d'arrivée de trois secondes ?</li>
+      <li>Si je bouge : le mouvement est-il motivé par quelque chose dans l'image ?</li>
+      <li>L'horizon est-il droit ?</li>
+    </ul>
+
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>Une dernière chose sur les mouvements, et elle est libératrice : personne n'a jamais reproché à une vidéo d'avoir trop de plans fixes. En revanche, un panoramique mal démarré se remarque en une demi-seconde, même par quelqu'un qui n'y connaît rien. <strong>Le plan fixe est le choix par défaut du professionnel</strong>, pas celui du timide.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mission" id="exercice">
+    <div class="head">
+      <svg class="ic" aria-hidden="true" style="width:24px;height:24px;color:#F2B441"><use href="#ic-target"/></svg>
+      <div><span class="k">Exercice pratique · Épisode 4</span><h2>Trois axes, un raccord</h2></div>
+    </div>
+    <div class="body">
+      <div class="mspecs">
+        <div><span>Durée</span><b>45 minutes</b></div>
+        <div><span>Matériel</span><b>Un téléphone</b></div>
+        <div><span>Lieu</span><b>Une pièce, un couloir</b></div>
+        <div><span>Seul ?</span><b>Oui</b></div>
+      </div>
+
+      <h4>Première partie — la ligne imaginaire, en solo</h4>
+      <p>Pose deux chaises face à face, à un mètre cinquante l'une de l'autre. Elles tiennent le rôle de deux personnes qui se parlent : la ligne imaginaire joint leurs dossiers. Installe un objet identifiable sur chacune — un livre, une tasse.</p>
+      <ol class="steps">
+        <li>Filme trois plans de dix secondes depuis <strong>trois positions du même côté</strong> de la ligne : sur la chaise A, sur la chaise B, puis les deux ensemble.</li>
+        <li>Filme un quatrième plan sur la chaise A depuis <strong>l'autre côté</strong> de la ligne.</li>
+        <li>Regarde les quatre plans l'un après l'autre, dans cet ordre. Le quatrième doit produire une sensation nette de retournement de l'espace.</li>
+      </ol>
+
+      <h4>Seconde partie — la règle des 30 degrés</h4>
+      <ol class="steps">
+        <li>Choisis un sujet immobile : une plante, une chaise, une pile de livres, à trois mètres.</li>
+        <li>Filme un plan de huit secondes. Puis <strong>fais deux pas de côté</strong> — environ quinze degrés — et refais le même plan, même valeur.</li>
+        <li>Reviens au point de départ, puis <strong>fais cinq pas de côté</strong> — environ quarante degrés — et refais le plan.</li>
+        <li>Enfin, reste au point de départ mais passe du plan large au gros plan, sans bouger d'un centimètre.</li>
+      </ol>
+
+      <h4>Troisième partie — un mouvement complet</h4>
+      <p>Un seul plan, vingt secondes : trois secondes de cadre fixe, un panoramique lent de cinq secondes environ vers un objet qui devient la révélation du plan, puis trois secondes de fixe d'arrivée. Appuie le téléphone contre un mur, tourne avec tout le buste et non avec les poignets.</p>
+
+      <div class="success">
+        <p class="box-label"><svg class="ic"><use href="#ic-check"/></svg>Tu as réussi si…</p>
+        <ul>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>sur les trois premiers plans, les objets restent du même côté de l'écran, et le quatrième donne clairement l'impression que la pièce a pivoté ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu vois que le raccord à quinze degrés produit une secousse, alors que celui à quarante degrés se lit comme un vrai changement de point de vue ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu constates que le passage large-vers-gros plan <strong>sans bouger</strong> fonctionne malgré tout — c'est ta porte de sortie quand tu ne peux pas te déplacer ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>ton plan avec mouvement contient trois plans utilisables : le fixe de départ, le mouvement, le fixe d'arrivée, chacun tenant debout seul ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>l'horizon est droit sur les quatre premiers plans, et les verticales ne penchent pas pendant le panoramique.</span></li>
+        </ul>
+      </div>
+
+      <h4>Pour aller plus loin</h4>
+      <p>Refais le panoramique en deux secondes au lieu de cinq, devant un mur avec des verticales bien marquées — une porte, une bibliothèque, des barreaux. Tu obtiendras ton propre échantillon de rolling shutter, et tu sauras désormais, physiquement, à quelle vitesse ta caméra décroche.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2><span class="badge">?</span>Quiz</h2>
+    <p class="hat">Cinq questions — la réponse est dans le dépli</p>
+
+    <details>
+      <summary>Ton sujet regarde vers la droite de l'écran. Où le places-tu dans le cadre ?</summary>
+      <div class="ans"><p><b>Sur le tiers gauche, pour laisser de l'air devant son regard.</b> L'espace disponible doit se trouver dans la direction du regard, pas derrière la tête. Et pour le tête-espace, un seul repère suffit : place les yeux sur la ligne du tiers supérieur, et la marge au-dessus du crâne devient juste automatiquement.</p></div>
+    </details>
+
+    <details>
+      <summary>Tu filmes une interview d'une personne assise. Tu es debout derrière le trépied. Que corriges-tu en premier ?</summary>
+      <div class="ans"><p><b>La hauteur : il faut descendre l'objectif à la hauteur des yeux du sujet.</b> C'est l'erreur la plus fréquente en vidéo d'entreprise. Filmer un sujet assis depuis une hauteur d'adulte debout crée une plongée involontaire, qui diminue la personne à l'écran. Baisse le trépied, ou assieds-toi.</p></div>
+    </details>
+
+    <details>
+      <summary>Tu dois livrer la même vidéo en 16/9 et en vertical. Que change ce cahier des charges dans tes cadres ?</summary>
+      <div class="ans"><p><b>Tu centres les sujets au lieu de les placer sur les tiers</b>, et tu évites les plans où deux personnes sont côte à côte. Un plan 4K DCI de 4096 x 2160 fournit une bande verticale de 1215 x 2160 pixels, largement suffisante pour les réseaux — mais seulement si le sujet se trouve dans cette bande centrale. Affiche les repères de cadre 9/16 pendant le tournage pour la voir.</p></div>
+    </details>
+
+    <details>
+      <summary>Tu ne peux pas te déplacer autour de ton sujet, mais tu veux deux plans qui se raccordent. Que fais-tu ?</summary>
+      <div class="ans"><p><b>Tu changes franchement de valeur de plan.</b> La règle des 30 degrés impose une rotation d'au moins trente degrés entre deux plans de même valeur, sinon le raccord saute. Mais un changement d'échelle net — passer d'un plan large à un gros plan — produit le même effet de nouveau point de vue, sans bouger d'un centimètre. Ce qui ne marche pas, c'est un léger décalage : ni un vrai changement d'axe, ni un vrai changement de valeur.</p></div>
+    </details>
+
+    <details>
+      <summary>Tes verticales penchent pendant un panoramique. Quelle est la cause, et le remède ?</summary>
+      <div class="ans"><p><b>Le rolling shutter : le capteur lit l'image ligne par ligne, du haut vers le bas, et un mouvement rapide décale le haut par rapport au bas.</b> Le seul remède fiable est de ralentir — environ cinq secondes pour balayer un quart de tour. Aucune correction logicielle ne redresse cela proprement. Autres façons d'y échapper : laisser la caméra fixe et faire passer le sujet dans le cadre, ou remplacer le mouvement par un rapprochement numérique au montage, à partir d'un plan fixe en 4K.</p></div>
+    </details>
+  </section>
+
+  <section class="teaser">
+    <p class="eyebrow">La suite</p>
+    <h2>Épisode 5 — La lumière</h2>
+    <p>Tu sais cadrer et bouger : reste ce qui fait réellement la différence entre une image d'amateur et une image professionnelle. La lumière comme matière — direction, douceur, contraste, rapport entre les sources. L'éclairage à trois points expliqué sans jargon, puis démonté pour n'en garder que l'essentiel. Exploiter une fenêtre, dompter un contre-jour, un réflecteur à dix euros. Le matériel utile pour débuter avec prix, la température de couleur mélangée, et les six situations réelles résolues pas à pas : bureau, atelier, extérieur midi, salle de culte, restaurant le soir, et le fameux plan où l'on ne maîtrise rien.</p>
+  </section>
+
+  <nav class="pager" aria-label="Navigation entre les épisodes">
+    <a href="episode3-les-objectifs.html">Précédent</a>
+    <a href="index.html">Sommaire</a>
+    <a class="next" href="episode5-la-lumiere.html">Suivant — Épisode 5</a>
+  </nav>
+
+  <footer>
+    <p><strong>L'Académie du Cadreur</strong> — Épisode 4 sur 9, plus un hors-série matériel.</p>
+    <p>Les prix et les générations de matériel évoluent : ce sont les critères de choix qui comptent, pas les références citées.</p>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.6});
+  document.querySelectorAll('.rail').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>

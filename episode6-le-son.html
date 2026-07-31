@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 6 — Le son · L'Académie du Cadreur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:opsz,wght@8..60,400..600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EF;
+  --paper2:#F2EBDD;
+  --ink:#1C1A17;
+  --ink-soft:#4A443C;
+  --rec:#D7263D;
+  --gold:#F2B441;
+  --green:#1F8A70;
+  --blue:#2A4D6E;
+  --violet:#6B4E9B;
+  --brown:#8A6A4F;
+  --w:min(880px,100%);
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:17.5px;line-height:1.62;
+  font-optical-sizing:auto;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{width:var(--w);margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- icônes ---------- */
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;vertical-align:-3.5px;flex:0 0 auto}
+
+/* ---------- barre du haut ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--paper);
+  border-bottom:3px solid var(--ink)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding:9px 18px}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--disp);
+  font-weight:700;letter-spacing:-.01em;font-size:15px}
+.mark svg{width:26px;height:26px;flex:0 0 auto}
+.mark span b{color:var(--gold);font-weight:700}
+.btn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--disp);font-weight:600;font-size:13.5px;text-decoration:none;
+  color:var(--ink);background:var(--gold);border:2px solid var(--paper);
+  padding:5px 12px;border-radius:2px;transition:transform .15s}
+.btn:hover{transform:translate(-1px,-1px)}
+
+/* ---------- panneau signature : équerres de viseur ---------- */
+.panel{
+  position:relative;background:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--ink);padding:26px 20px 24px;margin:0 0 34px;
+  background-image:
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink)),
+    linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));
+  background-repeat:no-repeat;
+  background-size:16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px;
+  background-position:
+    left 8px top 8px,left 8px top 8px,
+    right 8px top 8px,right 8px top 8px,
+    left 8px bottom 8px,left 8px bottom 8px,
+    right 8px bottom 8px,right 8px bottom 8px;
+}
+.panel > :first-child{margin-top:0}
+.panel > :last-child{margin-bottom:0}
+
+/* ---------- hero : on regarde dans le viseur ---------- */
+.hero{background:var(--ink);color:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--rec);padding:0;margin:26px 0 34px;position:relative;overflow:hidden}
+.hero-in{position:relative;padding:20px 20px 24px}
+.vf{display:flex;align-items:center;gap:10px;font-family:var(--mono);
+  font-size:11.5px;letter-spacing:.09em;color:var(--gold);text-transform:uppercase}
+.vf .dot{width:10px;height:10px;border-radius:50%;background:var(--rec);
+  animation:rec 1.9s steps(1,end) infinite}
+@keyframes rec{0%,55%{opacity:1}56%,100%{opacity:.15}}
+.vf .tc{margin-left:auto;color:#9C958A}
+.eyebrow{font-family:var(--disp);font-weight:700;font-size:12.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);margin:22px 0 6px}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.1rem,8.4vw,3.5rem);
+  line-height:.98;letter-spacing:-.025em;margin:0 0 10px}
+.sub{font-size:1.06rem;color:#D9D2C6;margin:0;max-width:36ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.chip{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border:1.5px solid #55504A;
+  color:#D9D2C6;border-radius:2px}
+
+/* ---------- titres ---------- */
+h2{font-family:var(--disp);font-weight:800;font-size:clamp(1.45rem,5.2vw,1.95rem);
+  line-height:1.06;letter-spacing:-.02em;margin:0 0 4px;display:flex;gap:12px;align-items:flex-start}
+h3{font-family:var(--disp);font-weight:700;font-size:1.14rem;letter-spacing:-.01em;
+  margin:26px 0 6px}
+h4{font-family:var(--disp);font-weight:700;font-size:.98rem;margin:18px 0 4px}
+.hat{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 18px}
+.badge{flex:0 0 auto;width:38px;height:42px;background:var(--ink);color:var(--gold);
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:15px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-top:2px}
+p{margin:0 0 14px}
+strong{font-weight:600}
+.lead{font-size:1.08rem}
+
+/* ---------- définitions ---------- */
+.def{border-left:5px solid var(--ink);background:var(--paper2);padding:11px 14px;margin:0 0 16px}
+.def b{font-family:var(--disp);font-weight:700}
+.def .tag{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:2px}
+
+/* ---------- encarts ---------- */
+.box{border:2.5px solid var(--ink);border-left-width:8px;padding:14px 15px;margin:20px 0;
+  background:var(--paper2)}
+.box p:last-child{margin-bottom:0}
+.box-label{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;
+  font-size:.9rem;letter-spacing:.03em;text-transform:uppercase;margin:0 0 7px}
+.pocket{border-left-color:var(--gold);background:#FDF4E0}
+.pocket .box-label{color:#8A5E06}
+.phone{border-left-color:var(--green);background:#E8F4F0}
+.phone .box-label{color:#125F4C}
+.edit{border-left-color:var(--blue);background:#E9EFF5}
+.edit .box-label{color:var(--blue)}
+.trap{border-left-color:var(--rec);background:#FBE9EB}
+.trap .box-label{color:#98111F}
+.know{border-left-color:var(--violet);background:#EFEAF6}
+.know .box-label{color:var(--violet)}
+.alt{border-left-color:var(--brown);background:#F3EBE2}
+.alt .box-label{color:#6B4F37}
+
+/* ---------- réglages en monospace ---------- */
+.rig{font-family:var(--mono);font-size:13.5px;background:var(--ink);color:var(--gold);
+  padding:10px 13px;margin:14px 0;overflow-x:auto;white-space:nowrap;border-radius:2px}
+.rig i{color:#9C958A;font-style:normal}
+code{font-family:var(--mono);font-size:.88em;background:var(--paper2);
+  border:1px solid #DCD3C2;padding:1px 5px;border-radius:2px}
+
+/* ---------- listes ---------- */
+ul,ol{margin:0 0 15px;padding-left:1.25em}
+li{margin-bottom:7px}
+ul.clean{list-style:none;padding-left:0}
+ul.clean li{display:flex;gap:9px;align-items:flex-start}
+ul.clean .ic{margin-top:4px}
+ol.steps{list-style:none;padding-left:0;counter-reset:st}
+ol.steps > li{counter-increment:st;position:relative;padding-left:44px;margin-bottom:14px}
+ol.steps > li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:33px;
+  background:var(--gold);border:2px solid var(--ink);display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:13px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+
+/* ---------- sommaire en cartes ---------- */
+.cards{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 0}
+@media(min-width:600px){.cards{grid-template-columns:1fr 1fr}}
+.card{display:block;text-decoration:none;border:2.5px solid var(--ink);background:var(--paper);
+  padding:12px 13px;box-shadow:4px 4px 0 var(--ink);transition:transform .14s,box-shadow .14s}
+.card:hover,.card:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rec)}
+.card .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--rec)}
+.card .t{font-family:var(--disp);font-weight:700;font-size:1.02rem;line-height:1.15;margin:2px 0 3px}
+.card .d{font-size:.9rem;color:var(--ink-soft);line-height:1.4}
+
+/* ---------- tableaux ---------- */
+.tw{overflow-x:auto;margin:18px 0;border:2.5px solid var(--ink);background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th{background:var(--ink);color:var(--paper);font-family:var(--disp);font-weight:700;
+  text-align:left;padding:9px 11px;font-size:.86rem;letter-spacing:.02em}
+td{padding:9px 11px;border-top:1.5px solid #DCD3C2;vertical-align:top}
+tbody tr:nth-child(even){background:var(--paper2)}
+td .m{font-family:var(--mono);font-size:.86em}
+
+/* ---------- figures et SVG ---------- */
+figure{margin:22px 0}
+figcaption{font-size:.86rem;color:var(--ink-soft);margin-top:9px;line-height:1.45}
+figcaption b{font-family:var(--disp)}
+.frames{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.frames{grid-template-columns:repeat(3,1fr)}}
+.fr{border:2.5px solid var(--ink);background:#E7E0D2;position:relative;overflow:hidden}
+.fr svg{display:block;width:100%;height:auto;background:#E7E0D2}
+.fr .lbl{position:absolute;left:0;bottom:0;right:0;background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:10.5px;padding:3px 6px;display:flex;justify-content:space-between;gap:6px}
+.fr .lbl em{color:var(--gold);font-style:normal}
+.diagram{border:2.5px solid var(--ink);background:var(--paper2)}
+.diagram svg{display:block;width:100%;height:auto}
+.compare{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0}
+@media(min-width:560px){.compare{grid-template-columns:1fr 1fr}}
+.vs{border:2.5px solid var(--ink);background:var(--paper2)}
+.vs svg{display:block;width:100%;height:auto}
+.vs p{margin:0;padding:9px 11px;font-size:.88rem;border-top:2.5px solid var(--ink)}
+.vs .tt{font-family:var(--disp);font-weight:700;font-size:.82rem;letter-spacing:.08em;
+  text-transform:uppercase;padding:6px 11px;color:var(--paper)}
+.vs.bad .tt{background:var(--rec)}
+.vs.good .tt{background:var(--green)}
+
+/* ---------- Iris, la mascotte ---------- */
+.iris{display:flex;gap:13px;align-items:flex-start;margin:22px 0}
+.iris .av{flex:0 0 auto;width:64px}
+.iris .av svg{display:block;width:100%;height:auto}
+.bub{position:relative;background:var(--paper);border:2.5px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);padding:12px 14px;font-size:.98rem}
+.bub p:last-child{margin-bottom:0}
+.bub::before{content:"";position:absolute;left:-11px;top:18px;width:0;height:0;
+  border:9px solid transparent;border-right-color:var(--ink)}
+.bub::after{content:"";position:absolute;left:-7px;top:18px;width:0;height:0;
+  border:9px solid transparent;border-right-color:var(--paper)}
+.bub .who{font-family:var(--disp);font-weight:700;font-size:.78rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--rec);display:block;margin-bottom:3px}
+
+/* ---------- fil conducteur : la ligne de point ---------- */
+.rail{display:grid;place-items:center;margin:0 0 34px;height:64px}
+.rail svg{width:34px;height:34px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;
+  opacity:.55;transform:rotate(-30deg) scale(.72)}
+.rail.in svg{opacity:1;transform:rotate(0) scale(1)}
+.rail{position:relative}
+.rail i{position:absolute;top:0;bottom:0;left:50%;width:0;border-left:2px dashed #C9BFAC}
+.rail svg{position:relative;background:var(--paper);border-radius:50%}
+
+/* ---------- fiche de mission ---------- */
+.mission{border:3px solid var(--ink);box-shadow:7px 7px 0 var(--gold);background:var(--paper);
+  margin:30px 0 34px}
+.mission .head{background:var(--ink);color:var(--paper);padding:13px 18px;
+  display:flex;align-items:center;gap:11px}
+.mission .head .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);
+  text-transform:uppercase}
+.mission .head h2{color:var(--paper);font-size:1.35rem;margin:0;display:block}
+.mission .body{padding:18px}
+.mspecs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);
+  margin:0 0 18px;background:var(--paper2)}
+@media(min-width:600px){.mspecs{grid-template-columns:repeat(4,1fr)}}
+.mspecs div{padding:9px 11px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.mspecs div:last-child{border-right:0}
+.mspecs span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft)}
+.mspecs b{font-family:var(--disp);font-size:.95rem}
+.success{border:2.5px solid var(--green);border-left-width:8px;background:#E8F4F0;padding:14px 15px}
+.success .box-label{color:#125F4C}
+.success ul{list-style:none;padding-left:0;margin-bottom:0}
+.success li{display:flex;gap:9px;align-items:flex-start}
+.success .ic{margin-top:4px;color:var(--green)}
+
+/* ---------- checklist ---------- */
+.check{list-style:none;padding-left:0}
+.check li{display:flex;gap:10px;align-items:flex-start;border-bottom:1.5px dashed #D3C9B6;
+  padding-bottom:7px}
+.check li::before{content:"";flex:0 0 auto;width:16px;height:16px;border:2.5px solid var(--ink);
+  margin-top:5px;background:var(--paper)}
+
+/* ---------- quiz ---------- */
+details{border:2.5px solid var(--ink);background:var(--paper);margin:0 0 10px;
+  box-shadow:3px 3px 0 var(--ink)}
+details[open]{background:var(--paper2)}
+summary{cursor:pointer;padding:12px 14px;font-family:var(--disp);font-weight:700;
+  font-size:1rem;display:flex;gap:11px;align-items:flex-start;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"?";flex:0 0 auto;width:26px;height:29px;background:var(--violet);
+  color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:13px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+details .ans{padding:0 14px 13px 51px;font-size:.96rem}
+details .ans p:last-child{margin-bottom:0}
+details .ans b{font-family:var(--disp);color:var(--green)}
+
+/* ---------- teaser + navigation ---------- */
+.teaser{background:var(--ink);color:var(--paper);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 var(--gold);padding:22px 20px;margin:30px 0 34px}
+.teaser .eyebrow{margin-top:0}
+.teaser h2{color:var(--paper);font-size:1.5rem}
+.teaser p{color:#D9D2C6;margin-bottom:0}
+nav.pager{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 46px}
+nav.pager a,nav.pager span{flex:1 1 auto;text-align:center;text-decoration:none;
+  font-family:var(--disp);font-weight:700;font-size:.9rem;padding:11px 12px;
+  border:2.5px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink);
+  transition:transform .14s,box-shadow .14s}
+nav.pager a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rec)}
+nav.pager span{opacity:.4;box-shadow:none}
+nav.pager a.next{background:var(--gold)}
+footer{border-top:3px solid var(--ink);padding:18px 0 40px;font-size:.86rem;color:var(--ink-soft)}
+footer p{margin:0 0 4px}
+
+a:focus-visible,summary:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rail svg{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+  <symbol id="ic-cam" viewBox="0 0 24 24"><rect x="2" y="7" width="13.5" height="10.5" rx="1.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5z"/><circle cx="7" cy="12.2" r="2.1"/></symbol>
+  <symbol id="ic-cut" viewBox="0 0 24 24"><path d="M20 4 8.9 15.1M20 20 8.9 8.9"/><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/></symbol>
+  <symbol id="ic-bulb" viewBox="0 0 24 24"><path d="M9.5 21h5M10 18h4"/><path d="M12 3a6 6 0 0 1 3.4 10.9c-.6.5-.9 1.2-.9 2h-5c0-.8-.3-1.5-.9-2A6 6 0 0 1 12 3z"/></symbol>
+  <symbol id="ic-warn" viewBox="0 0 24 24"><path d="M12 3.2 21.6 20.3H2.4z"/><path d="M12 9.5v5M12 17.4h.01"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><rect x="6" y="2.2" width="12" height="19.6" rx="2.2"/><path d="M10 5.4h4"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M3.8 12.6 9.4 18.2 20.2 6.4"/></symbol>
+  <symbol id="ic-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 1.4v3.4M12 19.2v3.4M1.4 12h3.4M19.2 12h3.4"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 6.8v5.6l4 2.1"/></symbol>
+  <symbol id="ic-ear" viewBox="0 0 24 24"><path d="M8.6 21c0-2.1-1-3.1-2.4-4.6"/><path d="M8 8.4a4 4 0 0 1 8 0c0 2.6-2.1 3.1-2.1 5.6a2.6 2.6 0 0 1-5.2 0"/></symbol>
+  <symbol id="ic-frame" viewBox="0 0 24 24"><path d="M3.5 8.5V3.5h5M15.5 3.5h5v5M20.5 15.5v5h-5M8.5 20.5h-5v-5"/></symbol>
+  <symbol id="ic-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3.4-3.4M20 16H7l3.4 3.4"/></symbol>
+
+  <symbol id="ap" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#F2B441" stroke="#1C1A17" stroke-width="2.6"/>
+    <path d="M32 19 20.7 25.5 20.7 38.5 32 45 43.3 38.5 43.3 25.5Z" fill="#1C1A17"/>
+    <g stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round">
+      <path d="M32 19 6.9 17.5M20.7 25.5 6.9 46.5M20.7 38.5 32 61M32 45 57.1 46.5M43.3 38.5 57.1 17.5M43.3 25.5 32 3"/>
+    </g>
+  </symbol>
+
+  <symbol id="iris" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#F2B441" stroke="#1C1A17" stroke-width="2.6"/>
+    <path d="M32 19 20.7 25.5 20.7 38.5 32 45 43.3 38.5 43.3 25.5Z" fill="#1C1A17"/>
+    <g stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round">
+      <path d="M32 19 6.9 17.5M20.7 25.5 6.9 46.5M20.7 38.5 32 61M32 45 57.1 46.5M43.3 38.5 57.1 17.5M43.3 25.5 32 3"/>
+    </g>
+    <circle cx="28.2" cy="29.4" r="2.9" fill="#FAF6EF"/>
+    <circle cx="36" cy="30.4" r="1.6" fill="#FAF6EF"/>
+  </symbol>
+
+  <g id="scene" fill="none" stroke="#1C1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <rect x="18" y="28" width="36" height="46" fill="#F7F1E4"/>
+    <path d="M36 28v46M18 51h36"/>
+    <path d="M0 105h200"/>
+    <path d="M166 105v-11h16v11z" fill="#EFE6D6"/>
+    <path d="M174 94c-6-3-8-9-6-13 4 1 7 5 6 13zM174 94c5-4 6-10 4-13-4 2-6 6-4 13z"/>
+    <path d="M91 30.5c1-6 17-6 18 0 1 4 0 6 0 6" fill="#1C1A17" stroke="none"/>
+    <circle cx="100" cy="40" r="9.5" fill="#FAF6EF"/>
+    <path d="M91 33c1-5 17-5 18 0" />
+    <path d="M95.6 37.2h2M102.4 37.2h2"/>
+    <circle cx="96.7" cy="39.4" r="1" fill="#1C1A17" stroke="none"/>
+    <circle cx="103.3" cy="39.4" r="1" fill="#1C1A17" stroke="none"/>
+    <path d="M97.4 45.4c1.6 1.4 3.6 1.4 5.2 0"/>
+    <path d="M97.5 48.6v4.4M102.5 48.6v4.4"/>
+    <path d="M88 58q4-6.5 12-6.5T112 58l2 26H86z" fill="#E7E0D2"/>
+    <path d="M88 60 83.5 78.5"/>
+    <circle cx="82.6" cy="81.2" r="3.1" fill="#FAF6EF"/>
+    <path d="M112 60.5 116 71l-4.5 6"/>
+    <path d="M104.5 71.5h9.5l-1.2 8.5h-7.1z" fill="#F7F1E4"/>
+    <path d="M114 74h2.6a2 2 0 0 1 0 4H113.6"/>
+    <path d="M107 68.5c-1.5-2 1.5-3 0-5M111 68.5c-1.5-2 1.5-3 0-5"/>
+    <circle cx="109.5" cy="80.5" r="3.1" fill="#FAF6EF"/>
+    <path d="M92.5 84 91 105M107.5 84 109 105"/>
+    <path d="M88 105h4M106 105h5"/>
+  </g>
+</defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="mark"><svg aria-hidden="true"><use href="#ap"/></svg><span>L'Académie du <b>Cadreur</b></span></span>
+    <a class="btn" href="index.html"><svg class="ic"><use href="#ic-list"/></svg>Sommaire</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-in">
+      <p class="vf"><span class="dot"></span>REC<span>48 kHz · 24 bit · −12 dB</span><span class="tc">00:06:00:00</span></p>
+      <p class="eyebrow">Épisode 6 sur 9</p>
+      <h1>Le<br>son</h1>
+      <p class="sub">La moitié du film, et celle que le public pardonne le moins. Les micros, la distance, les niveaux, le casque — et le son d'ambiance qu'on oublie toujours.</p>
+      <div class="chips">
+        <span class="chip">Lecture 40 min</span>
+        <span class="chip">Exercice 40 min</span>
+        <span class="chip">Casque obligatoire</span>
+        <span class="chip">−12 dB</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="badge">0</span>Où tu en es</h2>
+    <p class="hat">Rappel-éclair des épisodes 1 à 5</p>
+    <p>Tu couvres, tu verrouilles la caméra, tu exposes sans brûler, tu choisis focale et ouverture, tu composes un cadre qui se raccorde, et tu places une lumière douce à 45 degrés avec un carton en face. Ton image est bonne. Et pourtant, si le son est mauvais, tout ce travail est perdu — c'est le sujet de cet épisode.</p>
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>Un fait que tous les professionnels connaissent et que tous les débutants découvrent trop tard : <strong>le public tolère une image moyenne, jamais un son inaudible.</strong> Une vidéo un peu sombre se regarde ; une vidéo avec de l'écho, du souffle ou une voix lointaine se ferme au bout de dix secondes. Le son n'est pas la moitié du film par politesse : il l'est vraiment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="badge">·</span>Au programme</h2>
+    <p class="hat">Sept sections, un exercice, un quiz</p>
+    <div class="cards">
+      <a class="card" href="#s1"><span class="n">SECTION 1</span><p class="t">Pourquoi le micro intégré échoue</p><p class="d">La distance, l'écho, et la loi du carré inverse.</p></a>
+      <a class="card" href="#s2"><span class="n">SECTION 2</span><p class="t">Les quatre familles de micros</p><p class="d">Cravate, canon, main, enregistreur : modèles et prix.</p></a>
+      <a class="card" href="#s3"><span class="n">SECTION 3</span><p class="t">Les niveaux</p><p class="d">La règle des −12 dB, la saturation, le 24 bit.</p></a>
+      <a class="card" href="#s4"><span class="n">SECTION 4</span><p class="t">Le casque et la chasse aux bruits</p><p class="d">Ce qu'on n'entend que dans le casque.</p></a>
+      <a class="card" href="#s5"><span class="n">SECTION 5</span><p class="t">Les branchements réels</p><p class="d">Sur la Pocket, sur le téléphone, en double système.</p></a>
+      <a class="card" href="#s6"><span class="n">SECTION 6</span><p class="t">Le son d'ambiance</p><p class="d">La minute qu'on oublie et qui sauve le montage.</p></a>
+      <a class="card" href="#s7"><span class="n">SECTION 7</span><p class="t">Six situations réelles</p><p class="d">Interview, marche, table, scène, rue, vent.</p></a>
+      <a class="card" href="#exercice"><span class="n">EXERCICE</span><p class="t">La même phrase, cinq distances</p><p class="d">40 minutes pour entendre la distance.</p></a>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s1">
+    <h2><span class="badge">1</span>Pourquoi le micro intégré échoue</h2>
+    <p class="hat">La distance est le seul vrai réglage du son</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Micro intégré</b> — le microphone incorporé à la caméra ou au téléphone. Il est près de l'opérateur, loin du sujet, et il capte tout ce qui l'entoure à parts égales. Son unique usage honnête : servir de <strong>repère de synchronisation</strong> pour caler un meilleur son enregistré à part.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Son direct</b> — le son qui va de la bouche au micro sans détour. <b>Son réverbéré</b> (ou <em>réverbération</em>, <em>écho</em>) — le même son après avoir rebondi sur les murs, le plafond, le sol. Plus le micro est loin de la bouche, plus la part de réverbération augmente, et plus la voix devient « lointaine », caverneuse, difficile à comprendre.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Loi du carré inverse</b> — le son décroît avec le carré de la distance. Concrètement : <strong>doubler la distance divise par quatre l'intensité de la voix</strong>, tandis que le bruit ambiant de la pièce, lui, ne bouge presque pas. Voilà pourquoi un micro à dix centimètres donne une voix nette et un micro à un mètre une voix noyée : ce n'est pas la qualité du micro qui change, c'est le rapport entre la voix et le reste.</p></div>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 480 220" role="img" aria-label="Trois distances micro-bouche : à vingt centimètres la voix domine largement le bruit, à un mètre elles s'équilibrent, à trois mètres le bruit domine.">
+          <rect x="0" y="0" width="480" height="220" fill="#F2EBDD"/>
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#4A443C"><text x="20" y="20">part de voix nette / part de bruit et écho</text></g>
+          <g stroke="#1C1A17" stroke-width="2">
+            <rect x="40" y="46" width="120" height="30" fill="#1F8A70"/>
+            <rect x="160" y="46" width="14" height="30" fill="#8A6A4F"/>
+            <rect x="40" y="108" width="72" height="30" fill="#1F8A70"/>
+            <rect x="112" y="108" width="60" height="30" fill="#8A6A4F"/>
+            <rect x="40" y="170" width="30" height="30" fill="#1F8A70"/>
+            <rect x="70" y="170" width="118" height="30" fill="#8A6A4F"/>
+          </g>
+          <g font-family="Bricolage Grotesque, sans-serif" font-size="13" font-weight="700" fill="#1C1A17">
+            <text x="196" y="66">20 cm — excellent</text>
+            <text x="196" y="128">1 m — limite</text>
+            <text x="212" y="190">3 m — inutilisable</text>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1F8A70"><text x="46" y="41">VOIX</text></g>
+          <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="#8A6A4F"><text x="70" y="165">BRUIT + ÉCHO</text></g>
+        </svg>
+      </div>
+      <figcaption><b>Ce n'est pas le micro qui compte d'abord, c'est sa distance à la bouche.</b> À vingt centimètres, la voix écrase tout le reste. À trois mètres — la distance typique d'un micro intégré de caméra — le bruit de la pièce et l'écho occupent l'essentiel de l'enregistrement. Un micro à cinquante euros bien placé bat un micro à cinq cents euros mal placé.</figcaption>
+    </figure>
+
+    <p>La conséquence est libératrice pour un débutant : <strong>avant d'acheter un meilleur micro, rapproche celui que tu as.</strong> Le premier réflexe du son n'est pas un achat, c'est un geste — mettre le micro au plus près de la bouche que le cadre autorise.</p>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>La réverbération d'une pièce dépend de ses surfaces. Une salle de réunion vitrée, un couloir carrelé, une cage d'escalier sonnent creux et fatiguent l'oreille. À l'inverse, une pièce avec un canapé, des rideaux, une bibliothèque, une moquette « mange » les réflexions et donne une voix nette. Sur le terrain, cela veut dire une chose : quand tu as le choix de la pièce pour une interview, <strong>choisis la plus meublée</strong>, pas la plus belle. Et à défaut, une veste posée hors cadre ou un manteau accroché derrière la caméra amortit déjà beaucoup.</p>
+    </div>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>La réverbération est le seul défaut de son que l'on ne peut pas retirer. On enlève un souffle constant, on atténue un bourdonnement, on réduit un bruit de fond régulier ; on ne « déréverbère » pas proprement une voix — les outils qui prétendent le faire dégradent la voix elle-même. Un son enregistré trop loin, dans une pièce qui sonne, est donc perdu à la prise. C'est l'erreur la plus coûteuse de l'épisode, et la plus facile à éviter : rapprocher le micro.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s2">
+    <h2><span class="badge">2</span>Les quatre familles de micros</h2>
+    <p class="hat">Chacune pour un usage, avec modèles et prix</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Directivité</b> — la forme de la zone dans laquelle un micro entend. Un micro <b>omnidirectionnel</b> entend tout autour de lui à parts égales ; un micro <b>cardioïde</b> entend surtout devant ; un micro <b>hypercardioïde</b> ou <b>canon</b> entend dans un cône étroit devant lui et rejette les côtés. Plus un micro est directif, plus il isole le sujet du bruit — mais plus il faut le viser avec précision.</p></div>
+
+    <h3>Famille 1 — le micro-cravate</h3>
+    <div class="def"><span class="tag">Définition</span><p><b>Micro-cravate</b> (ou <em>lavalier</em>, ou <em>lav</em>) — un petit micro qu'on accroche à quinze ou vingt centimètres de la bouche, sur un vêtement. C'est la solution reine de l'interview et du témoignage : la distance est fixe, faible et constante, quoi que fasse le sujet. Filaire ou sans fil.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Modèle</th><th>Type</th><th>Prix</th><th>Remarque</th></tr></thead>
+        <tbody>
+          <tr><td>Rode Lavalier II, Sennheiser ME 2</td><td class="m">filaire</td><td class="m">70 à 200 €</td><td>Excellent son, pas de piles, pas de décrochage ; mais un fil à cacher</td></tr>
+          <tr><td>Rode Wireless Micro, DJI Mic Mini</td><td class="m">sans fil</td><td class="m">90 à 180 €</td><td>Deux émetteurs + récepteur, très simples ; l'entrée de gamme fiable</td></tr>
+          <tr><td>DJI Mic 2, Rode Wireless PRO</td><td class="m">sans fil</td><td class="m">280 à 400 €</td><td>Enregistrement de secours dans l'émetteur, portée et robustesse supérieures</td></tr>
+          <tr><td>Sennheiser EW 112P</td><td class="m">sans fil</td><td class="m">550 à 700 €</td><td>Le standard broadcast, en bande radio professionnelle</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Famille 2 — le micro canon</h3>
+    <div class="def"><span class="tag">Définition</span><p><b>Micro canon</b> (<em>shotgun</em>) — un micro directif long, monté sur la caméra ou tenu au bout d'une perche au-dessus du sujet, hors cadre. Il capte ce qu'il vise et rejette les côtés. Sur perche, à cinquante centimètres au-dessus de la tête, il donne un son de cinéma ; sur la caméra, il reste toujours trop loin — utile surtout en reportage quand on ne peut pas équiper le sujet.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Modèle</th><th>Usage</th><th>Prix</th><th>Remarque</th></tr></thead>
+        <tbody>
+          <tr><td>Rode VideoMic NTG, Deity V-Mic D4</td><td class="m">sur caméra</td><td class="m">100 à 250 €</td><td>Bon compromis reportage ; batterie intégrée, sortie casque</td></tr>
+          <tr><td>Rode NTG4+, Deity S-Mic 2</td><td class="m">sur perche</td><td class="m">250 à 400 €</td><td>Le vrai son d'interview soignée, si quelqu'un tient la perche</td></tr>
+          <tr><td>Sennheiser MKH 416</td><td class="m">sur perche</td><td class="m">900 à 1000 €</td><td>La référence documentaire depuis des décennies</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Familles 3 et 4 — le micro à main et l'enregistreur</h3>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-ear"/></svg><span><strong>Micro à main</strong> (reporter) — robuste, rassurant pour la personne interviewée dans la rue, et peu sensible au vent. Le Rode Reporter ou un modèle dynamique équivalent coûte <strong>50 à 200 €</strong>. Son défaut : il est dans le cadre, et il faut le tendre.</span></li>
+      <li><svg class="ic"><use href="#ic-ear"/></svg><span><strong>Enregistreur autonome</strong> — un petit boîtier qui enregistre le son sur sa propre carte, séparément de la caméra. Le Zoom H1essential ou H4essential, le Tascam DR-05X, coûtent <strong>60 à 200 €</strong>. C'est la base du <em>double système</em> de la section 5, et un excellent capteur de son d'ambiance. Certains, comme les Zoom de la gamme essential, enregistrent en <strong>32 bit flottant</strong> — voir la section suivante — ce qui rend la saturation quasi impossible.</span></li>
+    </ul>
+
+    <div class="box alt">
+      <p class="box-label"><svg class="ic"><use href="#ic-swap"/></svg>Les alternatives</p>
+      <p>Si tu ne dois acheter qu'un seul micro pour commencer, prends un <strong>kit cravate sans fil à deux émetteurs</strong>, autour de 120 €. Il couvre l'interview, le témoignage, le dialogue à deux, la voix off, et il se branche aussi bien sur la Pocket que sur un téléphone. C'est, de très loin, l'achat son le plus rentable pour un cadreur qui filme surtout des gens qui parlent.</p>
+    </div>
+
+    <div class="box phone">
+      <p class="box-label"><svg class="ic"><use href="#ic-phone"/></svg>Avec le téléphone</p>
+      <p>Les kits cravate sans fil récents se déclinent en version <strong>USB-C</strong> ou <strong>Lightning</strong> : le récepteur se branche directement sur le téléphone, sans adaptateur. C'est la façon la plus simple d'obtenir un son professionnel avec un téléphone, et le résultat surprend. Deux précautions : vérifie que ton application de tournage <strong>accepte bien l'entrée externe</strong> (le mode caméra natif le fait, certaines applications tierces l'ignorent), et fais toujours un essai de dix secondes réécouté au casque avant la vraie prise.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s3">
+    <h2><span class="badge">3</span>Les niveaux</h2>
+    <p class="hat">Assez fort pour être propre, jamais trop pour saturer</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Décibel</b> (dB) — l'unité de mesure du niveau sonore enregistré. En audio numérique, l'échelle est <strong>négative et plafonne à 0 dB</strong> : zéro est le maximum absolu, le plafond au-dessus duquel plus rien ne passe. On travaille donc dans les valeurs négatives, et plus on s'approche de zéro, plus le son est fort.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Saturation</b> (ou <em>écrêtage</em>, <em>clipping</em>) — ce qui arrive quand le son dépasse 0 dB : le sommet des ondes est coupé net, produisant une distorsion grésillante et définitive. C'est l'exact équivalent sonore du blanc brûlé de l'image : <strong>irrécupérable.</strong> Un son trop faible se remonte au montage ; un son saturé est perdu.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>La règle des −12 dB</b> — on règle le niveau pour qu'une voix normale oscille autour de <strong>−12 dB</strong>, avec les pics les plus forts qui ne dépassent pas <strong>−6 dB</strong>. Cela laisse une marge de sécurité de six à douze décibels pour un éclat de rire ou une phrase appuyée, sans jamais toucher le plafond.</p></div>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 480 150" role="img" aria-label="Une échelle de niveau audio de moins soixante à zéro décibel : zone verte de moins vingt à moins six, zone jaune de moins six à moins trois, zone rouge au-dessus, avec la cible à moins douze.">
+          <rect x="0" y="0" width="480" height="150" fill="#F2EBDD"/>
+          <defs><linearGradient id="vu" x1="0" x2="1">
+            <stop offset="0" stop-color="#1F8A70"/><stop offset="0.66" stop-color="#1F8A70"/>
+            <stop offset="0.7" stop-color="#F2B441"/><stop offset="0.88" stop-color="#F2B441"/>
+            <stop offset="0.92" stop-color="#D7263D"/><stop offset="1" stop-color="#D7263D"/>
+          </linearGradient></defs>
+          <rect x="30" y="52" width="420" height="34" fill="url(#vu)" stroke="#1C1A17" stroke-width="2.5"/>
+          <g stroke="#1C1A17" stroke-width="2"><path d="M310 46v46M366 46v46M408 46v46"/></g>
+          <g font-family="JetBrains Mono, monospace" font-size="11" fill="#1C1A17" text-anchor="middle">
+            <text x="30" y="112">−60</text><text x="170" y="112">−24</text><text x="310" y="112">−12</text>
+            <text x="366" y="112">−6</text><text x="408" y="112">−3</text><text x="450" y="112">0</text>
+          </g>
+          <path d="M310 30v16" stroke="#1C1A17" stroke-width="2.5"/>
+          <path d="M304 24 316 24 310 34Z" fill="#1C1A17"/>
+          <text x="310" y="18" font-family="Bricolage Grotesque, sans-serif" font-size="13" font-weight="700" fill="#1C1A17" text-anchor="middle">CIBLE : la voix vit ici</text>
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#1C1A17">
+            <text x="120" y="138" text-anchor="middle" fill="#1F8A70">confortable</text>
+            <text x="366" y="138" text-anchor="middle" fill="#8A5E06">marge de sécurité</text>
+            <text x="440" y="138" text-anchor="middle" fill="#98111F">interdit</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption><b>La voix doit vivre dans le vert, autour de −12 dB.</b> Le jaune, entre −6 et −3 dB, n'est qu'une marge pour les pics exceptionnels. Le rouge, au-dessus de −3 dB, est la zone de saturation : si l'aiguille y va, même une fraction de seconde, la voix grésille pour toujours. Dans le doute, règle plus bas : on remonte un son faible, on ne répare pas un son saturé.</figcaption>
+    </figure>
+
+    <div class="def"><span class="tag">Définition</span><p><b>24 bit et 32 bit flottant</b> — la <em>profondeur</em> de l'enregistrement, c'est-à-dire la finesse de l'échelle des niveaux. En <strong>24 bit</strong>, on peut enregistrer un peu bas sans dommage et remonter au montage : c'est le réglage standard, à préférer au 16 bit. En <strong>32 bit flottant</strong>, l'échelle est si vaste que la saturation devient pratiquement impossible : on peut enregistrer sans presque régler le niveau, puis tout ajuster au montage. C'est le grand confort des enregistreurs récents, mais la caméra, elle, n'enregistre pas en 32 bit flottant — d'où l'intérêt du réglage soigné sur la Pocket.</p></div>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>La BMPCC 4K affiche deux <strong>vumètres</strong> — les jauges de niveau — en bas de l'écran, et on peut toucher directement les curseurs pour régler le gain de chaque entrée. Règle en 48 kHz, en 24 bit, et vise −12 dB sur une voix d'essai. Point important : l'entrée jack de 3,5 mm accepte deux modes, <strong>micro</strong> (pour un micro non alimenté) ou <strong>ligne</strong> (pour un récepteur sans fil ou un enregistreur qui sort déjà un signal fort) — le mauvais mode donne soit un son inaudible, soit un son saturé d'emblée. On choisit ce mode dans le menu <code>Audio</code>. Et il y a un vrai <strong>casque</strong> à brancher : ne t'en prive jamais.</p>
+      <p class="rig">Audio <i>·</i> 48 kHz · 24 bit <i>·</i> entrée: Line pour récepteur sans fil <i>·</i> cible −12 dB</p>
+    </div>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>Régler le niveau une fois, sur une personne qui parle doucement pendant les essais, puis la laisser rire ou hausser le ton pendant la vraie prise — et saturer. La parade est double : régler sur la voix la plus forte que le sujet est susceptible d'atteindre, et garder les yeux sur le vumètre autant que sur le cadre. Un pic rouge dans la prise, et il faut refaire.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s4">
+    <h2><span class="badge">4</span>Le casque et la chasse aux bruits</h2>
+    <p class="hat">Ce que l'écran ne montrera jamais</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Casque de contrôle</b> — un casque fermé, qui isole des sons extérieurs, branché sur la sortie casque de la caméra ou de l'enregistreur. C'est le seul instrument qui te dit ce qui est <em>réellement</em> enregistré, et non ce que ton oreille croit entendre dans la pièce. Le cerveau filtre le bruit ambiant en direct ; le micro, lui, enregistre tout.</p></div>
+
+    <p class="lead">Voici la règle la plus simple et la plus enfreinte de tout l'épisode : <strong>si tu n'as pas de casque sur les oreilles, tu ne fais pas de son, tu espères.</strong> Un casque à vingt euros change plus tes vidéos que n'importe quel micro sans casque.</p>
+
+    <h3>Les bruits qu'on n'entend que dans le casque</h3>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-ear"/></svg><span><strong>Les continus</strong> : réfrigérateur, ventilation, climatisation, ordinateur, néon qui bourdonne, chaudière. L'oreille les oublie en trente secondes, le micro les grave. Éteins ce qui peut l'être, note ce qui reste.</span></li>
+      <li><svg class="ic"><use href="#ic-ear"/></svg><span><strong>Les frottements</strong> : un micro-cravate contre une écharpe, un col, une barbe, un collier. C'est la première cause de son de cravate raté. Fixe le micro sur un vêtement stable, tête vers le haut, à l'abri des frottements.</span></li>
+      <li><svg class="ic"><use href="#ic-ear"/></svg><span><strong>Les manipulations</strong> : la main qui tient un micro perche ou canon, le câble qui bouge, le trépied qu'on ajuste. Un micro transmet les vibrations mécaniques ; d'où les <strong>suspensions</strong> élastiques et les poignées mousse.</span></li>
+      <li><svg class="ic"><use href="#ic-ear"/></svg><span><strong>Le vent</strong> : même une brise légère produit un grondement qui couvre la voix. La <strong>bonnette</strong> mousse gère la brise ; la <strong>bonnette poilue</strong> (surnommée <em>dead cat</em>) gère le vrai vent extérieur.</span></li>
+      <li><svg class="ic"><use href="#ic-ear"/></svg><span><strong>Les intermittents</strong> : une horloge qui tique, un robinet qui goutte, un téléphone en vibreur sur une table, une mouche. Ils gâchent une prise sur deux et ne se voient jamais à l'image.</span></li>
+    </ul>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Coupe-bas</b> (<em>low cut</em> ou <em>high-pass filter</em>) — un filtre qui supprime les fréquences très graves, sous 80 ou 100 Hz environ, là où se logent le grondement du vent, le ronronnement des moteurs et les vibrations. La voix humaine étant au-dessus, on ne perd rien d'utile. Beaucoup de micros et de caméras en ont un ; active-le en extérieur ou près d'une circulation.</p></div>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>Le protocole des trente secondes de l'épisode 1 — cinq secondes les yeux fermés — était déjà un test de son. Fermer les yeux coupe l'entrée visuelle qui masque l'écoute, et l'oreille redécouvre soudain la ventilation, la route, le néon. Fais-le systématiquement en arrivant, avant même de sortir le matériel : c'est gratuit, cela prend cinq secondes, et cela déplace le sujet plus souvent que n'importe quel critère d'image.</p>
+    </div>
+
+    <div class="box edit">
+      <p class="box-label"><svg class="ic"><use href="#ic-cut"/></svg>Au montage</p>
+      <p>On sépare les bruits en deux catégories, et elles n'ont pas le même sort. Un bruit <strong>constant</strong> — souffle, bourdonnement régulier — se retire assez bien : le logiciel en apprend l'empreinte sur un instant de silence et le soustrait. Un bruit <strong>ponctuel</strong> — une porte, un klaxon, une chaise qui racle — se retire beaucoup plus mal, et jamais s'il tombe pendant une phrase. C'est pourquoi on demande le silence pendant les prises, et pourquoi on enregistre ce fameux instant de silence : la section suivante.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s5">
+    <h2><span class="badge">5</span>Les branchements réels</h2>
+    <p class="hat">Sur la Pocket, sur le téléphone, en double système</p>
+
+    <h3>Sur la BMPCC 4K</h3>
+    <p>La caméra a deux entrées, et il faut savoir laquelle utiliser :</p>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-cam"/></svg><span><strong>Le mini-jack 3,5 mm</strong> — pour un micro canon, un récepteur sans fil ou un enregistreur. Rappel capital de la section 3 : règle le mode <strong>Mic</strong> ou <strong>Line</strong> selon la source, sous peine de son inaudible ou saturé.</span></li>
+      <li><svg class="ic"><use href="#ic-cam"/></svg><span><strong>La prise mini-XLR</strong> — une entrée professionnelle, plus robuste, qui fournit en option l'<strong>alimentation fantôme</strong> (une tension de 48 volts, notée <em>+48V</em>, que réclament certains micros à condensateur). C'est par là que passe un vrai micro perche. Un adaptateur mini-XLR vers XLR classique coûte quelques euros.</span></li>
+    </ul>
+    <p class="rig">Perche pro <i>·</i> mini-XLR <i>·</i> +48V activé <i>·</i> 48 kHz · 24 bit <i>·</i> −12 dB · casque</p>
+
+    <h3>Sur le téléphone</h3>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-phone"/></svg><span><strong>Le plus simple :</strong> un kit cravate sans fil dont le récepteur se branche en USB-C ou Lightning. Aucun réglage de niveau à faire dans les cas simples, mais toujours un essai réécouté au casque.</span></li>
+      <li><svg class="ic"><use href="#ic-phone"/></svg><span><strong>Le casque, justement :</strong> sur un téléphone sans prise jack, il faut un adaptateur casque, ou un récepteur sans fil qui possède sa propre sortie casque, ou un enregistreur en double système. Ne renonce pas au casque sous prétexte que le téléphone n'a pas de prise.</span></li>
+    </ul>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Double système</b> — enregistrer le son sur un appareil séparé (un enregistreur, ou l'émetteur d'un micro sans fil qui enregistre en interne), indépendamment de la caméra. Avantage : le meilleur son possible, et une sécurité si l'entrée de la caméra lâche. Contrainte : il faut ensuite <strong>synchroniser</strong> — aligner ce son avec l'image au montage.</p></div>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Synchronisation</b> — l'opération qui cale le son enregistré à part sur l'image. Deux méthodes : le <strong>clap</strong> — un claquement de mains net au début de chaque prise, qui crée un pic sonore et un geste visible qu'on aligne à l'œil — ou la <strong>synchronisation automatique par la forme d'onde</strong>, que font les logiciels de montage en comparant le son de la caméra (même mauvais, il sert de repère) avec le bon son. C'est ici que le micro intégré retrouve son unique utilité.</p></div>
+
+    <ol class="steps">
+      <li>Lance l'enregistreur, puis la caméra. Laisse les deux tourner.</li>
+      <li>Fais un clap net devant l'objectif, à portée du micro externe.</li>
+      <li>Tourne ta prise normalement.</li>
+      <li>Au montage, le logiciel aligne les deux pistes sur le pic du clap, ou automatiquement sur la forme d'onde.</li>
+      <li>Coupe le son de caméra, garde le bon. La synchronisation ne prend que quelques secondes par plan.</li>
+    </ol>
+
+    <div class="box trap">
+      <p class="box-label"><svg class="ic"><use href="#ic-warn"/></svg>Piège classique</p>
+      <p>En double système, oublier de lancer l'enregistreur, ou le lancer et oublier de vérifier qu'il enregistre vraiment — pas seulement qu'il est allumé. On rentre alors avec une belle image et aucun son. La parade est un rituel : avant chaque prise importante, un coup d'œil qui confirme que le vumètre de l'enregistreur <strong>bouge</strong>, et un essai de dix secondes réécouté au casque au tout début du tournage.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s6">
+    <h2><span class="badge">6</span>Le son d'ambiance</h2>
+    <p class="hat">La minute qu'on oublie et qui sauve le montage</p>
+
+    <div class="def"><span class="tag">Définition</span><p><b>Son d'ambiance</b> (ou <em>son seul</em>, en anglais <em>room tone</em> pour l'intérieur et <em>ambiance</em> pour l'extérieur) — l'enregistrement du son d'un lieu sans parole ni action : le silence habité d'une pièce, le fond sonore d'une rue, le murmure d'un atelier. On l'enregistre exprès, immobile, pendant au moins une minute.</p></div>
+
+    <p class="lead">C'est la dernière ligne de la checklist de l'épisode 1, celle que tout le monde saute. Et pourtant, un monteur qui n'a pas de son d'ambiance est un monteur qui ne peut ni combler un trou, ni lisser une coupe, ni supprimer une phrase sans laisser un blanc qui trahit chaque raccord.</p>
+
+    <h3>Pourquoi cette minute vaut de l'or</h3>
+    <ul class="clean">
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Combler les trous.</strong> Quand on coupe une phrase, on crée un silence numérique absolu — un vide qui « sonne » faux à l'oreille. Une couche de son d'ambiance posée dessous rend la coupe invisible.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Lisser les raccords.</strong> Deux plans tournés à cinq minutes d'écart n'ont pas exactement le même fond sonore. Une nappe d'ambiance continue par-dessus unifie la séquence.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Nourrir les plans de coupe et les images d'illustration</strong>, souvent tournés sans son utile. L'ambiance leur redonne vie et présence.</span></li>
+      <li><svg class="ic"><use href="#ic-check"/></svg><span><strong>Servir de référence au débruitage.</strong> Le logiciel apprend l'empreinte du bruit constant sur cet enregistrement propre, puis la soustrait des dialogues.</span></li>
+    </ul>
+
+    <div class="box pocket">
+      <p class="box-label"><svg class="ic"><use href="#ic-cam"/></svg>Avec la Pocket</p>
+      <p>À la fin de chaque lieu, avant de ranger, garde exactement les mêmes réglages et le même micro que ceux de tes prises, puis enregistre <strong>une minute pleine</strong> en demandant à tout le monde de se taire et de ne pas bouger. Une minute paraît long dans le silence — c'est normal, tiens bon. Nomme le plan clairement, « ambiance atelier », pour que le monteur le trouve. Et si tu tournes en double système, l'enregistreur autonome est parfait pour cela : lance-le et laisse-le capter pendant que tu ranges le reste.</p>
+    </div>
+
+    <div class="box know">
+      <p class="box-label"><svg class="ic"><use href="#ic-bulb"/></svg>Le savais-tu ?</p>
+      <p>Le silence total n'existe pas au cinéma. Une scène montée avec un vrai silence numérique — zéro son — donne une sensation de vide oppressante, comme si le film s'était arrêté. Les monteurs posent toujours une fine couche de son d'ambiance sous les scènes « silencieuses » pour maintenir la sensation d'un espace vivant. Ta minute d'ambiance est précisément ce matériau, et elle ne se fabrique pas après coup : elle se récolte sur place, dans le lieu exact.</p>
+    </div>
+  </section>
+
+  <div class="rail"><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap"/></svg></div>
+
+  <section class="panel" id="s7">
+    <h2><span class="badge">7</span>Six situations réelles</h2>
+    <p class="hat">Le bon micro, la bonne distance, le bon réglage</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Situation</th><th>Micro conseillé</th><th>Placement et réglage</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Interview assise, une personne</strong></td><td>Cravate sans fil, ou perche si quelqu'un la tient</td><td>Micro à 20 cm sous le menton, hors cadre ; pièce meublée ; −12 dB ; casque ; une minute d'ambiance à la fin</td></tr>
+          <tr><td><strong>Dialogue à deux</strong></td><td>Deux cravates, une par personne, sur deux pistes</td><td>Deux pistes séparées permettent d'équilibrer les voix au montage ; ne jamais mettre deux personnes sur un seul micro</td></tr>
+          <tr><td><strong>Sujet qui marche et parle</strong></td><td>Cravate sans fil</td><td>La seule solution mobile ; cache l'émetteur dans une poche ; coupe-bas activé contre le froissement des pas</td></tr>
+          <tr><td><strong>Reportage, micro-trottoir</strong></td><td>Micro à main dynamique</td><td>Rassurant pour l'interviewé, robuste au vent ; tends-le à 20 cm, alterne question et réponse</td></tr>
+          <tr><td><strong>Conférence, culte, scène</strong></td><td>Sortie de la console de sonorisation, ou canon + cravate de secours</td><td>Demande la sortie audio de la sono : c'est le meilleur son possible ; garde un micro de secours au cas où</td></tr>
+          <tr><td><strong>Extérieur venté</strong></td><td>Le micro que tu as, avec bonnette poilue</td><td>Bonnette poilue obligatoire, coupe-bas activé, micro le plus près possible, abri du corps face au vent</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box alt">
+      <p class="box-label"><svg class="ic"><use href="#ic-swap"/></svg>Les alternatives</p>
+      <p>Deux filets de sécurité qui coûtent peu. <strong>Le double enregistrement systématique</strong> : sur les tournages sans deuxième chance — un discours, une cérémonie —, enregistre le même son sur deux appareils à la fois, la caméra et un enregistreur. Si l'un lâche, l'autre sauve la journée. Et <strong>l'enregistreur en captation d'ambiance</strong> : pendant que tu filmes à la caméra, un petit enregistreur posé dans un coin capte le son du lieu en continu — tu récoltes ainsi ton ambiance sans y penser.</p>
+    </div>
+
+    <div class="iris">
+      <div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#iris"/></svg></div>
+      <div class="bub">
+        <span class="who">Iris</span>
+        <p>Retiens l'ordre des priorités du son, il ne change jamais : <strong>rapprocher le micro, mettre le casque, viser −12 dB, enregistrer une minute d'ambiance.</strong> Aucun de ces quatre gestes ne demande d'acheter quoi que ce soit de plus que ton premier micro. Et à eux quatre, ils font la différence entre une vidéo qu'on écoute et une vidéo qu'on ferme.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="s8">
+    <h2><span class="badge">8</span>La checklist du son</h2>
+    <p class="hat">Avant, pendant, et à la fin</p>
+    <ul class="check">
+      <li>Le micro est-il le plus près possible de la bouche que le cadre autorise ?</li>
+      <li>Le casque est-il sur mes oreilles, branché sur la source qui enregistre vraiment ?</li>
+      <li>La voix vit-elle autour de −12 dB, avec des pics sous −6 dB ?</li>
+      <li>Enregistrement en 48 kHz et 24 bit au moins ?</li>
+      <li>Sur la Pocket : entrée en mode Mic ou Line selon la source ?</li>
+      <li>Cinq secondes les yeux fermés : quels bruits continus vais-je capter ?</li>
+      <li>Ai-je éteint réfrigérateur, ventilation, ce qui peut l'être ?</li>
+      <li>Le micro-cravate frotte-t-il contre un col, une écharpe, une barbe ?</li>
+      <li>En extérieur : bonnette poilue et coupe-bas activés ?</li>
+      <li>En double système : l'enregistreur enregistre-t-il vraiment ? Un clap au début ?</li>
+      <li>Ai-je enregistré une minute pleine de son d'ambiance, mêmes réglages, avant de ranger ?</li>
+    </ul>
+  </section>
+
+  <section class="mission" id="exercice">
+    <div class="head">
+      <svg class="ic" aria-hidden="true" style="width:24px;height:24px;color:#F2B441"><use href="#ic-target"/></svg>
+      <div><span class="k">Exercice pratique · Épisode 6</span><h2>La même phrase, cinq distances</h2></div>
+    </div>
+    <div class="body">
+      <div class="mspecs">
+        <div><span>Durée</span><b>40 minutes</b></div>
+        <div><span>Matériel</span><b>Micro + casque</b></div>
+        <div><span>Lieu</span><b>Une pièce qui sonne</b></div>
+        <div><span>Seul ?</span><b>Oui</b></div>
+      </div>
+
+      <h4>Première partie — entendre la distance</h4>
+      <p>Choisis volontairement une pièce un peu réverbérante : cuisine carrelée, couloir, salle vide. Prononce toujours <strong>la même phrase</strong>, à voix constante, en enregistrant à cinq distances du micro : 10 cm, 30 cm, 1 m, 2 m, 4 m. Cinq plans, réglages identiques, niveau réglé une fois pour toutes au premier plan et jamais retouché.</p>
+
+      <h4>Seconde partie — régler et surveiller</h4>
+      <ol class="steps">
+        <li>Micro à 20 cm. Règle le niveau pour viser −12 dB sur ta voix normale.</li>
+        <li>Enregistre trois versions de la phrase : chuchotée, normale, puis criée. Garde les yeux sur le vumètre.</li>
+        <li>Repère à partir de quel volume l'aiguille entre dans le rouge. C'est ta marge réelle.</li>
+      </ol>
+
+      <h4>Troisième partie — l'ambiance et le silence</h4>
+      <p>Enregistre <strong>une minute pleine</strong> de la pièce vide, sans bouger, sans parler. Puis, au casque, écoute cette minute en entier : tu vas découvrir des bruits que tu n'entendais pas en direct.</p>
+
+      <div class="success">
+        <p class="box-label"><svg class="ic"><use href="#ic-check"/></svg>Tu as réussi si…</p>
+        <ul>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>en réécoutant les cinq distances au casque, tu peux les remettre dans l'ordre sans les avoir notées — la voix devient nettement plus lointaine et caverneuse à chaque pas ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu identifies la distance à partir de laquelle la voix devient désagréable dans ta pièce, et tu sais que c'est ta limite haute ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu sais à quel volume ta voix sature, vumètre à l'appui, donc quelle marge te laisser ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>ta minute d'ambiance ne contient aucune parole ni mouvement, et tu y as repéré au moins un bruit continu que tu n'avais pas remarqué en direct ;</span></li>
+          <li><svg class="ic"><use href="#ic-check"/></svg><span>tu as fait tout l'exercice avec un casque sur les oreilles.</span></li>
+        </ul>
+      </div>
+
+      <h4>Pour aller plus loin</h4>
+      <p>Refais la phrase à 30 cm dans ta pièce qui sonne, puis dans la pièce la plus meublée de chez toi — chambre, salon avec canapé et rideaux. Même distance, même micro : tu entendras la réverbération disparaître, et tu comprendras pourquoi on choisit la pièce meublée plutôt que la belle salle vide.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2><span class="badge">?</span>Quiz</h2>
+    <p class="hat">Cinq questions — la réponse est dans le dépli</p>
+
+    <details>
+      <summary>Ton micro capte une voix lointaine et pleine d'écho. Quel est le premier geste, avant tout achat ?</summary>
+      <div class="ans"><p><b>Rapprocher le micro de la bouche.</b> Le son décroît avec le carré de la distance, alors que le bruit et l'écho de la pièce, eux, restent constants — donc plus le micro est proche, plus la voix domine le reste. Un micro bon marché à vingt centimètres bat un micro coûteux à un mètre. Le premier réflexe du son n'est jamais un achat, c'est un geste.</p></div>
+    </details>
+
+    <details>
+      <summary>À quel niveau doit vivre une voix, et pourquoi pas plus fort ?</summary>
+      <div class="ans"><p><b>Autour de −12 dB, avec les pics sous −6 dB.</b> Cette cible laisse une marge de sécurité de six à douze décibels pour un éclat de voix ou un rire, sans jamais atteindre le plafond de 0 dB. Au-delà de 0 dB, le son sature : le sommet des ondes est coupé net et grésille définitivement. Un son trop faible se remonte au montage ; un son saturé est perdu, exactement comme un blanc brûlé à l'image.</p></div>
+    </details>
+
+    <details>
+      <summary>Pourquoi le casque est-il obligatoire, même avec un excellent micro ?</summary>
+      <div class="ans"><p><b>Parce que ton cerveau filtre en direct le bruit ambiant que le micro, lui, enregistre intégralement.</b> Sans casque, tu n'entends pas la ventilation, le frottement du micro contre un col, le vibreur d'un téléphone sur la table ou le bourdonnement d'un néon — mais tous seront dans le fichier. Le casque est le seul instrument qui te dit ce qui est réellement capté, et non ce que tu crois entendre.</p></div>
+    </details>
+
+    <details>
+      <summary>Qu'est-ce que le son d'ambiance, et à quoi sert-il au montage ?</summary>
+      <div class="ans"><p><b>C'est une minute du son du lieu, enregistrée exprès sans parole ni action.</b> Elle sert à combler les trous laissés par les coupes, à lisser les raccords entre des plans tournés à des moments différents, à nourrir les plans de coupe tournés sans son, et à servir de référence pour retirer un bruit de fond constant. Un montage sans son d'ambiance laisse des silences numériques qui trahissent chaque coupe. Elle se récolte sur place, avec les mêmes réglages que les prises — jamais après coup.</p></div>
+    </details>
+
+    <details>
+      <summary>Sur la Pocket 4K, tu branches un récepteur de micro sans fil et le son sature dès le premier mot. Que vérifies-tu ?</summary>
+      <div class="ans"><p><b>Le mode de l'entrée : il doit être sur « Line », pas sur « Mic ».</b> Un récepteur sans fil et un enregistreur sortent un signal déjà fort, dit de niveau ligne ; réglée sur « Mic », l'entrée l'amplifie encore et sature. À l'inverse, un micro simple non alimenté demande le mode « Mic », sinon son signal reste inaudible. Ce réglage se trouve dans le menu Audio, et c'est la première chose à contrôler quand un son est saturé ou trop faible d'emblée.</p></div>
+    </details>
+  </section>
+
+  <section class="teaser">
+    <p class="eyebrow">La suite</p>
+    <h2>Épisode 7 — Le format vertical</h2>
+    <p>Un épisode entier sur ce qui est devenu la moitié des commandes : la vidéo verticale, pensée pour elle-même et non subie. Pourquoi le 9/16 n'est pas un 16/9 tourné sur le côté, la composition sur toute la hauteur, la zone sûre grignotée par les interfaces, le texte incrusté et le sous-titrage qui décident du cadre. Tourner nativement ou recadrer depuis la 4K : le vrai calcul de résolution. Les trois premières secondes qui retiennent ou perdent le spectateur, la lisibilité sans le son, et la méthode pour livrer proprement les deux formats depuis un seul tournage.</p>
+  </section>
+
+  <nav class="pager" aria-label="Navigation entre les épisodes">
+    <a href="episode5-la-lumiere.html">Précédent</a>
+    <a href="index.html">Sommaire</a>
+    <a class="next" href="episode7-le-format-vertical.html">Suivant — Épisode 7</a>
+  </nav>
+
+  <footer>
+    <p><strong>L'Académie du Cadreur</strong> — Épisode 6 sur 9, plus un hors-série matériel.</p>
+    <p>Les prix et les générations de matériel évoluent : ce sont les critères de choix qui comptent, pas les références citées.</p>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.6});
+  document.querySelectorAll('.rail').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
